@@ -288,155 +288,6 @@
             }
         }
 
-        // This function veils the player's profile and modifies the corresponding UI elements to reflect the anonymous status.
-        public static function setAnonymousMode(enable:Boolean = true):void
-        {
-            Root.ShouldBeAnonymous = enable ? Root.trueString : Root.falseString;
-
-            var myAvt:* = game.world.myAvatar;
-            var mcP:* = game.ui.mcPortrait;
-            var mcPT:* = game.ui.mcPortraitTarget;
-            var uoTree:* = game.world.uoTree;
-            var oHData:* = game.world.objHouseData;
-            var wMap:* = game.world.map;
-            var oFr:* = game.ui.mcOFrame;
-
-            switch (enable)
-            {
-                case true:
-                    if (myAvt)
-                    {
-                        if (!myAvt.dataLeaf.anonymous && myAvt.objData)
-                        {
-                            myAvt.dataLeaf.ogName = myAvt.objData.strUsername;
-                            myAvt.dataLeaf.anonymous = true;
-
-                            myAvt.pMC.mcChar.visible = false;
-                            myAvt.pMC.pname.ti.text = myAvt.pMC.pname.ti.text.indexOf("<AFK>") > -1 ? ("<AFK> " + "Anonymous") : "Anonymous";
-
-                            mcP.mcHead.visible = false;
-                        }
-
-                        if (mcP.strName.text != "ANONYMOUS")
-                        {
-                            mcP.strName.text = "ANONYMOUS";
-                        }
-
-                        if (uoTree[myAvt.pnm])
-                        {
-                            if (uoTree[myAvt.pnm].strUsername != "Anonymous")
-                            {
-                                uoTree[myAvt.pnm].strUsername = "Anonymous";
-                            }
-                        }
-
-                        if (myAvt.objData)
-                        {
-                            if (myAvt.objData.strUsername != "Anonymous")
-                            {
-                                myAvt.objData.strUsername = "Anonymous";
-                            }
-
-                            if (myAvt.pMC.pname.tg.text != "< Anonymous >")
-                            {
-                                myAvt.pMC.pname.tg.text = "< Anonymous >";
-                            }
-
-                            if (mcPT.strName.text == myAvt.dataLeaf.ogName.toUpperCase())
-                            {
-                                mcPT.mcHead.visible = false;
-                                mcPT.strName.text = "ANONYMOUS";
-                            }
-                            else
-                            {
-                                mcPT.mcHead.visible = true;
-                            }
-                        }
-
-                        if (oHData)
-                        {
-                            if (oHData.unm == myAvt.dataLeaf.ogName.toLowerCase())
-                            {
-                                oHData.unm = "anonymous";
-
-                                if (wMap && wMap.txtHouse)
-                                {
-                                    wMap.txtHouse.text = "Anonymous's House";
-                                }
-                            }
-                        }
-                    }
-
-                    var arTxt:* = game.ui.mcInterface.areaList.title.t1;
-                    if (arTxt.htmlText.indexOf("-?") == -1)
-                    {
-                        arTxt.htmlText = arTxt.htmlText.replace(arTxt.text.split(game.world.strMapName)[1], "-?");
-                    }
-
-                    if (oFr && oFr.fData && oFr.fData.ul)
-                    {
-                        if (oFr.fData.ul[game.sfc.myUserId.toString()])
-                        {
-                            oFr.fData.ul[game.sfc.myUserId.toString()].sName = "Anonymous";
-                        }
-                    }
-                    break;
-
-                case false:
-                    if (myAvt)
-                    {
-                        myAvt.dataLeaf.anonymous = false;
-
-                        myAvt.pMC.mcChar.visible = true;
-                        myAvt.pMC.pname.ti.text = myAvt.pMC.pname.ti.text.indexOf("<AFK>") > -1 ? ("<AFK> " + myAvt.dataLeaf.ogName) : myAvt.dataLeaf.ogName;
-
-                        mcP.mcHead.visible = true;
-                        mcP.strName.text = myAvt.dataLeaf.ogName.toUpperCase();
-
-                        if (uoTree[myAvt.pnm])
-                        {
-                            uoTree[myAvt.pnm].strUsername = myAvt.dataLeaf.ogName;
-                        }
-
-                        if (myAvt.objData)
-                        {
-                            myAvt.objData.strUsername = myAvt.dataLeaf.ogName;
-                            myAvt.pMC.pname.tg.text = "< " + (myAvt.objData.guild ? myAvt.objData.guild.Name : "") + " >";
-
-                            if (mcPT.strName.text == "ANONYMOUS")
-                            {
-                                mcPT.mcHead.visible = true;
-                                mcPT.strName.text = myAvt.dataLeaf.ogName.toUpperCase();
-                            }
-                        }
-
-                        if (oHData)
-                        {
-                            if (oHData.unm == "anonymous")
-                            {
-                                oHData.unm = myAvt.dataLeaf.ogName.toLowerCase();
-
-                                if (wMap && wMap.txtHouse)
-                                {
-                                    wMap.txtHouse.text = game.strToProperCase(oHData.unm) + "'s House";
-                                }
-                            }
-                        }
-
-                        game.updateAreaName();
-
-                        if (oFr && oFr.fData && oFr.fData.ul)
-                        {
-                            if (oFr.fData.ul[game.sfc.myUserId.toString()])
-                            {
-                                oFr.fData.ul[game.sfc.myUserId.toString()].sName = myAvt.dataLeaf.ogName;
-                            }
-                        }
-                    }
-                    break;
-            }
-        }
-
         // This function runs before the game's Enter handler and stops the key when the bridge has handled the line.
         private static function onChatKey(e:KeyboardEvent):void
         {
@@ -458,10 +309,23 @@
         // This function handles a chat line before the game sends it, and returns true when the game must not see it:
         // .ct travel shortcuts, the gullible easter egg, and the bot's own / commands, which C# runs and confirms through
         // the chatCommand return value. The game's own commands such as /join still reach it, and "/join map-1e99" gets a
-        // random room from 1001 to 99999 in place of 1e99 first.
+        // random room from 1001 to 99999 in place of 1e99 first. .anon and .anoncheck are temporary test commands for
+        // Anonymous Mode, until it has its Settings toggle.
         private static function handleChatLine(field:*):Boolean
         {
             var text:String = field.text;
+            if (text == ".anon")
+            {
+                Anonymous.setMode(Root.ShouldBeAnonymous != Root.trueString);
+                clearChat(field);
+                return true;
+            }
+            if (text == ".anoncheck")
+            {
+                AnonymousLeakCheck.run();
+                clearChat(field);
+                return true;
+            }
             if (text.indexOf(".ct") == 0)
             {
                 gotoCustomTravel(text);
