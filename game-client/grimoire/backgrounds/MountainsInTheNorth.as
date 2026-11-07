@@ -3,17 +3,17 @@
     import flash.display.MovieClip;
     // import flash.events.MouseEvent;
 
-    public class FableForest extends MovieClip
+    public class MountainsInTheNorth extends MovieClip
     {
         // #region Constructors
 
         // Uncomment the two listeners in this constructor, the import and the two handlers below to drag the background
         // into place and log its x and y.
-        public function FableForest(name:String)
+        public function MountainsInTheNorth(name:String)
         {
             this.name = name;
-            this.x = -435;
-            this.y = -218;
+            this.x = -1015.7;
+            this.y = -252.1;
 
             // this.addEventListener(MouseEvent.MOUSE_DOWN, this.onDragStart);
             // this.addEventListener(MouseEvent.MOUSE_UP, this.onDragEnd);

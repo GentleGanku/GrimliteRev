@@ -61,7 +61,7 @@
             Root.GameStage = this.stage;
 
             InitSuperObjects();
-
+            
             addEventListener(Event.ADDED_TO_STAGE, this.onAddedToStage);
         }
 
@@ -344,10 +344,11 @@
 
             ShouldBeAnonymous = DebugMode ? falseString : String(ExternalInterface.call("getAnonymousMode"));
 
-            BackgroundIndex = DebugMode ? 0 : Number(ExternalInterface.call("getBackgroundIndex"));
+            BackgroundIndex = DebugMode ? 1 : Number(ExternalInterface.call("getBackgroundIndex"));
             Backgrounds =
             [
-                FableForest
+                FabledForest,
+                MountainsInTheNorth
             ];
 
             if (BackgroundIndex >= 0)
