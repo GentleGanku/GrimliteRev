@@ -16,10 +16,14 @@ package grimoire.game
     {
         // #region Fields
 
-        private static const LABEL:String = "Anonymous";
-        private static const GUILD_TAG:String = "< Anonymous >";
+        // The veil uses three words: "You" for the player, "Anonymous" for what belongs to them (guild and house) and
+        // "None" for gear. The room and the gold are the two exceptions.
+        private static const LABEL:String = "You";
+        private static const GUILD_LABEL:String = "Anonymous";
+        private static const GUILD_TAG:String = "< " + GUILD_LABEL + " >";
+        private static const HOUSE_LABEL:String = GUILD_LABEL + "'s House";
         private static const AFK_PREFIX:String = "<AFK>";
-        private static const SERVER_GREETING:String = ", please select a server.";
+        private static const JOIN_NOTICE:String = "Joining ";
         private static const CHAR_PAGE_CLASS:String = "liteAssets.draw::charPage";
         private static const GEAR_LABEL:String = "None";
         private static const GOLD_LABEL:String = "0";
@@ -28,7 +32,6 @@ package grimoire.game
         private static const PAGE_GEAR_FIELDS:Array = ["txtWeapon", "txtArmor", "txtHelm", "txtCape", "txtPet", "txtMisc"];
         // The character and pet the char page draws inside mcCharUI.mcBG.
         private static const PAGE_MODEL_CLASSES:Array = ["AvatarMC", "PetMC"];
-        private static const WORD_CHAR:RegExp = /^\w$/;
         // Shown in place of the whole room, map name included.
         private static const ROOM_LABEL:String = "ko-fi.com/gentleganku";
         // The server's join message can arrive before strAreaName holds the new room, so the quoted room is matched by shape.
@@ -49,6 +52,11 @@ package grimoire.game
         private static var veiledNames:Dictionary = new Dictionary(true);
         // The player's own open char pages, each with the original text of its veiled fields, weakly keyed.
         private static var ownPages:Dictionary = new Dictionary(true);
+        // Each chat field where the player was veiled as the speaker, with where the name starts and the name as shown.
+        private static var veiledSpeakers:Dictionary = new Dictionary(true);
+        // Each veiled join message's field, with where the room starts, the room and what was shown. Weak keys drop the lines
+        // the chat has let go of; the rest get their room back when the mode is turned off.
+        private static var veiledJoins:Dictionary = new Dictionary(true);
         private static var hookedFrame:*;
 
         // #endregion
@@ -93,16 +101,23 @@ package grimoire.game
             }
         }
 
+        // This function runs after frame scripts and before the frame is drawn, so text the game wrote earlier in the frame
+        // is replaced before it can appear. It runs only while the mode is on.
+        private static function onExitFrame(e:Event):void
+        {
+            stamp();
+        }
+
         // This function returns the player's lowercase name, or null before login. sfc.myUserName is never faked, so it
         // stays correct even when the Bot Manager's Change Name has overwritten objData.strUsername.
-        public static function ownName():String
+        private static function ownName():String
         {
             var name:String = game.sfc.myUserName;
             return ((name == null) || (name.length == 0)) ? null : name.toLowerCase();
         }
 
         // This function returns the player's lowercase guild name, or null without a guild.
-        public static function guildName():String
+        private static function guildName():String
         {
             if ((game.world == null) || (game.world.myAvatar == null) || (game.world.myAvatar.objData == null))
             {
@@ -114,7 +129,7 @@ package grimoire.game
 
         // This function returns the lowercase room as the game displays it. A party room is "map-1234:party", and
         // updateAreaName shows only the part before the colon.
-        public static function roomName():String
+        private static function roomName():String
         {
             if ((game.world == null) || (game.world.strAreaName == null))
             {
@@ -123,82 +138,10 @@ package grimoire.game
             return game.world.strAreaName.split(":")[0].toLowerCase();
         }
 
-        // This function returns whether a display object sits in a chat line, in either chat.
-        public static function isChatLine(item:DisplayObject):Boolean
-        {
-            if (game.ui == null)
-            {
-                return false;
-            }
-            var chat2:* = chat2Lines();
-            var classic:* = classicLines();
-            for (var parent:DisplayObject = item.parent; parent != null; parent = parent.parent)
-            {
-                if ((parent == chat2) || (parent == classic))
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        // This function returns the parts of a chat line the mode is responsible for: the speaker, an emote's name and the
-        // room in a join message. The leak check scans only these, since what players write is left as it is.
-        public static function coveredChatText(text:String):String
-        {
-            var parts:Array = [];
-            var colon:int = text.indexOf(": ");
-            if (colon > -1)
-            {
-                parts.push(text.substring(0, colon));
-            }
-            var star:int = text.indexOf("*");
-            if ((star > -1) && EMOTE_PREFIX.test(text.substring(0, star + 1)))
-            {
-                parts.push(text.substr(star + 1).split(" ")[0]);
-            }
-            var join:Object = JOIN_MESSAGE.exec(text);
-            if (join != null)
-            {
-                parts.push(join[0].substr(join[1].length));
-            }
-            return parts.join(" ");
-        }
-
-        // This function returns where a lowercase word stands as a whole word in the text, or -1. It searches without a
-        // RegExp because names can hold regex characters, and follows the rule of C#'s HandlerChat.ReplaceOwnName.
-        public static function findWhole(text:String, word:String, start:int = 0):int
-        {
-            if ((word == null) || (word.length == 0))
-            {
-                return -1;
-            }
-            var lower:String = text.toLowerCase();
-            var index:int = lower.indexOf(word, start);
-            while (index > -1)
-            {
-                if ((!WORD_CHAR.test(lower.charAt(index - 1))) && (!WORD_CHAR.test(lower.charAt(index + word.length))))
-                {
-                    return index;
-                }
-                index = lower.indexOf(word, index + 1);
-            }
-            return -1;
-        }
-
-        // This function runs after frame scripts and before the frame is drawn, so text the game wrote earlier in the frame
-        // is replaced before it can appear. It runs only while the mode is on.
-        private static function onExitFrame(e:Event):void
-        {
-            stamp();
-        }
-
         // This function rewrites every surface the game may have redrawn. Each part can meet missing objects, because the
         // mode stays on through logins and map loads.
         private static function stamp():void
         {
-            stampServerList();
-
             var name:String = ownName();
             if ((name == null) || (game.world == null))
             {
@@ -219,21 +162,23 @@ package grimoire.game
                 stampPanels(name);
             }
             stampCopies(name);
+            stampJoinNotice();
             stampHouse(name);
         }
 
-        // This function veils the server list's greeting, which comes from the login name before sfc.myUserName is set.
-        private static function stampServerList():void
+        // This function veils the room in the "Joining ..." notice that World.gotoTown and the travel menu show through
+        // MsgBox.notify. The notice hides itself after a moment, so nothing is put back when the mode is turned off.
+        private static function stampJoinNotice():void
         {
-            var login:* = game.mcLogin;
-            if ((login == null) || (login.sl == null) || (login.sl.txtServerSelect == null))
+            var box:* = game.MsgBox;
+            if ((box == null) || (!box.visible) || (box.mcNoticeBubble == null) || (box.mcNoticeBubble.strNotice == null))
             {
                 return;
             }
-            var field:* = login.sl.txtServerSelect;
-            if (field.text.indexOf(SERVER_GREETING) > 0)
+            var field:* = box.mcNoticeBubble.strNotice;
+            if (field.text.indexOf(JOIN_NOTICE) == 0)
             {
-                setText(field, LABEL + SERVER_GREETING);
+                setText(field, JOIN_NOTICE + veiledRoom(field.text.substr(JOIN_NOTICE.length)));
             }
         }
 
@@ -443,10 +388,8 @@ package grimoire.game
 
         private static function veilCharPage(page:*):void
         {
-            for each (var nameField:String in PAGE_NAME_FIELDS)
-            {
-                setText(page[nameField], LABEL);
-            }
+            setText(page.txtUserName, LABEL);
+            setText(page.txtGuildName, GUILD_LABEL);
             for each (var gearField:String in PAGE_GEAR_FIELDS)
             {
                 setText(page[gearField], GEAR_LABEL);
@@ -489,7 +432,7 @@ package grimoire.game
             var map:* = game.world.map;
             if ((house != null) && (map != null) && ("txtHouse" in map) && (house.unm == name))
             {
-                setText(map.txtHouse, LABEL + "'s House");
+                setText(map.txtHouse, HOUSE_LABEL);
             }
         }
 
@@ -524,7 +467,7 @@ package grimoire.game
             }
             else if ((GUILD_FIELDS[field.name] == true) && (text == guild))
             {
-                field.text = LABEL;
+                field.text = GUILD_LABEL;
             }
         }
 
@@ -592,8 +535,29 @@ package grimoire.game
             var join:Object = JOIN_MESSAGE.exec(field.text);
             if (join != null)
             {
-                replaceRange(field, join.index + join[1].length, join.index + join[0].length, veiledRoom(join[0].substr(join[1].length)));
+                var start:int = join.index + join[1].length;
+                var room:String = join[0].substr(join[1].length);
+                var shown:String = veiledRoom(room);
+                replaceRange(field, start, join.index + join[0].length, shown);
+                veiledJoins[field] = { start: start, room: room, shown: shown };
             }
+        }
+
+        // This function puts the room back in every join message the chat still holds, where the line still shows the veiled
+        // room in that place. That includes lines a Chat2 filter tab has taken off screen, since Chat2 keeps them in its
+        // messages and re-attaches the same line later. Lines the classic chat drops are rebuilt from the game's own text.
+        private static function restoreJoins():void
+        {
+            for (var key:* in veiledJoins)
+            {
+                var field:TextField = TextField(key);
+                var join:Object = veiledJoins[key];
+                if (field.text.substr(join.start, join.shown.length) == join.shown)
+                {
+                    replaceRange(field, join.start, join.start + join.shown.length, join.room);
+                }
+            }
+            veiledJoins = new Dictionary(true);
         }
 
         // This function veils the name before a line's first ": " when it's the player's and only a timestamp, tag or "From "
@@ -604,15 +568,37 @@ package grimoire.game
             var start:int = text.indexOf(": ") - name.length;
             if ((start >= 0) && (text.substr(start, name.length).toLowerCase() == name) && SPEAKER_PREFIX.test(text.substring(0, start)))
             {
-                replaceRange(field, start, start + name.length, LABEL);
+                veilSpeakerAt(field, start, name.length);
                 return;
             }
             var star:int = text.indexOf("*");
             if ((star > -1) && EMOTE_PREFIX.test(text.substring(0, star + 1))
                 && (text.substr(star + 1, name.length).toLowerCase() == name) && (text.charAt(star + 1 + name.length) == " "))
             {
-                replaceRange(field, star + 1, star + 1 + name.length, LABEL);
+                veilSpeakerAt(field, star + 1, name.length);
             }
+        }
+
+        private static function veilSpeakerAt(field:TextField, start:int, length:int):void
+        {
+            veiledSpeakers[field] = { start: start, name: field.text.substr(start, length) };
+            replaceRange(field, start, start + length, LABEL);
+        }
+
+        // This function puts the player's name back as the speaker of every chat line veiled while the mode was on, where
+        // the line still shows the label in that place.
+        private static function restoreSpeakers():void
+        {
+            for (var key:* in veiledSpeakers)
+            {
+                var field:TextField = TextField(key);
+                var speaker:Object = veiledSpeakers[key];
+                if (field.text.substr(speaker.start, LABEL.length) == LABEL)
+                {
+                    replaceRange(field, speaker.start, speaker.start + LABEL.length, speaker.name);
+                }
+            }
+            veiledSpeakers = new Dictionary(true);
         }
 
         // This function replaces a range of text and keeps its format. Chat2 colours the parts of a line with setTextFormat,
@@ -639,13 +625,16 @@ package grimoire.game
             return ROOM_LABEL;
         }
 
-        // This function brings the player's identity back when the mode is turned off. Chat lines stay veiled because their
-        // original text isn't kept, and open lists show the real names when they are next opened.
+        // This function brings the player's identity back when the mode is turned off. Chat lines get the player's name back
+        // as their speaker, and join messages get their room back. Open lists show the real names when they are next opened.
+        // Join messages go first, because a speaker put back earlier in the same field would move where its room starts.
         private static function restore():void
         {
             unhookListClicks();
             veiledNames = new Dictionary(true);
             restoreCharPages();
+            restoreJoins();
+            restoreSpeakers();
             if (game.world == null)
             {
                 return;

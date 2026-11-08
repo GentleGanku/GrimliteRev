@@ -309,23 +309,10 @@
         // This function handles a chat line before the game sends it, and returns true when the game must not see it:
         // .ct travel shortcuts, the gullible easter egg, and the bot's own / commands, which C# runs and confirms through
         // the chatCommand return value. The game's own commands such as /join still reach it, and "/join map-1e99" gets a
-        // random room from 1001 to 99999 in place of 1e99 first. .anon and .anoncheck are temporary test commands for
-        // Anonymous Mode, until it has its Settings toggle.
+        // random room from 1001 to 99999 in place of 1e99 first.
         private static function handleChatLine(field:*):Boolean
         {
             var text:String = field.text;
-            if (text == ".anon")
-            {
-                Anonymous.setMode(Root.ShouldBeAnonymous != Root.trueString);
-                clearChat(field);
-                return true;
-            }
-            if (text == ".anoncheck")
-            {
-                AnonymousLeakCheck.run();
-                clearChat(field);
-                return true;
-            }
             if (text.indexOf(".ct") == 0)
             {
                 gotoCustomTravel(text);
