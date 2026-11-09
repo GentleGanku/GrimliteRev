@@ -52,7 +52,10 @@ namespace Grimoire.UI
             {
                 e.Graphics.FillRectangle(brush, e.Bounds);
             }
-            e.Graphics.DrawString(GetItemText(Items[e.Index]), e.Font, Brushes.White, e.Bounds, SingleLine);
+            using (SolidBrush text = new SolidBrush(Theme.Current.TextStrong))
+            {
+                e.Graphics.DrawString(GetItemText(Items[e.Index]), e.Font, text, e.Bounds, SingleLine);
+            }
         }
 
         #endregion

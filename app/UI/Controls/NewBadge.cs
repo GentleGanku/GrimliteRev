@@ -11,8 +11,7 @@ namespace Grimoire.UI
         #region Fields
 
         private const string Text = "NEW!";
-        private static readonly Font BadgeFont = new Font("Segoe UI", 6F, FontStyle.Bold);
-        private static readonly Size BadgeSize = TextRenderer.MeasureText(Text, BadgeFont, Size.Empty, TextFormatFlags.NoPadding);
+        private static readonly Size BadgeSize = TextRenderer.MeasureText(Text, Theme.Fonts.Badge, Size.Empty, TextFormatFlags.NoPadding);
 
         #endregion
 
@@ -45,7 +44,7 @@ namespace Grimoire.UI
         {
             ToolStripItem item = (ToolStripItem)sender;
             Point location = item.IsOnDropDown ? new Point(item.Width - BadgeSize.Width - 12, 2) : new Point(item.Width - BadgeSize.Width - 1, 0);
-            TextRenderer.DrawText(e.Graphics, Text, BadgeFont, location, Color.LimeGreen, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(e.Graphics, Text, Theme.Fonts.Badge, location, Theme.Current.Success, TextFormatFlags.NoPadding);
         }
 
         #endregion

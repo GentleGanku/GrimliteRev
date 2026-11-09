@@ -2,6 +2,7 @@
 using System.Drawing;
 using DarkUI.Forms;
 using DarkUI.Controls;
+using Grimoire.UI;
 
 namespace Grimoire.Utils
 {
@@ -37,15 +38,14 @@ namespace Grimoire.Utils
             inputBox.Text = title;
 
             RichTextBox label = new RichTextBox();
-            label.ForeColor = Color.White;
             label.Text = prompt;
             label.Location = new Point(5, 5);
             label.Multiline = true;
             label.BorderStyle = BorderStyle.None;
             label.Size = new Size(size.Width - 10, labelHeight);
             label.ReadOnly = true;
-            label.ForeColor = Color.White;
-            label.BackColor = Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
+            label.ForeColor = Theme.Current.TextStrong;
+            label.BackColor = Theme.Current.Background;
             label.TabIndex = 2;
             inputBox.Controls.Add(label);
 
@@ -59,7 +59,7 @@ namespace Grimoire.Utils
 
             DarkButton okButton = new DarkButton();
             okButton.DialogResult = DialogResult.OK;
-            okButton.BackColor = Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
+            okButton.BackColor = Theme.Current.Surface;
             okButton.Name = "okButton";
             okButton.Size = new Size(75, 23);
             okButton.Text = "OK";
@@ -67,7 +67,7 @@ namespace Grimoire.Utils
             inputBox.Controls.Add(okButton);
 
             DarkButton cancelButton = new DarkButton();
-            cancelButton.BackColor = Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
+            cancelButton.BackColor = Theme.Current.Surface;
             cancelButton.DialogResult = DialogResult.Cancel;
             cancelButton.Name = "cancelButton";
             cancelButton.Size = new Size(75, 23);

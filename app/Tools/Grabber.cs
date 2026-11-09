@@ -164,7 +164,7 @@ namespace Grimoire.Tools
                     {
                         try
                         {
-                            if ((treeNode2.ForeColor != Color.Gray) && !treeNode2.IsExpanded && (treeNode2.FirstNode.Text == "Loading.."))
+                            if ((treeNode2.ForeColor != Theme.Current.Muted) && !treeNode2.IsExpanded && (treeNode2.FirstNode.Text == "Loading.."))
                             {
                                 if (treeNode.TreeView.GetNodeAt(E.Location).Text == "Drops")
                                     Monster_Drops(treeNode2, item);
@@ -211,7 +211,7 @@ namespace Grimoire.Tools
         {
             try
             {
-                treeNode2.ForeColor = Color.Gray;
+                treeNode2.ForeColor = Theme.Current.Muted;
                 try
                 {
                     var web = new HtmlWeb();
@@ -303,7 +303,7 @@ namespace Grimoire.Tools
                     treeNode2.Nodes.Add("The Wiki is not available at the moment.");
                 }
                 treeNode2.Nodes.RemoveAt(0);
-                treeNode2.ForeColor = Color.Gainsboro;
+                treeNode2.ForeColor = Theme.Current.Text;
             }
             catch (Exception ex)
             {
