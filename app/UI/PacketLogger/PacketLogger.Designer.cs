@@ -47,7 +47,6 @@ namespace Grimoire.UI
             // 
             // btnStart
             // 
-            this.btnStart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnStart.BackColorUseGeneric = false;
             this.btnStart.Checked = false;
             this.btnStart.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -60,7 +59,6 @@ namespace Grimoire.UI
             // 
             // btnStop
             // 
-            this.btnStop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnStop.BackColorUseGeneric = false;
             this.btnStop.Checked = false;
             this.btnStop.Enabled = false;
@@ -74,7 +72,6 @@ namespace Grimoire.UI
             // 
             // btnCopy
             // 
-            this.btnCopy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnCopy.BackColorUseGeneric = false;
             this.btnCopy.Checked = false;
             this.btnCopy.Enabled = false;
@@ -88,7 +85,6 @@ namespace Grimoire.UI
             // 
             // btnClear
             // 
-            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnClear.BackColorUseGeneric = false;
             this.btnClear.Checked = false;
             this.btnClear.Enabled = false;
@@ -125,11 +121,9 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(451, 291);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.txtPackets);
-            this.Icon = global::Properties.Resources.GrimoireIcon;
             this.Name = "PacketLogger";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Packet Sniffer";

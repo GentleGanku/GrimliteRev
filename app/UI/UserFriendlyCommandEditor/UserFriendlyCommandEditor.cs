@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class UserFriendlyCommandEditor : DarkForm
+    public partial class UserFriendlyCommandEditor : ThemedForm
     {
         #region Fields
 

@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class PacketLogger : DarkForm
+    public partial class PacketLogger : ThemedForm
     {
         #region Constructors
 

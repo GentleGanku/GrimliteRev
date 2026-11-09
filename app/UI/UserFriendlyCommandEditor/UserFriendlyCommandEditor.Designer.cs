@@ -21,7 +21,6 @@ namespace Grimoire.UI
 
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserFriendlyCommandEditor));
             this.btnOK = new DarkUI.Controls.DarkButton();
             this.btnCancel = new DarkUI.Controls.DarkButton();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
@@ -34,7 +33,6 @@ namespace Grimoire.UI
             // 
             // btnOK
             // 
-            this.btnOK.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnOK.BackColorUseGeneric = false;
             this.btnOK.Checked = false;
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
@@ -47,7 +45,6 @@ namespace Grimoire.UI
             // 
             // btnCancel
             // 
-            this.btnCancel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnCancel.BackColorUseGeneric = false;
             this.btnCancel.Checked = false;
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
@@ -80,7 +77,6 @@ namespace Grimoire.UI
             // 
             this.btnRawCommand.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnRawCommand.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRawCommand.BackColorUseGeneric = false;
             this.btnRawCommand.Checked = false;
             this.btnRawCommand.DialogResult = System.Windows.Forms.DialogResult.Abort;
@@ -94,11 +90,9 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(308, 81);
             this.Controls.Add(this.btnRawCommand);
             this.Controls.Add(this.splitContainer1);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimizeBox = false;
             this.Name = "UserFriendlyCommandEditor";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;

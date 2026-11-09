@@ -42,11 +42,8 @@ namespace Grimoire.UI
             this.lstPackets.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstPackets.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstPackets.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lstPackets.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.lstPackets.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lstPackets.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lstPackets.FormattingEnabled = true;
             this.lstPackets.ItemHeight = 18;
             this.lstPackets.Location = new System.Drawing.Point(14, 12);
@@ -66,7 +63,6 @@ namespace Grimoire.UI
             // 
             // btnAdd
             // 
-            this.btnAdd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAdd.BackColorUseGeneric = false;
             this.btnAdd.Checked = false;
             this.btnAdd.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -79,7 +75,6 @@ namespace Grimoire.UI
             // 
             // btnClear
             // 
-            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnClear.BackColorUseGeneric = false;
             this.btnClear.Checked = false;
             this.btnClear.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -92,7 +87,6 @@ namespace Grimoire.UI
             // 
             // btnLoad
             // 
-            this.btnLoad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLoad.BackColorUseGeneric = false;
             this.btnLoad.Checked = false;
             this.btnLoad.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -105,7 +99,6 @@ namespace Grimoire.UI
             // 
             // btnSave
             // 
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSave.BackColorUseGeneric = false;
             this.btnSave.Checked = false;
             this.btnSave.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -118,7 +111,6 @@ namespace Grimoire.UI
             // 
             // btnStartAndStop
             // 
-            this.btnStartAndStop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnStartAndStop.BackColorUseGeneric = false;
             this.btnStartAndStop.Checked = false;
             this.btnStartAndStop.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -160,7 +152,6 @@ namespace Grimoire.UI
             // 
             // btnSend
             // 
-            this.btnSend.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSend.BackColorUseGeneric = false;
             this.btnSend.Checked = false;
             this.btnSend.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -173,7 +164,6 @@ namespace Grimoire.UI
             // 
             // btnRemove
             // 
-            this.btnRemove.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRemove.BackColorUseGeneric = false;
             this.btnRemove.Checked = false;
             this.btnRemove.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -214,12 +204,10 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(346, 230);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.txtPacket);
             this.Controls.Add(this.lstPackets);
-            this.Icon = global::Properties.Resources.GrimoireIcon;
             this.Name = "PacketSpammer";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Packet Spammer";

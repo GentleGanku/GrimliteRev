@@ -40,9 +40,7 @@ namespace Grimoire.UI
             // 
             // txtSend
             // 
-            this.txtSend.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.txtSend.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtSend.ForeColor = System.Drawing.Color.Gainsboro;
             this.txtSend.Location = new System.Drawing.Point(0, 0);
             this.txtSend.Name = "txtSend";
             this.txtSend.Size = new System.Drawing.Size(536, 100);
@@ -51,9 +49,7 @@ namespace Grimoire.UI
             // 
             // txtReceive
             // 
-            this.txtReceive.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.txtReceive.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtReceive.ForeColor = System.Drawing.Color.Gainsboro;
             this.txtReceive.Location = new System.Drawing.Point(0, 0);
             this.txtReceive.Name = "txtReceive";
             this.txtReceive.Size = new System.Drawing.Size(536, 228);
@@ -64,10 +60,8 @@ namespace Grimoire.UI
             // btnToServer
             // 
             this.btnToServer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnToServer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnToServer.BackColorUseGeneric = false;
             this.btnToServer.Checked = false;
-            this.btnToServer.ForeColor = System.Drawing.Color.Gainsboro;
             this.btnToServer.Location = new System.Drawing.Point(258, 3);
             this.btnToServer.Name = "btnToServer";
             this.btnToServer.Size = new System.Drawing.Size(88, 23);
@@ -79,7 +73,6 @@ namespace Grimoire.UI
             // 
             this.chkCapturePackets.AutoSize = true;
             this.chkCapturePackets.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.chkCapturePackets.ForeColor = System.Drawing.Color.Gainsboro;
             this.chkCapturePackets.Location = new System.Drawing.Point(0, 0);
             this.chkCapturePackets.Name = "chkCapturePackets";
             this.chkCapturePackets.Size = new System.Drawing.Size(124, 23);
@@ -90,10 +83,8 @@ namespace Grimoire.UI
             // btnToClient
             // 
             this.btnToClient.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnToClient.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnToClient.BackColorUseGeneric = false;
             this.btnToClient.Checked = false;
-            this.btnToClient.ForeColor = System.Drawing.Color.Gainsboro;
             this.btnToClient.Location = new System.Drawing.Point(352, 3);
             this.btnToClient.Name = "btnToClient";
             this.btnToClient.Size = new System.Drawing.Size(87, 23);
@@ -156,11 +147,9 @@ namespace Grimoire.UI
             // btnClearCaptured
             // 
             this.btnClearCaptured.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClearCaptured.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnClearCaptured.BackColorUseGeneric = false;
             this.btnClearCaptured.Checked = false;
             this.btnClearCaptured.Enabled = false;
-            this.btnClearCaptured.ForeColor = System.Drawing.Color.Gainsboro;
             this.btnClearCaptured.Location = new System.Drawing.Point(445, 3);
             this.btnClearCaptured.Name = "btnClearCaptured";
             this.btnClearCaptured.Size = new System.Drawing.Size(88, 23);
@@ -172,11 +161,9 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(561, 385);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.splitContainer1);
-            this.Icon = global::Properties.Resources.GrimoireIcon;
             this.Name = "PacketTamperer";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Packet Tamperer";

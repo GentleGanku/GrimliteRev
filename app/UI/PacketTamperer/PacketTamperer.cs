@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class PacketTamperer : DarkForm
+    public partial class PacketTamperer : ThemedForm
     {
         #region Constructors
 

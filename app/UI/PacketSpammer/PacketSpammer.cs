@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace Grimoire.UI
 {
-    public partial class PacketSpammer : DarkForm
+    public partial class PacketSpammer : ThemedForm
     {
         #region Fields
 
@@ -25,6 +25,7 @@ namespace Grimoire.UI
         public PacketSpammer()
         {
             InitializeComponent();
+            lstPackets.Font = Theme.Fonts.List;
             UpdateButtons();
         }
 
