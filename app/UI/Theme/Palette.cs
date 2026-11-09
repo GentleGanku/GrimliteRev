@@ -21,7 +21,6 @@ namespace Grimoire.UI
             ChartBackground = Color.FromArgb(60, 63, 65),
             Text = Color.FromArgb(220, 220, 220),
             TextStrong = Color.FromArgb(255, 255, 255),
-            TextDim = Color.FromArgb(200, 200, 200),
             TabText = Color.FromArgb(201, 203, 203),
             TabCloseMark = Color.FromArgb(245, 245, 245),
             Muted = Color.FromArgb(128, 128, 128),
@@ -29,7 +28,7 @@ namespace Grimoire.UI
             AccentText = Color.FromArgb(246, 64, 97),
             Disabled = Color.FromArgb(81, 81, 81),
             Border = Color.FromArgb(54, 61, 78),
-            TreeLine = Color.FromArgb(169, 169, 169),
+            Inactive = Color.FromArgb(169, 169, 169),
             Success = Color.FromArgb(50, 205, 50),
             Shades = new ControlShades
             {
@@ -116,15 +115,6 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// The slightly dimmer text of the main window's travel buttons.
-        /// </summary>
-        public Color TextDim
-        {
-            get;
-            private set;
-        }
-
-        /// <summary>
         /// Unselected tabs.
         /// </summary>
         public Color TabText
@@ -188,9 +178,9 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// The connecting lines of Bot Manager's bot tree.
+        /// The connecting lines of Bot Manager's bot tree, and its custom commands link while switched off.
         /// </summary>
-        public Color TreeLine
+        public Color Inactive
         {
             get;
             private set;

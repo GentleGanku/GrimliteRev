@@ -397,8 +397,7 @@ namespace Grimoire.UI
 
         private void lstCommands_MouseLeave(object sender, EventArgs e)
         {
-            Color lstCommandsBackColor = Color.FromArgb(28, 32, 40);
-            lstCommands.BackColor = lstCommandsBackColor;
+            lstCommands.BackColor = Theme.Current.Background;
         }
 
         private void multilineToggleToolStripMenuItem_Click(object sender, EventArgs e)

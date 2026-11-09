@@ -481,10 +481,8 @@ namespace Grimoire.UI
             this.lstCommands.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstCommands.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstCommands.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lstCommands.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.lstCommands.ForeColor = System.Drawing.Color.Gainsboro;
             this.lstCommands.FormattingEnabled = true;
             this.lstCommands.HorizontalScrollbar = true;
             this.lstCommands.IntegralHeight = false;
@@ -511,9 +509,7 @@ namespace Grimoire.UI
             this.lstBoosts.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstBoosts.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstBoosts.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lstBoosts.ForeColor = System.Drawing.Color.Gainsboro;
             this.lstBoosts.FormattingEnabled = true;
             this.lstBoosts.HorizontalScrollbar = true;
             this.lstBoosts.IntegralHeight = false;
@@ -532,9 +528,7 @@ namespace Grimoire.UI
             this.lstDrops.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstDrops.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstDrops.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lstDrops.ForeColor = System.Drawing.Color.Gainsboro;
             this.lstDrops.FormattingEnabled = true;
             this.lstDrops.HorizontalScrollbar = true;
             this.lstDrops.IntegralHeight = false;
@@ -553,9 +547,7 @@ namespace Grimoire.UI
             this.lstItems.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstItems.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstItems.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lstItems.ForeColor = System.Drawing.Color.Gainsboro;
             this.lstItems.FormattingEnabled = true;
             this.lstItems.HorizontalScrollbar = true;
             this.lstItems.IntegralHeight = false;
@@ -573,9 +565,7 @@ namespace Grimoire.UI
             this.lstQuests.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstQuests.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstQuests.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lstQuests.ForeColor = System.Drawing.Color.Gainsboro;
             this.lstQuests.FormattingEnabled = true;
             this.lstQuests.HorizontalScrollbar = true;
             this.lstQuests.IntegralHeight = false;
@@ -594,9 +584,7 @@ namespace Grimoire.UI
             this.lstSkills.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstSkills.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstSkills.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lstSkills.ForeColor = System.Drawing.Color.Gainsboro;
             this.lstSkills.FormattingEnabled = true;
             this.lstSkills.HorizontalScrollbar = true;
             this.lstSkills.IntegralHeight = false;
@@ -612,11 +600,7 @@ namespace Grimoire.UI
             // 
             // mainTabControl
             // 
-            this.mainTabControl.ActiveColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.mainTabControl.AllowDrop = true;
-            this.mainTabControl.BackTabColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.mainTabControl.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(61)))), ((int)(((byte)(78)))));
-            this.mainTabControl.ClosingButtonColor = System.Drawing.Color.WhiteSmoke;
             this.mainTabControl.ClosingMessage = null;
             this.mainTabControl.Controls.Add(this.tabInfo);
             this.mainTabControl.Controls.Add(this.tabCombat);
@@ -629,30 +613,24 @@ namespace Grimoire.UI
             this.mainTabControl.Controls.Add(this.tabOptions2);
             this.mainTabControl.Controls.Add(this.tabBots);
             this.mainTabControl.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.mainTabControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.mainTabControl.HeaderColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.mainTabControl.HorizontalLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
+            this.mainTabControl.Font = Theme.Fonts.Body;
             this.mainTabControl.HotTrack = true;
             this.mainTabControl.ItemSize = new System.Drawing.Size(48, 16);
             this.mainTabControl.Location = new System.Drawing.Point(0, 0);
             this.mainTabControl.Name = "mainTabControl";
             this.mainTabControl.Padding = new System.Drawing.Point(3, 2);
             this.mainTabControl.SelectedIndex = 0;
-            this.mainTabControl.SelectedTextColor = System.Drawing.Color.White;
             this.mainTabControl.ShowClosingButton = false;
             this.mainTabControl.ShowClosingMessage = false;
             this.mainTabControl.Size = new System.Drawing.Size(522, 344);
             this.mainTabControl.TabIndex = 146;
-            this.mainTabControl.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(203)))), ((int)(((byte)(203)))));
             this.mainTabControl.Selected += new System.Windows.Forms.TabControlEventHandler(this.tabControl1_Selected);
             // 
             // tabInfo
             // 
-            this.tabInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabInfo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabInfo.Controls.Add(this.panel5);
-            this.tabInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabInfo.ForeColor = System.Drawing.Color.Gainsboro;
+            this.tabInfo.Font = Theme.Fonts.Body;
             this.tabInfo.Location = new System.Drawing.Point(4, 20);
             this.tabInfo.Name = "tabInfo";
             this.tabInfo.Padding = new System.Windows.Forms.Padding(3);
@@ -675,9 +653,7 @@ namespace Grimoire.UI
             // richTextBox2
             // 
             this.richTextBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.richTextBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.richTextBox2.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.richTextBox2.ForeColor = System.Drawing.Color.Gainsboro;
             this.richTextBox2.Location = new System.Drawing.Point(3, 285);
             this.richTextBox2.Name = "richTextBox2";
             this.richTextBox2.ShortcutsEnabled = false;
@@ -689,11 +665,9 @@ namespace Grimoire.UI
             // 
             // rtbInfo
             // 
-            this.rtbInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.rtbInfo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.rtbInfo.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.rtbInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.rtbInfo.ForeColor = System.Drawing.Color.Gainsboro;
+            this.rtbInfo.Font = Theme.Fonts.Large;
             this.rtbInfo.HideSelection = false;
             this.rtbInfo.Location = new System.Drawing.Point(0, 0);
             this.rtbInfo.Name = "rtbInfo";
@@ -705,7 +679,6 @@ namespace Grimoire.UI
             // 
             // tabCombat
             // 
-            this.tabCombat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabCombat.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabCombat.Controls.Add(this.darkGroupBox30);
             this.tabCombat.Controls.Add(this.darkGroupBox29);
@@ -717,7 +690,6 @@ namespace Grimoire.UI
             this.tabCombat.Controls.Add(this.chkExistQuest);
             this.tabCombat.Controls.Add(this.chkExitRest);
             this.tabCombat.Controls.Add(this.chkAllSkillsCD);
-            this.tabCombat.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabCombat.Location = new System.Drawing.Point(4, 20);
             this.tabCombat.Margin = new System.Windows.Forms.Padding(0);
             this.tabCombat.Name = "tabCombat";
@@ -746,7 +718,7 @@ namespace Grimoire.UI
             // chkSkillCmdTargetSelf
             // 
             this.chkSkillCmdTargetSelf.AutoSize = true;
-            this.chkSkillCmdTargetSelf.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.chkSkillCmdTargetSelf.Font = Theme.Fonts.Compact;
             this.chkSkillCmdTargetSelf.Location = new System.Drawing.Point(133, 49);
             this.chkSkillCmdTargetSelf.Name = "chkSkillCmdTargetSelf";
             this.chkSkillCmdTargetSelf.Size = new System.Drawing.Size(98, 21);
@@ -779,7 +751,6 @@ namespace Grimoire.UI
             // txtSkillCmdHPMP
             // 
             this.txtSkillCmdHPMP.AutoSize = true;
-            this.txtSkillCmdHPMP.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.txtSkillCmdHPMP.Location = new System.Drawing.Point(130, 13);
             this.txtSkillCmdHPMP.Name = "txtSkillCmdHPMP";
             this.txtSkillCmdHPMP.Size = new System.Drawing.Size(71, 17);
@@ -788,7 +759,6 @@ namespace Grimoire.UI
             // 
             // darkLabel10
             // 
-            this.darkLabel10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel10.Location = new System.Drawing.Point(231, 13);
             this.darkLabel10.Name = "darkLabel10";
             this.darkLabel10.Size = new System.Drawing.Size(21, 13);
@@ -797,7 +767,7 @@ namespace Grimoire.UI
             // 
             // chkSkillCmdWait
             // 
-            this.chkSkillCmdWait.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.chkSkillCmdWait.Font = Theme.Fonts.Compact;
             this.chkSkillCmdWait.Location = new System.Drawing.Point(133, 32);
             this.chkSkillCmdWait.Name = "chkSkillCmdWait";
             this.chkSkillCmdWait.Size = new System.Drawing.Size(94, 17);
@@ -816,7 +786,6 @@ namespace Grimoire.UI
             // 
             // btnSkillCmd
             // 
-            this.btnSkillCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSkillCmd.BackColorUseGeneric = false;
             this.btnSkillCmd.Checked = false;
             this.btnSkillCmd.Location = new System.Drawing.Point(6, 38);
@@ -875,7 +844,6 @@ namespace Grimoire.UI
             // 
             // btnAddSafe
             // 
-            this.btnAddSafe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAddSafe.BackColorUseGeneric = false;
             this.btnAddSafe.Checked = false;
             this.btnAddSafe.Location = new System.Drawing.Point(6, 34);
@@ -887,7 +855,6 @@ namespace Grimoire.UI
             // 
             // btnAddSkill
             // 
-            this.btnAddSkill.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAddSkill.BackColorUseGeneric = false;
             this.btnAddSkill.Checked = false;
             this.btnAddSkill.Location = new System.Drawing.Point(44, 16);
@@ -930,7 +897,6 @@ namespace Grimoire.UI
             // 
             // btnAddSkillSet
             // 
-            this.btnAddSkillSet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAddSkillSet.BackColorUseGeneric = false;
             this.btnAddSkillSet.Checked = false;
             this.btnAddSkillSet.Location = new System.Drawing.Point(6, 79);
@@ -943,7 +909,6 @@ namespace Grimoire.UI
             // darkLabel2
             // 
             this.darkLabel2.AutoSize = true;
-            this.darkLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel2.Location = new System.Drawing.Point(179, 102);
             this.darkLabel2.Name = "darkLabel2";
             this.darkLabel2.Size = new System.Drawing.Size(26, 17);
@@ -952,7 +917,6 @@ namespace Grimoire.UI
             // 
             // btnUseSkillSet
             // 
-            this.btnUseSkillSet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnUseSkillSet.BackColorUseGeneric = false;
             this.btnUseSkillSet.Checked = false;
             this.btnUseSkillSet.Location = new System.Drawing.Point(6, 98);
@@ -1018,7 +982,6 @@ namespace Grimoire.UI
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label2.Location = new System.Drawing.Point(179, 64);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(30, 17);
@@ -1066,7 +1029,6 @@ namespace Grimoire.UI
             // label13
             // 
             this.label13.AutoSize = true;
-            this.label13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label13.Location = new System.Drawing.Point(119, 84);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(71, 17);
@@ -1086,7 +1048,6 @@ namespace Grimoire.UI
             // 
             // btnCancelAutoAttackCmd
             // 
-            this.btnCancelAutoAttackCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnCancelAutoAttackCmd.BackColorUseGeneric = false;
             this.btnCancelAutoAttackCmd.Checked = false;
             this.btnCancelAutoAttackCmd.Location = new System.Drawing.Point(6, 41);
@@ -1098,7 +1059,6 @@ namespace Grimoire.UI
             // 
             // btnCancelTargetCmd
             // 
-            this.btnCancelTargetCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnCancelTargetCmd.BackColorUseGeneric = false;
             this.btnCancelTargetCmd.Checked = false;
             this.btnCancelTargetCmd.Location = new System.Drawing.Point(6, 19);
@@ -1129,7 +1089,6 @@ namespace Grimoire.UI
             // label12
             // 
             this.label12.AutoSize = true;
-            this.label12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label12.Location = new System.Drawing.Point(3, 16);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(52, 17);
@@ -1193,7 +1152,6 @@ namespace Grimoire.UI
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label10.Location = new System.Drawing.Point(115, 53);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(30, 17);
@@ -1203,7 +1161,6 @@ namespace Grimoire.UI
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label11.Location = new System.Drawing.Point(115, 33);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(30, 17);
@@ -1212,7 +1169,6 @@ namespace Grimoire.UI
             // 
             // btnRestF
             // 
-            this.btnRestF.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRestF.BackColorUseGeneric = false;
             this.btnRestF.Checked = false;
             this.btnRestF.Location = new System.Drawing.Point(65, 74);
@@ -1224,7 +1180,6 @@ namespace Grimoire.UI
             // 
             // btnRest
             // 
-            this.btnRest.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRest.BackColorUseGeneric = false;
             this.btnRest.Checked = false;
             this.btnRest.Location = new System.Drawing.Point(6, 74);
@@ -1253,7 +1208,6 @@ namespace Grimoire.UI
             // 
             this.rbItems.AutoSize = true;
             this.rbItems.Checked = true;
-            this.rbItems.ForeColor = System.Drawing.Color.Gainsboro;
             this.rbItems.Location = new System.Drawing.Point(6, 19);
             this.rbItems.Name = "rbItems";
             this.rbItems.Size = new System.Drawing.Size(62, 21);
@@ -1263,7 +1217,6 @@ namespace Grimoire.UI
             // 
             // btnKillF
             // 
-            this.btnKillF.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnKillF.BackColorUseGeneric = false;
             this.btnKillF.Checked = false;
             this.btnKillF.Location = new System.Drawing.Point(6, 96);
@@ -1276,7 +1229,6 @@ namespace Grimoire.UI
             // rbTemp
             // 
             this.rbTemp.AutoSize = true;
-            this.rbTemp.ForeColor = System.Drawing.Color.Gainsboro;
             this.rbTemp.Location = new System.Drawing.Point(56, 19);
             this.rbTemp.Name = "rbTemp";
             this.rbTemp.Size = new System.Drawing.Size(102, 21);
@@ -1337,7 +1289,6 @@ namespace Grimoire.UI
             // 
             // btnKill
             // 
-            this.btnKill.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnKill.BackColorUseGeneric = false;
             this.btnKill.Checked = false;
             this.btnKill.Location = new System.Drawing.Point(6, 38);
@@ -1349,7 +1300,6 @@ namespace Grimoire.UI
             // 
             // btnAttack
             // 
-            this.btnAttack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAttack.BackColorUseGeneric = false;
             this.btnAttack.Checked = false;
             this.btnAttack.Location = new System.Drawing.Point(61, 38);
@@ -1362,7 +1312,7 @@ namespace Grimoire.UI
             // chkSkillCD
             // 
             this.chkSkillCD.AutoSize = true;
-            this.chkSkillCD.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.chkSkillCD.Font = Theme.Fonts.Compact;
             this.chkSkillCD.Location = new System.Drawing.Point(3, 243);
             this.chkSkillCD.Name = "chkSkillCD";
             this.chkSkillCD.Size = new System.Drawing.Size(185, 21);
@@ -1371,7 +1321,7 @@ namespace Grimoire.UI
             // 
             // chkExistQuest
             // 
-            this.chkExistQuest.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.chkExistQuest.Font = Theme.Fonts.Compact;
             this.chkExistQuest.Location = new System.Drawing.Point(3, 289);
             this.chkExistQuest.Name = "chkExistQuest";
             this.chkExistQuest.Size = new System.Drawing.Size(198, 17);
@@ -1381,7 +1331,7 @@ namespace Grimoire.UI
             // chkExitRest
             // 
             this.chkExitRest.AutoSize = true;
-            this.chkExitRest.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.chkExitRest.Font = Theme.Fonts.Compact;
             this.chkExitRest.Location = new System.Drawing.Point(3, 266);
             this.chkExitRest.Name = "chkExitRest";
             this.chkExitRest.Size = new System.Drawing.Size(194, 21);
@@ -1390,7 +1340,7 @@ namespace Grimoire.UI
             // 
             // chkAllSkillsCD
             // 
-            this.chkAllSkillsCD.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.chkAllSkillsCD.Font = Theme.Fonts.Compact;
             this.chkAllSkillsCD.Location = new System.Drawing.Point(3, 214);
             this.chkAllSkillsCD.Name = "chkAllSkillsCD";
             this.chkAllSkillsCD.Size = new System.Drawing.Size(198, 30);
@@ -1399,7 +1349,6 @@ namespace Grimoire.UI
             // 
             // tabItem
             // 
-            this.tabItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabItem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabItem.Controls.Add(this.darkGroupBox5);
             this.tabItem.Controls.Add(this.darkGroupBox4);
@@ -1417,7 +1366,6 @@ namespace Grimoire.UI
             this.tabItem.Controls.Add(this.btnUnbanklst);
             this.tabItem.Controls.Add(this.txtItem);
             this.tabItem.Controls.Add(this.cbItemCmds);
-            this.tabItem.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabItem.Location = new System.Drawing.Point(4, 20);
             this.tabItem.Margin = new System.Windows.Forms.Padding(0);
             this.tabItem.Name = "tabItem";
@@ -1439,7 +1387,6 @@ namespace Grimoire.UI
             // 
             // btnMapItem
             // 
-            this.btnMapItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnMapItem.BackColorUseGeneric = false;
             this.btnMapItem.Checked = false;
             this.btnMapItem.Location = new System.Drawing.Point(4, 38);
@@ -1512,8 +1459,7 @@ namespace Grimoire.UI
             // darkLabel11
             // 
             this.darkLabel11.AutoSize = true;
-            this.darkLabel11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.darkLabel11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
+            this.darkLabel11.Font = Theme.Fonts.Underline;
             this.darkLabel11.Location = new System.Drawing.Point(6, 219);
             this.darkLabel11.Name = "darkLabel11";
             this.darkLabel11.Size = new System.Drawing.Size(41, 17);
@@ -1531,8 +1477,7 @@ namespace Grimoire.UI
             // darkLabel12
             // 
             this.darkLabel12.AutoSize = true;
-            this.darkLabel12.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.darkLabel12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
+            this.darkLabel12.Font = Theme.Fonts.Underline;
             this.darkLabel12.Location = new System.Drawing.Point(6, 138);
             this.darkLabel12.Name = "darkLabel12";
             this.darkLabel12.Size = new System.Drawing.Size(41, 17);
@@ -1542,8 +1487,7 @@ namespace Grimoire.UI
             // darkLabel3
             // 
             this.darkLabel3.AutoSize = true;
-            this.darkLabel3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.darkLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
+            this.darkLabel3.Font = Theme.Fonts.Underline;
             this.darkLabel3.Location = new System.Drawing.Point(6, 18);
             this.darkLabel3.Name = "darkLabel3";
             this.darkLabel3.Size = new System.Drawing.Size(46, 17);
@@ -1561,7 +1505,6 @@ namespace Grimoire.UI
             // chkPickupAll
             // 
             this.chkPickupAll.AutoSize = true;
-            this.chkPickupAll.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.chkPickupAll.Location = new System.Drawing.Point(9, 34);
             this.chkPickupAll.Name = "chkPickupAll";
             this.chkPickupAll.Size = new System.Drawing.Size(131, 21);
@@ -1597,7 +1540,6 @@ namespace Grimoire.UI
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label1.Location = new System.Drawing.Point(58, 112);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(90, 17);
@@ -1659,7 +1601,6 @@ namespace Grimoire.UI
             // 
             // chkBuyManual
             // 
-            this.chkBuyManual.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.chkBuyManual.Location = new System.Drawing.Point(135, 86);
             this.chkBuyManual.Name = "chkBuyManual";
             this.chkBuyManual.Size = new System.Drawing.Size(54, 17);
@@ -1669,7 +1610,6 @@ namespace Grimoire.UI
             // darkLabel1
             // 
             this.darkLabel1.AutoSize = true;
-            this.darkLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel1.Location = new System.Drawing.Point(3, 89);
             this.darkLabel1.Name = "darkLabel1";
             this.darkLabel1.Size = new System.Drawing.Size(98, 17);
@@ -1708,7 +1648,6 @@ namespace Grimoire.UI
             // 
             // btnBuyItemByID
             // 
-            this.btnBuyItemByID.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBuyItemByID.BackColorUseGeneric = false;
             this.btnBuyItemByID.Checked = false;
             this.btnBuyItemByID.Location = new System.Drawing.Point(6, 129);
@@ -1748,7 +1687,6 @@ namespace Grimoire.UI
             // 
             // btnBuyFastByID
             // 
-            this.btnBuyFastByID.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBuyFastByID.BackColorUseGeneric = false;
             this.btnBuyFastByID.Checked = false;
             this.btnBuyFastByID.Location = new System.Drawing.Point(98, 129);
@@ -1760,7 +1698,6 @@ namespace Grimoire.UI
             // 
             // btnLoadShop
             // 
-            this.btnLoadShop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLoadShop.BackColorUseGeneric = false;
             this.btnLoadShop.Checked = false;
             this.btnLoadShop.Location = new System.Drawing.Point(66, 16);
@@ -1782,7 +1719,6 @@ namespace Grimoire.UI
             // 
             // btnBuy
             // 
-            this.btnBuy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBuy.BackColorUseGeneric = false;
             this.btnBuy.Checked = false;
             this.btnBuy.Location = new System.Drawing.Point(6, 58);
@@ -1794,7 +1730,6 @@ namespace Grimoire.UI
             // 
             // btnBuyFast
             // 
-            this.btnBuyFast.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBuyFast.BackColorUseGeneric = false;
             this.btnBuyFast.Checked = false;
             this.btnBuyFast.Location = new System.Drawing.Point(98, 58);
@@ -1819,7 +1754,6 @@ namespace Grimoire.UI
             // btnWhitelistClear
             // 
             this.btnWhitelistClear.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnWhitelistClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnWhitelistClear.BackColorUseGeneric = false;
             this.btnWhitelistClear.Checked = false;
             this.btnWhitelistClear.Location = new System.Drawing.Point(4, 40);
@@ -1832,7 +1766,6 @@ namespace Grimoire.UI
             // btnWhitelistOn
             // 
             this.btnWhitelistOn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnWhitelistOn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnWhitelistOn.BackColorUseGeneric = false;
             this.btnWhitelistOn.Checked = false;
             this.btnWhitelistOn.Location = new System.Drawing.Point(4, 16);
@@ -1845,7 +1778,6 @@ namespace Grimoire.UI
             // btnWhitelistOff
             // 
             this.btnWhitelistOff.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnWhitelistOff.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnWhitelistOff.BackColorUseGeneric = false;
             this.btnWhitelistOff.Checked = false;
             this.btnWhitelistOff.Location = new System.Drawing.Point(36, 16);
@@ -1857,7 +1789,6 @@ namespace Grimoire.UI
             // 
             // btnBoost
             // 
-            this.btnBoost.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBoost.BackColorUseGeneric = false;
             this.btnBoost.Checked = false;
             this.btnBoost.Location = new System.Drawing.Point(149, 113);
@@ -1879,7 +1810,6 @@ namespace Grimoire.UI
             // 
             // btnSwap
             // 
-            this.btnSwap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSwap.BackColorUseGeneric = false;
             this.btnSwap.Checked = false;
             this.btnSwap.Location = new System.Drawing.Point(6, 109);
@@ -1911,7 +1841,6 @@ namespace Grimoire.UI
             // 
             // btnWhitelist
             // 
-            this.btnWhitelist.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnWhitelist.BackColorUseGeneric = false;
             this.btnWhitelist.Checked = false;
             this.btnWhitelist.Location = new System.Drawing.Point(149, 44);
@@ -1923,7 +1852,6 @@ namespace Grimoire.UI
             // 
             // btnBoth
             // 
-            this.btnBoth.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBoth.BackColorUseGeneric = false;
             this.btnBoth.Checked = false;
             this.btnBoth.Location = new System.Drawing.Point(149, 23);
@@ -1945,7 +1873,6 @@ namespace Grimoire.UI
             // 
             // btnItem
             // 
-            this.btnItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnItem.BackColorUseGeneric = false;
             this.btnItem.Checked = false;
             this.btnItem.Location = new System.Drawing.Point(6, 43);
@@ -1957,7 +1884,6 @@ namespace Grimoire.UI
             // 
             // btnUnbanklst
             // 
-            this.btnUnbanklst.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnUnbanklst.BackColorUseGeneric = false;
             this.btnUnbanklst.Checked = false;
             this.btnUnbanklst.Location = new System.Drawing.Point(149, 65);
@@ -1998,11 +1924,9 @@ namespace Grimoire.UI
             // 
             // tabMap
             // 
-            this.tabMap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabMap.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabMap.Controls.Add(this.darkGroupBox18);
             this.tabMap.Controls.Add(this.darkGroupBox1);
-            this.tabMap.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabMap.Location = new System.Drawing.Point(4, 20);
             this.tabMap.Margin = new System.Windows.Forms.Padding(0);
             this.tabMap.Name = "tabMap";
@@ -2031,7 +1955,6 @@ namespace Grimoire.UI
             // darkLabel5
             // 
             this.darkLabel5.AutoSize = true;
-            this.darkLabel5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel5.Location = new System.Drawing.Point(3, 16);
             this.darkLabel5.Name = "darkLabel5";
             this.darkLabel5.Size = new System.Drawing.Size(63, 17);
@@ -2069,7 +1992,6 @@ namespace Grimoire.UI
             // darkLabel6
             // 
             this.darkLabel6.AutoSize = true;
-            this.darkLabel6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel6.Location = new System.Drawing.Point(73, 16);
             this.darkLabel6.Name = "darkLabel6";
             this.darkLabel6.Size = new System.Drawing.Size(63, 17);
@@ -2106,7 +2028,6 @@ namespace Grimoire.UI
             // 
             // btnWalk
             // 
-            this.btnWalk.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnWalk.BackColorUseGeneric = false;
             this.btnWalk.Checked = false;
             this.btnWalk.Location = new System.Drawing.Point(6, 72);
@@ -2118,7 +2039,6 @@ namespace Grimoire.UI
             // 
             // btnSetSpawn
             // 
-            this.btnSetSpawn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetSpawn.BackColorUseGeneric = false;
             this.btnSetSpawn.Checked = false;
             this.btnSetSpawn.Location = new System.Drawing.Point(6, 114);
@@ -2130,7 +2050,6 @@ namespace Grimoire.UI
             // 
             // btnWalkCur
             // 
-            this.btnWalkCur.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnWalkCur.BackColorUseGeneric = false;
             this.btnWalkCur.Checked = false;
             this.btnWalkCur.Location = new System.Drawing.Point(6, 51);
@@ -2142,7 +2061,6 @@ namespace Grimoire.UI
             // 
             // btnWalkRdm
             // 
-            this.btnWalkRdm.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnWalkRdm.BackColorUseGeneric = false;
             this.btnWalkRdm.Checked = false;
             this.btnWalkRdm.Location = new System.Drawing.Point(6, 93);
@@ -2204,7 +2122,6 @@ namespace Grimoire.UI
             // 
             // btnCurrBlank
             // 
-            this.btnCurrBlank.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnCurrBlank.BackColorUseGeneric = false;
             this.btnCurrBlank.Checked = false;
             this.btnCurrBlank.Location = new System.Drawing.Point(124, 37);
@@ -2216,7 +2133,6 @@ namespace Grimoire.UI
             // 
             // btnJoin
             // 
-            this.btnJoin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnJoin.BackColorUseGeneric = false;
             this.btnJoin.Checked = false;
             this.btnJoin.Location = new System.Drawing.Point(6, 57);
@@ -2248,7 +2164,6 @@ namespace Grimoire.UI
             // 
             // btnCurrCell
             // 
-            this.btnCurrCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnCurrCell.BackColorUseGeneric = false;
             this.btnCurrCell.Checked = false;
             this.btnCurrCell.Location = new System.Drawing.Point(173, 38);
@@ -2260,7 +2175,6 @@ namespace Grimoire.UI
             // 
             // btnJump
             // 
-            this.btnJump.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnJump.BackColorUseGeneric = false;
             this.btnJump.Checked = false;
             this.btnJump.Location = new System.Drawing.Point(173, 57);
@@ -2272,7 +2186,6 @@ namespace Grimoire.UI
             // 
             // btnCellSwap
             // 
-            this.btnCellSwap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnCellSwap.BackColorUseGeneric = false;
             this.btnCellSwap.Checked = false;
             this.btnCellSwap.Location = new System.Drawing.Point(124, 57);
@@ -2284,7 +2197,6 @@ namespace Grimoire.UI
             // 
             // button2
             // 
-            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.button2.BackColorUseGeneric = false;
             this.button2.Checked = false;
             this.button2.Location = new System.Drawing.Point(124, 19);
@@ -2296,12 +2208,10 @@ namespace Grimoire.UI
             // 
             // tabQuest
             // 
-            this.tabQuest.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabQuest.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabQuest.Controls.Add(this.darkGroupBox31);
             this.tabQuest.Controls.Add(this.darkGroupBox20);
             this.tabQuest.Controls.Add(this.darkGroupBox21);
-            this.tabQuest.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabQuest.Location = new System.Drawing.Point(4, 20);
             this.tabQuest.Margin = new System.Windows.Forms.Padding(0);
             this.tabQuest.Name = "tabQuest";
@@ -2322,7 +2232,6 @@ namespace Grimoire.UI
             // 
             // chkReloginOnQuestFailure
             // 
-            this.chkReloginOnQuestFailure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.chkReloginOnQuestFailure.Checked = true;
             this.chkReloginOnQuestFailure.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkReloginOnQuestFailure.Location = new System.Drawing.Point(6, 16);
@@ -2349,7 +2258,6 @@ namespace Grimoire.UI
             // 
             // btnQuestlistClearCmd
             // 
-            this.btnQuestlistClearCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnQuestlistClearCmd.BackColorUseGeneric = false;
             this.btnQuestlistClearCmd.Checked = false;
             this.btnQuestlistClearCmd.Location = new System.Drawing.Point(7, 94);
@@ -2379,7 +2287,6 @@ namespace Grimoire.UI
             // darkLabel7
             // 
             this.darkLabel7.AutoSize = true;
-            this.darkLabel7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel7.Location = new System.Drawing.Point(6, 17);
             this.darkLabel7.Name = "darkLabel7";
             this.darkLabel7.Size = new System.Drawing.Size(67, 17);
@@ -2389,7 +2296,6 @@ namespace Grimoire.UI
             // chkQuestlistItemID
             // 
             this.chkQuestlistItemID.AutoSize = true;
-            this.chkQuestlistItemID.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.chkQuestlistItemID.Location = new System.Drawing.Point(86, 16);
             this.chkQuestlistItemID.Name = "chkQuestlistItemID";
             this.chkQuestlistItemID.Size = new System.Drawing.Size(77, 21);
@@ -2399,7 +2305,6 @@ namespace Grimoire.UI
             // 
             // btnQuestlistRemoveCmd
             // 
-            this.btnQuestlistRemoveCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnQuestlistRemoveCmd.BackColorUseGeneric = false;
             this.btnQuestlistRemoveCmd.Checked = false;
             this.btnQuestlistRemoveCmd.Location = new System.Drawing.Point(7, 73);
@@ -2411,7 +2316,6 @@ namespace Grimoire.UI
             // 
             // btnQuestlistAddCmd
             // 
-            this.btnQuestlistAddCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnQuestlistAddCmd.BackColorUseGeneric = false;
             this.btnQuestlistAddCmd.Checked = false;
             this.btnQuestlistAddCmd.Location = new System.Drawing.Point(7, 52);
@@ -2457,7 +2361,6 @@ namespace Grimoire.UI
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label4.Location = new System.Drawing.Point(6, 17);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(67, 17);
@@ -2466,7 +2369,6 @@ namespace Grimoire.UI
             // 
             // btnQuestAccept
             // 
-            this.btnQuestAccept.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnQuestAccept.BackColorUseGeneric = false;
             this.btnQuestAccept.Checked = false;
             this.btnQuestAccept.Location = new System.Drawing.Point(9, 73);
@@ -2479,7 +2381,6 @@ namespace Grimoire.UI
             // chkQuestItem
             // 
             this.chkQuestItem.AutoSize = true;
-            this.chkQuestItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.chkQuestItem.Location = new System.Drawing.Point(67, 16);
             this.chkQuestItem.Name = "chkQuestItem";
             this.chkQuestItem.Size = new System.Drawing.Size(77, 21);
@@ -2489,7 +2390,6 @@ namespace Grimoire.UI
             // 
             // btnQuestComplete
             // 
-            this.btnQuestComplete.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnQuestComplete.BackColorUseGeneric = false;
             this.btnQuestComplete.Checked = false;
             this.btnQuestComplete.Location = new System.Drawing.Point(9, 94);
@@ -2501,7 +2401,6 @@ namespace Grimoire.UI
             // 
             // btnQuestAdd
             // 
-            this.btnQuestAdd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnQuestAdd.BackColorUseGeneric = false;
             this.btnQuestAdd.Checked = false;
             this.btnQuestAdd.Location = new System.Drawing.Point(9, 52);
@@ -2513,7 +2412,6 @@ namespace Grimoire.UI
             // 
             // tabMisc
             // 
-            this.tabMisc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabMisc.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabMisc.Controls.Add(this.darkGroupBox24);
             this.tabMisc.Controls.Add(this.darkGroupBox23);
@@ -2523,7 +2421,6 @@ namespace Grimoire.UI
             this.tabMisc.Controls.Add(this.darkGroupBox12);
             this.tabMisc.Controls.Add(this.darkGroupBox8);
             this.tabMisc.Controls.Add(this.darkGroupBox7);
-            this.tabMisc.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabMisc.Location = new System.Drawing.Point(4, 20);
             this.tabMisc.Margin = new System.Windows.Forms.Padding(0);
             this.tabMisc.Name = "tabMisc";
@@ -2553,7 +2450,6 @@ namespace Grimoire.UI
             // darkLabel9
             // 
             this.darkLabel9.AutoSize = true;
-            this.darkLabel9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel9.Location = new System.Drawing.Point(228, 46);
             this.darkLabel9.Name = "darkLabel9";
             this.darkLabel9.Size = new System.Drawing.Size(48, 17);
@@ -2563,7 +2459,6 @@ namespace Grimoire.UI
             // darkLabel8
             // 
             this.darkLabel8.AutoSize = true;
-            this.darkLabel8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel8.Location = new System.Drawing.Point(3, 46);
             this.darkLabel8.Name = "darkLabel8";
             this.darkLabel8.Size = new System.Drawing.Size(29, 17);
@@ -2600,7 +2495,6 @@ namespace Grimoire.UI
             // 
             // btnPacketSpamOffCmd
             // 
-            this.btnPacketSpamOffCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnPacketSpamOffCmd.BackColorUseGeneric = false;
             this.btnPacketSpamOffCmd.Checked = false;
             this.btnPacketSpamOffCmd.Location = new System.Drawing.Point(192, 42);
@@ -2612,7 +2506,6 @@ namespace Grimoire.UI
             // 
             // btnPacketSpamOnCmd
             // 
-            this.btnPacketSpamOnCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnPacketSpamOnCmd.BackColorUseGeneric = false;
             this.btnPacketSpamOnCmd.Checked = false;
             this.btnPacketSpamOnCmd.Location = new System.Drawing.Point(163, 42);
@@ -2625,7 +2518,6 @@ namespace Grimoire.UI
             // darkLabel4
             // 
             this.darkLabel4.AutoSize = true;
-            this.darkLabel4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel4.Location = new System.Drawing.Point(124, 46);
             this.darkLabel4.Name = "darkLabel4";
             this.darkLabel4.Size = new System.Drawing.Size(48, 17);
@@ -2642,7 +2534,6 @@ namespace Grimoire.UI
             // 
             // btnServerPacket
             // 
-            this.btnServerPacket.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnServerPacket.BackColorUseGeneric = false;
             this.btnServerPacket.Checked = false;
             this.btnServerPacket.Location = new System.Drawing.Point(28, 42);
@@ -2654,7 +2545,6 @@ namespace Grimoire.UI
             // 
             // btnClientPacket
             // 
-            this.btnClientPacket.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnClientPacket.BackColorUseGeneric = false;
             this.btnClientPacket.Checked = false;
             this.btnClientPacket.Location = new System.Drawing.Point(75, 42);
@@ -2685,7 +2575,6 @@ namespace Grimoire.UI
             // 
             // btnLoadCmd
             // 
-            this.btnLoadCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLoadCmd.BackColorUseGeneric = false;
             this.btnLoadCmd.Checked = false;
             this.btnLoadCmd.Location = new System.Drawing.Point(5, 17);
@@ -2697,7 +2586,6 @@ namespace Grimoire.UI
             // 
             // btnLogout
             // 
-            this.btnLogout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLogout.BackColorUseGeneric = false;
             this.btnLogout.Checked = false;
             this.btnLogout.Location = new System.Drawing.Point(5, 63);
@@ -2727,7 +2615,6 @@ namespace Grimoire.UI
             // 
             // btnReturnCmd
             // 
-            this.btnReturnCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnReturnCmd.BackColorUseGeneric = false;
             this.btnReturnCmd.Checked = false;
             this.btnReturnCmd.Location = new System.Drawing.Point(5, 40);
@@ -2739,7 +2626,6 @@ namespace Grimoire.UI
             // 
             // btnBlank
             // 
-            this.btnBlank.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBlank.BackColorUseGeneric = false;
             this.btnBlank.Checked = false;
             this.btnBlank.Location = new System.Drawing.Point(5, 86);
@@ -2752,7 +2638,6 @@ namespace Grimoire.UI
             // btnSetFPSCmd
             // 
             this.btnSetFPSCmd.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnSetFPSCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetFPSCmd.BackColorUseGeneric = false;
             this.btnSetFPSCmd.Checked = false;
             this.btnSetFPSCmd.Location = new System.Drawing.Point(5, 130);
@@ -2764,7 +2649,6 @@ namespace Grimoire.UI
             // 
             // btnBeep
             // 
-            this.btnBeep.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBeep.BackColorUseGeneric = false;
             this.btnBeep.Checked = false;
             this.btnBeep.Location = new System.Drawing.Point(5, 151);
@@ -2804,7 +2688,6 @@ namespace Grimoire.UI
             // 
             // btnDelay
             // 
-            this.btnDelay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnDelay.BackColorUseGeneric = false;
             this.btnDelay.Checked = false;
             this.btnDelay.Location = new System.Drawing.Point(5, 109);
@@ -2910,7 +2793,6 @@ namespace Grimoire.UI
             // 
             // btnStatementAdd
             // 
-            this.btnStatementAdd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnStatementAdd.BackColorUseGeneric = false;
             this.btnStatementAdd.Checked = false;
             this.btnStatementAdd.Location = new System.Drawing.Point(6, 103);
@@ -2925,7 +2807,6 @@ namespace Grimoire.UI
             // btnClearTempVar
             // 
             this.btnClearTempVar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnClearTempVar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnClearTempVar.BackColorUseGeneric = false;
             this.btnClearTempVar.Checked = false;
             this.btnClearTempVar.Location = new System.Drawing.Point(6, 124);
@@ -2969,7 +2850,6 @@ namespace Grimoire.UI
             // btnGotoLabel
             // 
             this.btnGotoLabel.AutoSize = true;
-            this.btnGotoLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnGotoLabel.BackColorUseGeneric = false;
             this.btnGotoLabel.Checked = false;
             this.btnGotoLabel.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -2983,7 +2863,6 @@ namespace Grimoire.UI
             // btnAddLabel
             // 
             this.btnAddLabel.AutoSize = true;
-            this.btnAddLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAddLabel.BackColorUseGeneric = false;
             this.btnAddLabel.Checked = false;
             this.btnAddLabel.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -3006,10 +2885,8 @@ namespace Grimoire.UI
             // 
             // lbLabels
             // 
-            this.lbLabels.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lbLabels.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbLabels.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
-            this.lbLabels.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lbLabels.FormattingEnabled = true;
             this.lbLabels.HorizontalExtent = 24;
             this.lbLabels.HorizontalScrollbar = true;
@@ -3051,7 +2928,6 @@ namespace Grimoire.UI
             // 
             // btnGoto
             // 
-            this.btnGoto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnGoto.BackColorUseGeneric = false;
             this.btnGoto.Checked = false;
             this.btnGoto.Location = new System.Drawing.Point(112, 16);
@@ -3087,7 +2963,6 @@ namespace Grimoire.UI
             // 
             // btnSetInt
             // 
-            this.btnSetInt.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetInt.BackColorUseGeneric = false;
             this.btnSetInt.Checked = false;
             this.btnSetInt.Location = new System.Drawing.Point(5, 34);
@@ -3112,7 +2987,6 @@ namespace Grimoire.UI
             // 
             // btnIncreaseInt
             // 
-            this.btnIncreaseInt.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnIncreaseInt.BackColorUseGeneric = false;
             this.btnIncreaseInt.Checked = false;
             this.btnIncreaseInt.Location = new System.Drawing.Point(103, 34);
@@ -3124,7 +2998,6 @@ namespace Grimoire.UI
             // 
             // btnDecreaseInt
             // 
-            this.btnDecreaseInt.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnDecreaseInt.BackColorUseGeneric = false;
             this.btnDecreaseInt.Checked = false;
             this.btnDecreaseInt.Location = new System.Drawing.Point(130, 34);
@@ -3171,7 +3044,6 @@ namespace Grimoire.UI
             // 
             this.btnGotoIndex.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnGotoIndex.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnGotoIndex.BackColorUseGeneric = false;
             this.btnGotoIndex.Checked = false;
             this.btnGotoIndex.Location = new System.Drawing.Point(61, 14);
@@ -3185,7 +3057,6 @@ namespace Grimoire.UI
             // 
             this.btnGoUpIndex.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnGoUpIndex.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnGoUpIndex.BackColorUseGeneric = false;
             this.btnGoUpIndex.Checked = false;
             this.btnGoUpIndex.Location = new System.Drawing.Point(104, 14);
@@ -3198,7 +3069,6 @@ namespace Grimoire.UI
             // btnGoDownIndex
             // 
             this.btnGoDownIndex.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnGoDownIndex.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnGoDownIndex.BackColorUseGeneric = false;
             this.btnGoDownIndex.Checked = false;
             this.btnGoDownIndex.Location = new System.Drawing.Point(131, 14);
@@ -3244,7 +3114,6 @@ namespace Grimoire.UI
             // txtInRoom
             // 
             this.txtInRoom.AutoSize = true;
-            this.txtInRoom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.txtInRoom.Location = new System.Drawing.Point(3, 16);
             this.txtInRoom.Name = "txtInRoom";
             this.txtInRoom.Size = new System.Drawing.Size(48, 17);
@@ -3253,7 +3122,6 @@ namespace Grimoire.UI
             // 
             // btnProvokeOff
             // 
-            this.btnProvokeOff.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnProvokeOff.BackColorUseGeneric = false;
             this.btnProvokeOff.Checked = false;
             this.btnProvokeOff.Location = new System.Drawing.Point(35, 32);
@@ -3265,7 +3133,6 @@ namespace Grimoire.UI
             // 
             // btnProvokeOn
             // 
-            this.btnProvokeOn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnProvokeOn.BackColorUseGeneric = false;
             this.btnProvokeOn.Checked = false;
             this.btnProvokeOn.Location = new System.Drawing.Point(6, 32);
@@ -3277,13 +3144,11 @@ namespace Grimoire.UI
             // 
             // tabMisc2
             // 
-            this.tabMisc2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabMisc2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabMisc2.Controls.Add(this.darkGroupBox13);
             this.tabMisc2.Controls.Add(this.darkGroupBox10);
             this.tabMisc2.Controls.Add(this.darkGroupBox9);
             this.tabMisc2.Controls.Add(this.chkMerge);
-            this.tabMisc2.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabMisc2.Location = new System.Drawing.Point(4, 20);
             this.tabMisc2.Margin = new System.Windows.Forms.Padding(0);
             this.tabMisc2.Name = "tabMisc2";
@@ -3310,7 +3175,6 @@ namespace Grimoire.UI
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label3.Location = new System.Drawing.Point(3, 20);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(97, 17);
@@ -3320,7 +3184,6 @@ namespace Grimoire.UI
             // chkSkip
             // 
             this.chkSkip.AutoSize = true;
-            this.chkSkip.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.chkSkip.Checked = true;
             this.chkSkip.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkSkip.Location = new System.Drawing.Point(6, 62);
@@ -3331,7 +3194,6 @@ namespace Grimoire.UI
             // 
             // btnBotDelay
             // 
-            this.btnBotDelay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBotDelay.BackColorUseGeneric = false;
             this.btnBotDelay.Checked = false;
             this.btnBotDelay.Location = new System.Drawing.Point(55, 36);
@@ -3372,7 +3234,6 @@ namespace Grimoire.UI
             // chkRestartDeath
             // 
             this.chkRestartDeath.AutoSize = true;
-            this.chkRestartDeath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.chkRestartDeath.Checked = true;
             this.chkRestartDeath.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkRestartDeath.Location = new System.Drawing.Point(6, 82);
@@ -3413,7 +3274,6 @@ namespace Grimoire.UI
             // btnStopBotWithMessageCmd
             // 
             this.btnStopBotWithMessageCmd.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnStopBotWithMessageCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnStopBotWithMessageCmd.BackColorUseGeneric = false;
             this.btnStopBotWithMessageCmd.Checked = false;
             this.btnStopBotWithMessageCmd.Location = new System.Drawing.Point(6, 38);
@@ -3426,7 +3286,6 @@ namespace Grimoire.UI
             // btnStop
             // 
             this.btnStop.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnStop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnStop.BackColorUseGeneric = false;
             this.btnStop.Checked = false;
             this.btnStop.Location = new System.Drawing.Point(6, 15);
@@ -3439,7 +3298,6 @@ namespace Grimoire.UI
             // btnRestart
             // 
             this.btnRestart.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnRestart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRestart.BackColorUseGeneric = false;
             this.btnRestart.Checked = false;
             this.btnRestart.Location = new System.Drawing.Point(111, 15);
@@ -3468,8 +3326,7 @@ namespace Grimoire.UI
             // 
             this.lblGuideDescription.AutoSize = true;
             this.lblGuideDescription.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblGuideDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGuideDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
+            this.lblGuideDescription.Font = Theme.Fonts.Underline;
             this.lblGuideDescription.Location = new System.Drawing.Point(3, 158);
             this.lblGuideDescription.Name = "lblGuideDescription";
             this.lblGuideDescription.Size = new System.Drawing.Size(231, 17);
@@ -3479,7 +3336,6 @@ namespace Grimoire.UI
             // 
             // btnLoad
             // 
-            this.btnLoad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLoad.BackColorUseGeneric = false;
             this.btnLoad.Checked = false;
             this.btnLoad.Location = new System.Drawing.Point(113, 20);
@@ -3504,7 +3360,6 @@ namespace Grimoire.UI
             // 
             // btnSave
             // 
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSave.BackColorUseGeneric = false;
             this.btnSave.Checked = false;
             this.btnSave.Location = new System.Drawing.Point(6, 20);
@@ -3541,7 +3396,6 @@ namespace Grimoire.UI
             // 
             // tabOptions
             // 
-            this.tabOptions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabOptions.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabOptions.Controls.Add(this.darkGroupBox19);
             this.tabOptions.Controls.Add(this.darkGroupBox6);
@@ -3552,7 +3406,6 @@ namespace Grimoire.UI
             this.tabOptions.Controls.Add(this.lstSoundItems);
             this.tabOptions.Controls.Add(this.label9);
             this.tabOptions.Controls.Add(this.grpLogin);
-            this.tabOptions.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabOptions.Location = new System.Drawing.Point(4, 20);
             this.tabOptions.Margin = new System.Windows.Forms.Padding(0);
             this.tabOptions.Name = "tabOptions";
@@ -3604,7 +3457,6 @@ namespace Grimoire.UI
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label6.Location = new System.Drawing.Point(64, 156);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(97, 17);
@@ -3683,7 +3535,6 @@ namespace Grimoire.UI
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label8.Location = new System.Drawing.Point(64, 135);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(82, 17);
@@ -3751,11 +3602,9 @@ namespace Grimoire.UI
             // 
             // btnLog
             // 
-            this.btnLog.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLog.BackColorUseGeneric = false;
             this.btnLog.Checked = false;
             this.btnLog.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnLog.ForeColor = System.Drawing.Color.Gainsboro;
             this.btnLog.Location = new System.Drawing.Point(0, 0);
             this.btnLog.Name = "btnLog";
             this.btnLog.Size = new System.Drawing.Size(71, 23);
@@ -3765,11 +3614,9 @@ namespace Grimoire.UI
             // 
             // btnLogDebug
             // 
-            this.btnLogDebug.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLogDebug.BackColorUseGeneric = false;
             this.btnLogDebug.Checked = false;
             this.btnLogDebug.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnLogDebug.ForeColor = System.Drawing.Color.Gainsboro;
             this.btnLogDebug.Location = new System.Drawing.Point(0, 0);
             this.btnLogDebug.Name = "btnLogDebug";
             this.btnLogDebug.Size = new System.Drawing.Size(74, 23);
@@ -3781,10 +3628,8 @@ namespace Grimoire.UI
             // 
             this.lstLogText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstLogText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstLogText.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lstLogText.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.lstLogText.ForeColor = System.Drawing.Color.Gainsboro;
             this.lstLogText.FormattingEnabled = true;
             this.lstLogText.ItemHeight = 16;
             this.lstLogText.Items.AddRange(new object[] {
@@ -3853,7 +3698,6 @@ namespace Grimoire.UI
             this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.label5.AutoSize = true;
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label5.Location = new System.Drawing.Point(3, 167);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(152, 17);
@@ -3871,7 +3715,6 @@ namespace Grimoire.UI
             // 
             // btnSoundAdd
             // 
-            this.btnSoundAdd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSoundAdd.BackColorUseGeneric = false;
             this.btnSoundAdd.Checked = false;
             this.btnSoundAdd.Location = new System.Drawing.Point(55, 267);
@@ -3883,7 +3726,6 @@ namespace Grimoire.UI
             // 
             // btnSoundDelete
             // 
-            this.btnSoundDelete.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSoundDelete.BackColorUseGeneric = false;
             this.btnSoundDelete.Checked = false;
             this.btnSoundDelete.Location = new System.Drawing.Point(106, 267);
@@ -3895,7 +3737,6 @@ namespace Grimoire.UI
             // 
             // btnSoundTest
             // 
-            this.btnSoundTest.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSoundTest.BackColorUseGeneric = false;
             this.btnSoundTest.Checked = false;
             this.btnSoundTest.Location = new System.Drawing.Point(4, 267);
@@ -3907,10 +3748,8 @@ namespace Grimoire.UI
             // 
             // lstSoundItems
             // 
-            this.lstSoundItems.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstSoundItems.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lstSoundItems.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.lstSoundItems.ForeColor = System.Drawing.Color.Gainsboro;
             this.lstSoundItems.FormattingEnabled = true;
             this.lstSoundItems.ItemHeight = 18;
             this.lstSoundItems.Location = new System.Drawing.Point(3, 185);
@@ -3920,7 +3759,6 @@ namespace Grimoire.UI
             // 
             // label9
             // 
-            this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.label9.Location = new System.Drawing.Point(2, 156);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(154, 26);
@@ -3967,7 +3805,7 @@ namespace Grimoire.UI
             // chkRelogRetry
             // 
             this.chkRelogRetry.AutoSize = true;
-            this.chkRelogRetry.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.chkRelogRetry.Font = Theme.Fonts.Compact;
             this.chkRelogRetry.Location = new System.Drawing.Point(5, 78);
             this.chkRelogRetry.Name = "chkRelogRetry";
             this.chkRelogRetry.Size = new System.Drawing.Size(187, 21);
@@ -4020,8 +3858,7 @@ namespace Grimoire.UI
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
+            this.label7.Font = Theme.Fonts.Compact;
             this.label7.Location = new System.Drawing.Point(2, 102);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(188, 17);
@@ -4030,7 +3867,6 @@ namespace Grimoire.UI
             // 
             // tabOptions2
             // 
-            this.tabOptions2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabOptions2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabOptions2.Controls.Add(this.chkExitCombatUponStop);
             this.tabOptions2.Controls.Add(this.grpMapSwf);
@@ -4044,7 +3880,6 @@ namespace Grimoire.UI
             this.tabOptions2.Controls.Add(this.chkChangeChat);
             this.tabOptions2.Controls.Add(this.chkAntiAfk);
             this.tabOptions2.Controls.Add(this.grpAlignment);
-            this.tabOptions2.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabOptions2.Location = new System.Drawing.Point(4, 20);
             this.tabOptions2.Margin = new System.Windows.Forms.Padding(0);
             this.tabOptions2.Name = "tabOptions2";
@@ -4079,7 +3914,6 @@ namespace Grimoire.UI
             // 
             // btnReloadMap
             // 
-            this.btnReloadMap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnReloadMap.BackColorUseGeneric = false;
             this.btnReloadMap.Checked = false;
             this.btnReloadMap.Location = new System.Drawing.Point(6, 58);
@@ -4101,7 +3935,6 @@ namespace Grimoire.UI
             // 
             // btnLoadMapSwf
             // 
-            this.btnLoadMapSwf.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLoadMapSwf.BackColorUseGeneric = false;
             this.btnLoadMapSwf.Checked = false;
             this.btnLoadMapSwf.Location = new System.Drawing.Point(6, 37);
@@ -4113,7 +3946,6 @@ namespace Grimoire.UI
             // 
             // btnLoadMapSwfCmd
             // 
-            this.btnLoadMapSwfCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLoadMapSwfCmd.BackColorUseGeneric = false;
             this.btnLoadMapSwfCmd.Checked = false;
             this.btnLoadMapSwfCmd.Location = new System.Drawing.Point(61, 37);
@@ -4152,7 +3984,6 @@ namespace Grimoire.UI
             // 
             // btnSetCustomClassName
             // 
-            this.btnSetCustomClassName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetCustomClassName.BackColorUseGeneric = false;
             this.btnSetCustomClassName.Checked = false;
             this.btnSetCustomClassName.Location = new System.Drawing.Point(81, 60);
@@ -4184,7 +4015,6 @@ namespace Grimoire.UI
             // 
             // btnchangeGuild
             // 
-            this.btnchangeGuild.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnchangeGuild.BackColorUseGeneric = false;
             this.btnchangeGuild.Checked = false;
             this.btnchangeGuild.Location = new System.Drawing.Point(81, 39);
@@ -4196,7 +4026,6 @@ namespace Grimoire.UI
             // 
             // btnChangeGuildCmd
             // 
-            this.btnChangeGuildCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnChangeGuildCmd.BackColorUseGeneric = false;
             this.btnChangeGuildCmd.Checked = false;
             this.btnChangeGuildCmd.Location = new System.Drawing.Point(120, 39);
@@ -4208,7 +4037,6 @@ namespace Grimoire.UI
             // 
             // btnchangeName
             // 
-            this.btnchangeName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnchangeName.BackColorUseGeneric = false;
             this.btnchangeName.Checked = false;
             this.btnchangeName.Location = new System.Drawing.Point(81, 18);
@@ -4220,7 +4048,6 @@ namespace Grimoire.UI
             // 
             // btnChangeNameCmd
             // 
-            this.btnChangeNameCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnChangeNameCmd.BackColorUseGeneric = false;
             this.btnChangeNameCmd.Checked = false;
             this.btnChangeNameCmd.Location = new System.Drawing.Point(120, 18);
@@ -4243,7 +4070,6 @@ namespace Grimoire.UI
             // 
             // btnAddClientGold
             // 
-            this.btnAddClientGold.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAddClientGold.BackColorUseGeneric = false;
             this.btnAddClientGold.Checked = false;
             this.btnAddClientGold.Location = new System.Drawing.Point(6, 14);
@@ -4255,7 +4081,6 @@ namespace Grimoire.UI
             // 
             // btnAddClientACs
             // 
-            this.btnAddClientACs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAddClientACs.BackColorUseGeneric = false;
             this.btnAddClientACs.Checked = false;
             this.btnAddClientACs.Location = new System.Drawing.Point(6, 39);
@@ -4288,7 +4113,6 @@ namespace Grimoire.UI
             // 
             // cmdSetClientLevel
             // 
-            this.cmdSetClientLevel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.cmdSetClientLevel.BackColorUseGeneric = false;
             this.cmdSetClientLevel.Checked = false;
             this.cmdSetClientLevel.Location = new System.Drawing.Point(120, 17);
@@ -4300,7 +4124,6 @@ namespace Grimoire.UI
             // 
             // btnSetJoinLevel
             // 
-            this.btnSetJoinLevel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetJoinLevel.BackColorUseGeneric = false;
             this.btnSetJoinLevel.Checked = false;
             this.btnSetJoinLevel.Location = new System.Drawing.Point(6, 17);
@@ -4324,7 +4147,6 @@ namespace Grimoire.UI
             // 
             // btnAddInfoMsg
             // 
-            this.btnAddInfoMsg.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAddInfoMsg.BackColorUseGeneric = false;
             this.btnAddInfoMsg.Checked = false;
             this.btnAddInfoMsg.Location = new System.Drawing.Point(6, 63);
@@ -4336,7 +4158,6 @@ namespace Grimoire.UI
             // 
             // btnAddWarnMsg
             // 
-            this.btnAddWarnMsg.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAddWarnMsg.BackColorUseGeneric = false;
             this.btnAddWarnMsg.Checked = false;
             this.btnAddWarnMsg.Location = new System.Drawing.Point(6, 39);
@@ -4380,7 +4201,6 @@ namespace Grimoire.UI
             // 
             // btnSetMem
             // 
-            this.btnSetMem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetMem.BackColorUseGeneric = false;
             this.btnSetMem.Checked = false;
             this.btnSetMem.Location = new System.Drawing.Point(6, 19);
@@ -4392,7 +4212,6 @@ namespace Grimoire.UI
             // 
             // btnSetModerator
             // 
-            this.btnSetModerator.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetModerator.BackColorUseGeneric = false;
             this.btnSetModerator.Checked = false;
             this.btnSetModerator.Location = new System.Drawing.Point(6, 67);
@@ -4404,7 +4223,6 @@ namespace Grimoire.UI
             // 
             // btnSetNonMem
             // 
-            this.btnSetNonMem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetNonMem.BackColorUseGeneric = false;
             this.btnSetNonMem.Checked = false;
             this.btnSetNonMem.Location = new System.Drawing.Point(6, 43);
@@ -4449,7 +4267,6 @@ namespace Grimoire.UI
             // 
             // btnSetChaos
             // 
-            this.btnSetChaos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetChaos.BackColorUseGeneric = false;
             this.btnSetChaos.Checked = false;
             this.btnSetChaos.Location = new System.Drawing.Point(5, 67);
@@ -4461,7 +4278,6 @@ namespace Grimoire.UI
             // 
             // btnSetUndecided
             // 
-            this.btnSetUndecided.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetUndecided.BackColorUseGeneric = false;
             this.btnSetUndecided.Checked = false;
             this.btnSetUndecided.Location = new System.Drawing.Point(5, 91);
@@ -4473,7 +4289,6 @@ namespace Grimoire.UI
             // 
             // btnSetGood
             // 
-            this.btnSetGood.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetGood.BackColorUseGeneric = false;
             this.btnSetGood.Checked = false;
             this.btnSetGood.Location = new System.Drawing.Point(5, 19);
@@ -4485,7 +4300,6 @@ namespace Grimoire.UI
             // 
             // btnSetEvil
             // 
-            this.btnSetEvil.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetEvil.BackColorUseGeneric = false;
             this.btnSetEvil.Checked = false;
             this.btnSetEvil.Location = new System.Drawing.Point(5, 43);
@@ -4497,7 +4311,6 @@ namespace Grimoire.UI
             // 
             // tabBots
             // 
-            this.tabBots.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabBots.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabBots.Controls.Add(this.btnSaveDirectory);
             this.tabBots.Controls.Add(this.darkPanel1);
@@ -4513,7 +4326,6 @@ namespace Grimoire.UI
             this.tabBots.Controls.Add(this.txtSavedAdd);
             this.tabBots.Controls.Add(this.btnSavedAdd);
             this.tabBots.Controls.Add(this.txtSaved);
-            this.tabBots.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabBots.Location = new System.Drawing.Point(4, 20);
             this.tabBots.Margin = new System.Windows.Forms.Padding(0);
             this.tabBots.Name = "tabBots";
@@ -4524,7 +4336,6 @@ namespace Grimoire.UI
             // 
             // btnSaveDirectory
             // 
-            this.btnSaveDirectory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSaveDirectory.BackColorUseGeneric = false;
             this.btnSaveDirectory.Checked = false;
             this.btnSaveDirectory.Location = new System.Drawing.Point(398, 4);
@@ -4546,10 +4357,7 @@ namespace Grimoire.UI
             // treeBots
             // 
             this.treeBots.AllowDrop = true;
-            this.treeBots.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.treeBots.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.treeBots.ForeColor = System.Drawing.Color.Gainsboro;
-            this.treeBots.LineColor = System.Drawing.Color.DarkGray;
             this.treeBots.Location = new System.Drawing.Point(0, 0);
             this.treeBots.Name = "treeBots";
             this.treeBots.Size = new System.Drawing.Size(282, 228);
@@ -4578,7 +4386,6 @@ namespace Grimoire.UI
             // lblBoosts
             // 
             this.lblBoosts.AutoSize = true;
-            this.lblBoosts.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblBoosts.Location = new System.Drawing.Point(357, 275);
             this.lblBoosts.Name = "lblBoosts";
             this.lblBoosts.Size = new System.Drawing.Size(55, 17);
@@ -4589,7 +4396,6 @@ namespace Grimoire.UI
             // lblDrops
             // 
             this.lblDrops.AutoSize = true;
-            this.lblDrops.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblDrops.Location = new System.Drawing.Point(275, 275);
             this.lblDrops.Name = "lblDrops";
             this.lblDrops.Size = new System.Drawing.Size(50, 17);
@@ -4600,7 +4406,6 @@ namespace Grimoire.UI
             // lblQuests
             // 
             this.lblQuests.AutoSize = true;
-            this.lblQuests.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblQuests.Location = new System.Drawing.Point(187, 275);
             this.lblQuests.Name = "lblQuests";
             this.lblQuests.Size = new System.Drawing.Size(57, 17);
@@ -4611,7 +4416,6 @@ namespace Grimoire.UI
             // lblSkills
             // 
             this.lblSkills.AutoSize = true;
-            this.lblSkills.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblSkills.Location = new System.Drawing.Point(113, 275);
             this.lblSkills.Name = "lblSkills";
             this.lblSkills.Size = new System.Drawing.Size(44, 17);
@@ -4622,7 +4426,6 @@ namespace Grimoire.UI
             // lblCommands
             // 
             this.lblCommands.AutoSize = true;
-            this.lblCommands.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblCommands.Location = new System.Drawing.Point(1, 275);
             this.lblCommands.Name = "lblCommands";
             this.lblCommands.Size = new System.Drawing.Size(82, 17);
@@ -4633,7 +4436,6 @@ namespace Grimoire.UI
             // lblItems
             // 
             this.lblItems.AutoSize = true;
-            this.lblItems.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblItems.Location = new System.Drawing.Point(436, 275);
             this.lblItems.Name = "lblItems";
             this.lblItems.Size = new System.Drawing.Size(45, 17);
@@ -4652,7 +4454,6 @@ namespace Grimoire.UI
             // lblBots
             // 
             this.lblBots.AutoSize = true;
-            this.lblBots.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblBots.Location = new System.Drawing.Point(292, 50);
             this.lblBots.Name = "lblBots";
             this.lblBots.Size = new System.Drawing.Size(110, 17);
@@ -4668,7 +4469,6 @@ namespace Grimoire.UI
             // 
             // btnSavedAdd
             // 
-            this.btnSavedAdd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSavedAdd.BackColorUseGeneric = false;
             this.btnSavedAdd.Checked = false;
             this.btnSavedAdd.Location = new System.Drawing.Point(398, 27);
@@ -4689,10 +4489,9 @@ namespace Grimoire.UI
             // btnSearchCmd
             // 
             this.btnSearchCmd.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSearchCmd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSearchCmd.BackColorUseGeneric = false;
             this.btnSearchCmd.Checked = false;
-            this.btnSearchCmd.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnSearchCmd.Font = Theme.Fonts.Large;
             this.btnSearchCmd.Location = new System.Drawing.Point(121, 0);
             this.btnSearchCmd.Margin = new System.Windows.Forms.Padding(0);
             this.btnSearchCmd.Name = "btnSearchCmd";
@@ -4717,28 +4516,22 @@ namespace Grimoire.UI
             // 
             // lnkCustomCommands
             // 
-            this.lnkCustomCommands.ActiveLinkColor = System.Drawing.Color.LimeGreen;
             this.lnkCustomCommands.AutoSize = true;
-            this.lnkCustomCommands.LinkColor = System.Drawing.Color.LimeGreen;
             this.lnkCustomCommands.Location = new System.Drawing.Point(3, 50);
             this.lnkCustomCommands.Name = "lnkCustomCommands";
             this.lnkCustomCommands.TabIndex = 149;
             this.lnkCustomCommands.TabStop = true;
             this.lnkCustomCommands.Text = "Custom Commands";
-            this.lnkCustomCommands.VisitedLinkColor = System.Drawing.Color.LimeGreen;
             this.lnkCustomCommands.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkCustomCommands_LinkClicked);
             // 
             // lnkShortcuts
             // 
-            this.lnkShortcuts.ActiveLinkColor = System.Drawing.Color.Gainsboro;
             this.lnkShortcuts.AutoSize = true;
-            this.lnkShortcuts.LinkColor = System.Drawing.Color.Gainsboro;
             this.lnkShortcuts.Location = new System.Drawing.Point(113, 50);
             this.lnkShortcuts.Name = "lnkShortcuts";
             this.lnkShortcuts.TabIndex = 150;
             this.lnkShortcuts.TabStop = true;
             this.lnkShortcuts.Text = "Shortcuts";
-            this.lnkShortcuts.VisitedLinkColor = System.Drawing.Color.Gainsboro;
             this.lnkShortcuts.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkShortcuts_LinkClicked);
             // 
             // splitContainer1
@@ -4751,7 +4544,6 @@ namespace Grimoire.UI
             // 
             // splitContainer1.Panel1
             // 
-            this.splitContainer1.Panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.splitContainer1.Panel1.Controls.Add(this.lnkCustomCommands);
             this.splitContainer1.Panel1.Controls.Add(this.lnkShortcuts);
             this.splitContainer1.Panel1.Controls.Add(this.splitContainer6);
@@ -4807,7 +4599,6 @@ namespace Grimoire.UI
             this.btnDown.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnDown.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnDown.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnDown.BackColorUseGeneric = false;
             this.btnDown.Checked = false;
             this.btnDown.Location = new System.Drawing.Point(0, 0);
@@ -4833,10 +4624,8 @@ namespace Grimoire.UI
             this.btnClear.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClear.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnClear.BackColorUseGeneric = false;
             this.btnClear.Checked = false;
-            this.btnClear.ForeColor = System.Drawing.Color.Gainsboro;
             this.btnClear.Location = new System.Drawing.Point(0, 0);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(79, 21);
@@ -4861,10 +4650,8 @@ namespace Grimoire.UI
             this.btnRemove.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnRemove.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnRemove.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRemove.BackColorUseGeneric = false;
             this.btnRemove.Checked = false;
-            this.btnRemove.ForeColor = System.Drawing.Color.Gainsboro;
             this.btnRemove.Location = new System.Drawing.Point(0, 0);
             this.btnRemove.Name = "btnRemove";
             this.btnRemove.Size = new System.Drawing.Size(88, 21);
@@ -4889,7 +4676,6 @@ namespace Grimoire.UI
             this.btnUp.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnUp.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnUp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnUp.BackColorUseGeneric = false;
             this.btnUp.Checked = false;
             this.btnUp.Location = new System.Drawing.Point(0, 0);
@@ -4918,11 +4704,9 @@ namespace Grimoire.UI
             // 
             this.btnBotStart.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnBotStart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBotStart.BackColorUseGeneric = false;
             this.btnBotStart.Checked = false;
             this.btnBotStart.Enabled = false;
-            this.btnBotStart.ForeColor = System.Drawing.Color.Gainsboro;
             this.btnBotStart.Location = new System.Drawing.Point(0, 0);
             this.btnBotStart.Margin = new System.Windows.Forms.Padding(0);
             this.btnBotStart.Name = "btnBotStart";
@@ -4934,11 +4718,9 @@ namespace Grimoire.UI
             // btnBotPause
             // 
             this.btnBotPause.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnBotPause.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBotPause.BackColorUseGeneric = false;
             this.btnBotPause.Checked = false;
-            this.btnBotPause.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBotPause.ForeColor = System.Drawing.Color.Gainsboro;
+            this.btnBotPause.Font = Theme.Fonts.Large;
             this.btnBotPause.Location = new System.Drawing.Point(121, 0);
             this.btnBotPause.Margin = new System.Windows.Forms.Padding(0);
             this.btnBotPause.Name = "btnBotPause";
@@ -4954,7 +4736,6 @@ namespace Grimoire.UI
             this.btnBotStop.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBotStop.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnBotStop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBotStop.BackColorUseGeneric = false;
             this.btnBotStop.Checked = false;
             this.btnBotStop.Location = new System.Drawing.Point(0, 0);
@@ -4968,11 +4749,9 @@ namespace Grimoire.UI
             // btnBotResume
             // 
             this.btnBotResume.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnBotResume.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBotResume.BackColorUseGeneric = false;
             this.btnBotResume.Checked = false;
-            this.btnBotResume.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btnBotResume.ForeColor = System.Drawing.Color.Gainsboro;
+            this.btnBotResume.Font = Theme.Fonts.Large;
             this.btnBotResume.Location = new System.Drawing.Point(121, 0);
             this.btnBotResume.Margin = new System.Windows.Forms.Padding(0);
             this.btnBotResume.Name = "btnBotResume";
@@ -5038,7 +4817,6 @@ namespace Grimoire.UI
             this.panel1.Controls.Add(this.lstBoosts);
             this.panel1.Controls.Add(this.lstItems);
             this.panel1.Controls.Add(this.splitContainer1);
-            this.panel1.ForeColor = System.Drawing.Color.Gainsboro;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(308, 342);
@@ -5085,8 +4863,6 @@ namespace Grimoire.UI
             // 
             // BotManagerMenuStrip
             // 
-            this.BotManagerMenuStrip.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.BotManagerMenuStrip.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.BotManagerMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.BotManagerMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.changeFontsToolStripMenuItem,
@@ -5099,8 +4875,6 @@ namespace Grimoire.UI
             // 
             // changeFontsToolStripMenuItem
             // 
-            this.changeFontsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.changeFontsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.changeFontsToolStripMenuItem.Name = "changeFontsToolStripMenuItem";
             this.changeFontsToolStripMenuItem.Size = new System.Drawing.Size(232, 24);
             this.changeFontsToolStripMenuItem.Text = "Change fonts";
@@ -5108,8 +4882,6 @@ namespace Grimoire.UI
             // 
             // commandColorsToolStripMenuItem
             // 
-            this.commandColorsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.commandColorsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.commandColorsToolStripMenuItem.Name = "commandColorsToolStripMenuItem";
             this.commandColorsToolStripMenuItem.Size = new System.Drawing.Size(232, 24);
             this.commandColorsToolStripMenuItem.Text = "Command customizer";
@@ -5117,9 +4889,7 @@ namespace Grimoire.UI
             // 
             // multilineToggleToolStripMenuItem
             // 
-            this.multilineToggleToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.multilineToggleToolStripMenuItem.CheckOnClick = true;
-            this.multilineToggleToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.multilineToggleToolStripMenuItem.Name = "multilineToggleToolStripMenuItem";
             this.multilineToggleToolStripMenuItem.Size = new System.Drawing.Size(232, 24);
             this.multilineToggleToolStripMenuItem.Text = "Multiline toggle";
@@ -5127,9 +4897,7 @@ namespace Grimoire.UI
             // 
             // toggleTabpagesToolStripMenuItem
             // 
-            this.toggleTabpagesToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.toggleTabpagesToolStripMenuItem.CheckOnClick = true;
-            this.toggleTabpagesToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.toggleTabpagesToolStripMenuItem.Name = "toggleTabpagesToolStripMenuItem";
             this.toggleTabpagesToolStripMenuItem.Size = new System.Drawing.Size(232, 24);
             this.toggleTabpagesToolStripMenuItem.Text = "Tabpages toggle";
@@ -5137,8 +4905,6 @@ namespace Grimoire.UI
             // 
             // clearAllCommandListsToolStripMenuItem
             // 
-            this.clearAllCommandListsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.clearAllCommandListsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.clearAllCommandListsToolStripMenuItem.Name = "clearAllCommandListsToolStripMenuItem";
             this.clearAllCommandListsToolStripMenuItem.Size = new System.Drawing.Size(232, 24);
             this.clearAllCommandListsToolStripMenuItem.Text = "Clear all command lists";
@@ -5157,13 +4923,10 @@ namespace Grimoire.UI
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(836, 342);
             this.ContextMenuStrip = this.BotManagerMenuStrip;
             this.Controls.Add(this.splitContainer2);
             this.FlatBorder = true;
-            this.ForeColor = System.Drawing.Color.Gainsboro;
-            this.Icon = global::Properties.Resources.GrimoireIcon;
             this.IsMdiContainer = true;
             this.KeyPreview = true;
             this.Name = "BotManager";

@@ -19,7 +19,7 @@ using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class BotManager : DarkForm
+    public partial class BotManager : ThemedForm
     {
         #region Fields
 
@@ -64,6 +64,21 @@ namespace Grimoire.UI
         public BotManager()
         {
             InitializeComponent();
+            Theme.SetRole(this, ThemeRole.Text);
+            Theme.SetRole(BotManagerMenuStrip, ThemeRole.Accent);
+            Theme.SetBackRole(chkReloginOnQuestFailure, ThemeRole.Surface);
+            Theme.SetBackRole(chkQuestlistItemID, ThemeRole.Surface);
+            Theme.SetBackRole(chkQuestItem, ThemeRole.Surface);
+            Theme.SetBackRole(chkSkip, ThemeRole.Surface);
+            Theme.SetBackRole(chkRestartDeath, ThemeRole.Surface);
+            Theme.Bind(treeBots, palette => treeBots.LineColor = palette.Inactive);
+            Theme.Bind(lnkCustomCommands, StyleCustomCommandsLink);
+            Theme.Bind(lnkShortcuts, palette =>
+            {
+                lnkShortcuts.ActiveLinkColor = palette.Text;
+                lnkShortcuts.VisitedLinkColor = palette.Text;
+            });
+            Theme.Bind(this, palette => Theme.Apply(BotManagerMenuStrip));
         }
 
         static BotManager()
@@ -151,10 +166,7 @@ namespace Grimoire.UI
                 customCommandsEnabled = value;
                 ControlInvoke(lnkCustomCommands, () =>
                 {
-                    Color color = value ? Color.LimeGreen : Color.DarkGray;
-                    lnkCustomCommands.LinkColor = color;
-                    lnkCustomCommands.ActiveLinkColor = color;
-                    lnkCustomCommands.VisitedLinkColor = color;
+                    StyleCustomCommandsLink(Theme.Current);
                     lstCommands.Invalidate();
                 });
             }
@@ -385,6 +397,14 @@ namespace Grimoire.UI
             {
                 ActiveBotEngine.Resume(GenerateConfiguration());
             }
+        }
+
+        private void StyleCustomCommandsLink(Palette palette)
+        {
+            Color color = customCommandsEnabled ? palette.Success : palette.Inactive;
+            lnkCustomCommands.LinkColor = color;
+            lnkCustomCommands.ActiveLinkColor = color;
+            lnkCustomCommands.VisitedLinkColor = color;
         }
 
         private void TextboxEnter(object sender, EventArgs e)

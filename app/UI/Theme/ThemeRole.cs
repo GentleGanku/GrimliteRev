@@ -9,7 +9,6 @@ namespace Grimoire.UI
         Surface,
         Text,
         TextStrong,
-        TextDim,
         Muted,
         Accent,
         AccentText,
