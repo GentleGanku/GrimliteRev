@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.ComponentModel;
 using System.Windows.Forms;
 
@@ -22,12 +21,12 @@ namespace Grimoire.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.lstKeys = new DarkUI.Controls.DarkListBox(this.components);
-            this.cbKeys = new DarkUI.Controls.DarkComboBox();
-            this.cbActions = new DarkUI.Controls.DarkComboBox();
-            this.btnAdd = new DarkUI.Controls.DarkButton();
-            this.btnRemove = new DarkUI.Controls.DarkButton();
-            this.btnSave = new DarkUI.Controls.DarkButton();
+            this.lstKeys = new ThemeListBox(this.components);
+            this.cbKeys = new ThemeComboBox();
+            this.cbActions = new ThemeComboBox();
+            this.btnAdd = new ThemeButton();
+            this.btnRemove = new ThemeButton();
+            this.btnSave = new ThemeButton();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -253,14 +252,14 @@ namespace Grimoire.UI
 
         #endregion
 
-        private DarkListBox lstKeys;
-        private DarkComboBox cbKeys;
-        private DarkComboBox cbActions;
-        private DarkButton btnAdd;
-        private DarkButton btnRemove;
+        private ThemeListBox lstKeys;
+        private ThemeComboBox cbKeys;
+        private ThemeComboBox cbActions;
+        private ThemeButton btnAdd;
+        private ThemeButton btnRemove;
         private TableLayoutPanel tableLayoutPanel1;
         private Label label1;
         private Label label2;
-        private DarkButton btnSave;
+        private ThemeButton btnSave;
     }
 }

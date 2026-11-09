@@ -94,10 +94,10 @@
     <Reference Include="System.Web" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DarkUI\**\*.cs" />
-    <Compile Include="VisualStudioTabControl\*.cs" />
-    <EmbeddedResource Include="DarkUI\Icons\*.resx">
-      <LogicalName>DarkUI.Icons.%(Filename).resources</LogicalName>
+    <Compile Include="PluginCompat\PluginControls.cs" />
+    <Compile Include="UI\Controls\**\*.cs" Exclude="UI\Controls\NewBadge.cs;UI\Controls\SingleLineListBox.cs;UI\Controls\ResizableUserControl.cs" />
+    <EmbeddedResource Include="UI\Controls\Icons\*.resx">
+      <LogicalName>Grimoire.UI.%(Filename).resources</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
@@ -677,11 +677,10 @@
       </ReferenceCopyLocalPaths>
     </ItemGroup>
   </Target>
-  <!-- DarkUI and VisualStudioTabControl are compiled into Grimoire.exe. Plugins built against those DLLs still ask for them, so these two code-free assemblies with the same names redirect each type to Grimoire.exe. -->
-  <Target Name="BuildPluginRedirects" BeforeTargets="CreateRuntimeLayout" Inputs="$(TargetPath);Forwarders\DarkUI.Forwards.cs;Forwarders\VisualStudioTabControl.Forwards.cs" Outputs="$(OutDir)Libs\DarkUI.dll;$(OutDir)Libs\VisualStudioTabControl.dll">
+  <!-- Plugins compiled against the app's older control library still ask for it by name, so this code-free assembly points those names at PluginCompat\PluginControls.cs inside Grimoire.exe. -->
+  <Target Name="BuildPluginCompat" BeforeTargets="CreateRuntimeLayout" Inputs="$(TargetPath);PluginCompat\DarkUI.Forwards.cs" Outputs="$(OutDir)Libs\DarkUI.dll">
     <MakeDir Directories="$(OutDir)Libs" />
-    <Csc Sources="Forwarders\DarkUI.Forwards.cs" TargetType="library" Platform="$(PlatformTarget)" OutputAssembly="$(OutDir)Libs\DarkUI.dll" References="$(TargetPath);@(ReferencePath)" />
-    <Csc Sources="Forwarders\VisualStudioTabControl.Forwards.cs" TargetType="library" Platform="$(PlatformTarget)" OutputAssembly="$(OutDir)Libs\VisualStudioTabControl.dll" References="$(TargetPath);@(ReferencePath)" />
+    <Csc Sources="PluginCompat\DarkUI.Forwards.cs" TargetType="library" Platform="$(PlatformTarget)" OutputAssembly="$(OutDir)Libs\DarkUI.dll" References="$(TargetPath);@(ReferencePath)" />
   </Target>
   <Target Name="CreateRuntimeLayout" AfterTargets="Build">
     <MakeDir Directories="$(OutDir)Bots;$(OutDir)Plugins" />

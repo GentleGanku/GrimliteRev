@@ -1,5 +1,3 @@
-using DarkUI.Config;
-using DarkUI.Controls;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
@@ -7,11 +5,11 @@ using System.Windows.Forms;
 namespace Grimoire.UI
 {
     /// <summary>
-    /// A <see cref="DarkListBox"/> that keeps each item on one line. DarkListBox wraps text that is wider than the list,
+    /// A <see cref="ThemeListBox"/> that keeps each item on one line. ThemeListBox wraps text that is wider than the list,
     /// and the wrapped second line shows as slivers of letters inside the item's row; here a long item is cut with
-    /// "…" instead. The colors are DarkListBox's own.
+    /// "…" instead. The colors are ThemeListBox's own.
     /// </summary>
-    public class SingleLineListBox : DarkListBox
+    public class SingleLineListBox : ThemeListBox
     {
         #region Fields
 
@@ -43,10 +41,10 @@ namespace Grimoire.UI
             {
                 return;
             }
-            Color background = (e.Index % 2 != 0) ? Colors.GreyBackground : Colors.HeaderBackground;
+            Color background = (e.Index % 2 != 0) ? ThemeColors.GreyBackground : ThemeColors.HeaderBackground;
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
             {
-                background = Focused ? Colors.BlueSelection : Colors.GreySelection;
+                background = Focused ? ThemeColors.BlueSelection : ThemeColors.GreySelection;
             }
             using (SolidBrush brush = new SolidBrush(background))
             {

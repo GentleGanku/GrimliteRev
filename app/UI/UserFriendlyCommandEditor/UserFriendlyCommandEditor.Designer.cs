@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.ComponentModel;
 using System.Windows.Forms;
 
@@ -21,10 +20,10 @@ namespace Grimoire.UI
 
         private void InitializeComponent()
         {
-            this.btnOK = new DarkUI.Controls.DarkButton();
-            this.btnCancel = new DarkUI.Controls.DarkButton();
+            this.btnOK = new ThemeButton();
+            this.btnCancel = new ThemeButton();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.btnRawCommand = new DarkUI.Controls.DarkButton();
+            this.btnRawCommand = new ThemeButton();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -111,9 +110,9 @@ namespace Grimoire.UI
 
         #endregion
 
-        private DarkButton btnOK;
+        private ThemeButton btnOK;
         private SplitContainer splitContainer1;
-        private DarkButton btnRawCommand;
-        private DarkButton btnCancel;
+        private ThemeButton btnRawCommand;
+        private ThemeButton btnCancel;
     }
 }

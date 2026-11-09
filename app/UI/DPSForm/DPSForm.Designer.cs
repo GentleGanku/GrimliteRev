@@ -1,5 +1,4 @@
-﻿using DarkUI.Controls;
-
+﻿
 namespace Grimoire.UI
 {
     partial class DPSForm
@@ -38,7 +37,7 @@ namespace Grimoire.UI
             System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint1 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(2D, 301D);
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.darkLabel1 = new DarkUI.Controls.DarkLabel();
+            this.darkLabel1 = new ThemeLabel();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -102,6 +101,6 @@ namespace Grimoire.UI
 
         public System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private System.Windows.Forms.Timer timer1;
-        private DarkLabel darkLabel1;
+        private ThemeLabel darkLabel1;
     }
 }

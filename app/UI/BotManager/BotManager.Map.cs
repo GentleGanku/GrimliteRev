@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using Grimoire.Botting.Commands.Map;
 using Grimoire.Game;
 using Grimoire.Tools;
@@ -38,7 +37,7 @@ namespace Grimoire.UI
         {
             if (Player.IsLoggedIn)
             {
-                DarkButton s = sender as DarkButton;
+                ThemeButton s = sender as ThemeButton;
                 if (s.Text == "<")
                 {
                     txtJoin.Text = Player.Map + "-" + Flash.Call<string>("RoomNumber", new object[0]);

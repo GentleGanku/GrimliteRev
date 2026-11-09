@@ -1,5 +1,4 @@
-﻿using DarkUI.Controls;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Windows.Forms;
 
 namespace Grimoire.UI
@@ -23,15 +22,15 @@ namespace Grimoire.UI
         {
             this.components = new System.ComponentModel.Container();
             this.nTray = new System.Windows.Forms.NotifyIcon(this.components);
-            this.prgLoader = new DarkUI.Controls.DarkProgressBar();
+            this.prgLoader = new ThemeProgressBar();
             this.MenuMain = new System.Windows.Forms.MenuStrip();
             this.panel1 = new System.Windows.Forms.Panel();
             this.rtbPing = new System.Windows.Forms.RichTextBox();
-            this.cbCells = new DarkUI.Controls.DarkComboBox();
-            this.cbPads = new DarkUI.Controls.DarkComboBox2();
-            this.btnGetCurrentCell = new DarkUI.Controls.DarkButton();
-            this.btnJump = new DarkUI.Controls.DarkButton();
-            this.MenuStrip1 = new DarkUI.Controls.DarkMenuStrip();
+            this.cbCells = new ThemeComboBox();
+            this.cbPads = new ThemeComboBox2();
+            this.btnGetCurrentCell = new ThemeButton();
+            this.btnJump = new ThemeButton();
+            this.MenuStrip1 = new ThemeMenuStrip();
             this.grimliteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.botToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.startToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -70,7 +69,7 @@ namespace Grimoire.UI
             this.camouflageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.discordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.supportMeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.GamePanel = new DarkUI.Controls.DarkPanel();
+            this.GamePanel = new ThemePanel();
             this.panel1.SuspendLayout();
             this.MenuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -570,7 +569,7 @@ namespace Grimoire.UI
 
         public MenuStrip MenuMain;
         public RichTextBox rtbPing;
-        public DarkMenuStrip MenuStrip1;
+        public ThemeMenuStrip MenuStrip1;
         public ToolStripMenuItem stopToolStripMenuItem;
         public ToolStripMenuItem pingMonitorToolStripMenuItem;
         public ToolStripMenuItem loginToolStripMenuItem;
@@ -586,12 +585,12 @@ namespace Grimoire.UI
         public ToolStripMenuItem settingsToolStripMenuItem;
         public ToolStripMenuItem camouflageToolStripMenuItem;
         private NotifyIcon nTray;
-        private DarkProgressBar prgLoader;
+        private ThemeProgressBar prgLoader;
         private Panel panel1;
-        private DarkComboBox cbCells;
-        private DarkComboBox2 cbPads;
-        private DarkButton btnGetCurrentCell;
-        private DarkButton btnJump;
+        private ThemeComboBox cbCells;
+        private ThemeComboBox2 cbPads;
+        private ThemeButton btnGetCurrentCell;
+        private ThemeButton btnJump;
         private ToolStripMenuItem grimliteToolStripMenuItem;
         private ToolStripMenuItem botToolStripMenuItem;
         private ToolStripMenuItem startToolStripMenuItem;
@@ -616,6 +615,6 @@ namespace Grimoire.UI
         private ToolStripMenuItem discordToolStripMenuItem;
         private ToolStripMenuItem supportMeToolStripMenuItem;
         private ToolStripMenuItem walkSpeedToolStripMenuItem;
-        private DarkPanel GamePanel;
+        private ThemePanel GamePanel;
     }
 }

@@ -196,7 +196,7 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// The extra shades DarkUI draws its controls with.
+        /// The extra shades the controls are drawn with.
         /// </summary>
         public ControlShades Shades
         {
@@ -209,8 +209,8 @@ namespace Grimoire.UI
         #region Classes
 
         /// <summary>
-        /// Shades DarkUI uses inside its controls (hover, pressed, selection and border tones). They're named after
-        /// their <see cref="DarkUI.Config.Colors"/> properties because DarkUI doesn't document which state uses which.
+        /// Shades the controls use inside themselves (hover, pressed, selection and border tones). They're named after
+        /// their <see cref="ThemeColors"/> properties.
         /// </summary>
         public sealed class ControlShades
         {
@@ -229,7 +229,7 @@ namespace Grimoire.UI
             }
 
             /// <summary>
-            /// DarkUI's ProgressBarMediumBackground and MenuGreySelection.
+            /// ThemeColors' ProgressBarMediumBackground and MenuGreySelection.
             /// </summary>
             public Color SunkenBackground
             {
@@ -238,7 +238,7 @@ namespace Grimoire.UI
             }
 
             /// <summary>
-            /// DarkUI's LighterBackground and HighlightBase.
+            /// ThemeColors' LighterBackground and HighlightBase.
             /// </summary>
             public Color LighterBackground
             {
@@ -253,7 +253,7 @@ namespace Grimoire.UI
             }
 
             /// <summary>
-            /// DarkUI's LightBorder and BlueHighlight.
+            /// ThemeColors' LightBorder and BlueHighlight.
             /// </summary>
             public Color LightBorder
             {

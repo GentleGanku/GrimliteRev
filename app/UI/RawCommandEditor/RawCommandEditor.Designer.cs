@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.ComponentModel;
 
 namespace Grimoire.UI
@@ -20,9 +19,9 @@ namespace Grimoire.UI
 
         private void InitializeComponent()
         {
-            this.btnOK = new DarkUI.Controls.DarkButton();
-            this.btnCancel = new DarkUI.Controls.DarkButton();
-            this.txtCmd = new DarkUI.Controls.DarkTextBox();
+            this.btnOK = new ThemeButton();
+            this.btnCancel = new ThemeButton();
+            this.txtCmd = new ThemeTextBox();
             this.SuspendLayout();
             // 
             // btnOK
@@ -83,8 +82,8 @@ namespace Grimoire.UI
 
         #endregion
 
-        private DarkButton btnOK;
-        private DarkButton btnCancel;
-        private DarkTextBox txtCmd;
+        private ThemeButton btnOK;
+        private ThemeButton btnCancel;
+        private ThemeTextBox txtCmd;
     }
 }

@@ -1,4 +1,3 @@
-using DarkUI.Config;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -46,9 +45,9 @@ namespace Grimoire.UI
         #region Methods
 
         /// <summary>
-        /// Switches the interface to <paramref name="palette"/>: writes it into DarkUI's colour table, raises
+        /// Switches the interface to <paramref name="palette"/>: writes it into <see cref="ThemeColors"/>, raises
         /// <see cref="Changed"/> and repaints every open window. Call it on the UI thread, after the main window exists:
-        /// DarkUI's colour table reads Root.LightMode when it initialises, and Root's static list builds most windows.
+        /// ThemeColors reads Root.LightMode when it initialises, and Root's static list builds most windows.
         /// </summary>
         public static void Use(Palette palette)
         {
@@ -153,42 +152,42 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Maps the palette onto DarkUI's colour roles. Several DarkUI roles share one palette role, as they always
-        /// did in this DarkUI build. DarkUI's Brightness setter is left alone because it recomputes every role from
+        /// Maps the palette onto <see cref="ThemeColors"/>. Several of its roles share one palette role, as they always
+        /// have. Its Brightness setter is left alone because it recomputes every role from
         /// DarkBase.
         /// </summary>
         private static void WriteDarkUiColors(Palette palette)
         {
             Palette.ControlShades shades = palette.Shades;
-            Colors.GreyBackground = palette.Background;
-            Colors.HeaderBackground = palette.Background;
-            Colors.LightBackground = palette.Background;
-            Colors.DarkBase = palette.Background;
-            Colors.ButtonGreyBackground = palette.Surface;
-            Colors.DarkBackground = palette.Surface;
-            Colors.MediumBackground = palette.Surface;
-            Colors.ButtonLightBackground = palette.Surface;
-            Colors.ProgressBarLighterBackground = palette.Surface;
-            Colors.GreyHighlight = palette.Surface;
-            Colors.LightText = palette.Text;
-            Colors.MainText = palette.Accent;
-            Colors.DisabledText = palette.Disabled;
-            Colors.BlueBackground = shades.BlueBackground;
-            Colors.DarkBlueBackground = shades.DarkBlueBackground;
-            Colors.ProgressBarMediumBackground = shades.SunkenBackground;
-            Colors.MenuGreySelection = shades.SunkenBackground;
-            Colors.LighterBackground = shades.LighterBackground;
-            Colors.HighlightBase = shades.LighterBackground;
-            Colors.LightestBackground = shades.LightestBackground;
-            Colors.LightBorder = shades.LightBorder;
-            Colors.BlueHighlight = shades.LightBorder;
-            Colors.DarkBorder = shades.DarkBorder;
-            Colors.DarkBlueBorder = shades.DarkBlueBorder;
-            Colors.LightBlueBorder = shades.LightBlueBorder;
-            Colors.BlueSelection = shades.BlueSelection;
-            Colors.GreySelection = shades.GreySelection;
-            Colors.DarkGreySelection = shades.DarkGreySelection;
-            Colors.ActiveControl = shades.ActiveControl;
+            ThemeColors.GreyBackground = palette.Background;
+            ThemeColors.HeaderBackground = palette.Background;
+            ThemeColors.LightBackground = palette.Background;
+            ThemeColors.DarkBase = palette.Background;
+            ThemeColors.ButtonGreyBackground = palette.Surface;
+            ThemeColors.DarkBackground = palette.Surface;
+            ThemeColors.MediumBackground = palette.Surface;
+            ThemeColors.ButtonLightBackground = palette.Surface;
+            ThemeColors.ProgressBarLighterBackground = palette.Surface;
+            ThemeColors.GreyHighlight = palette.Surface;
+            ThemeColors.LightText = palette.Text;
+            ThemeColors.MainText = palette.Accent;
+            ThemeColors.DisabledText = palette.Disabled;
+            ThemeColors.BlueBackground = shades.BlueBackground;
+            ThemeColors.DarkBlueBackground = shades.DarkBlueBackground;
+            ThemeColors.ProgressBarMediumBackground = shades.SunkenBackground;
+            ThemeColors.MenuGreySelection = shades.SunkenBackground;
+            ThemeColors.LighterBackground = shades.LighterBackground;
+            ThemeColors.HighlightBase = shades.LighterBackground;
+            ThemeColors.LightestBackground = shades.LightestBackground;
+            ThemeColors.LightBorder = shades.LightBorder;
+            ThemeColors.BlueHighlight = shades.LightBorder;
+            ThemeColors.DarkBorder = shades.DarkBorder;
+            ThemeColors.DarkBlueBorder = shades.DarkBlueBorder;
+            ThemeColors.LightBlueBorder = shades.LightBlueBorder;
+            ThemeColors.BlueSelection = shades.BlueSelection;
+            ThemeColors.GreySelection = shades.GreySelection;
+            ThemeColors.DarkGreySelection = shades.DarkGreySelection;
+            ThemeColors.ActiveControl = shades.ActiveControl;
         }
 
         #endregion

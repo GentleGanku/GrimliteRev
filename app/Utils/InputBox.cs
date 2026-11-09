@@ -1,7 +1,5 @@
 ﻿using System.Windows.Forms;
 using System.Drawing;
-using DarkUI.Forms;
-using DarkUI.Controls;
 using Grimoire.UI;
 
 namespace Grimoire.Utils
@@ -27,7 +25,7 @@ namespace Grimoire.Utils
         public static DialogResult ShowInputDialogBox(ref string input, string prompt, string title = "Title", int width = 250, int height = 85)
         {
             Size size = new Size(width, height);
-            DarkForm inputBox = new DarkForm();
+            ThemeBaseForm inputBox = new ThemeBaseForm();
 
             inputBox.MaximizeBox = false;
             inputBox.MinimizeBox = false;
@@ -49,7 +47,7 @@ namespace Grimoire.Utils
             label.TabIndex = 2;
             inputBox.Controls.Add(label);
 
-            DarkTextBox textBox = new DarkTextBox();
+            ThemeTextBox textBox = new ThemeTextBox();
             textBox.BorderStyle = BorderStyle.FixedSingle;
             textBox.Size = new Size(size.Width - 2 * Theme.Metrics.DialogMargin, Theme.Metrics.ControlHeight);
             textBox.Location = new Point(Theme.Metrics.DialogMargin, label.Location.Y + extraHeight);
@@ -57,7 +55,7 @@ namespace Grimoire.Utils
             textBox.TabIndex = 1;
             inputBox.Controls.Add(textBox);
 
-            DarkButton okButton = new DarkButton();
+            ThemeButton okButton = new ThemeButton();
             okButton.DialogResult = DialogResult.OK;
             okButton.BackColor = Theme.Current.Surface;
             okButton.Name = "okButton";
@@ -66,7 +64,7 @@ namespace Grimoire.Utils
             okButton.Location = new Point(size.Width - 2 * Theme.Metrics.DialogButtonSlot, size.Height - Theme.Metrics.DialogButtonBottom);
             inputBox.Controls.Add(okButton);
 
-            DarkButton cancelButton = new DarkButton();
+            ThemeButton cancelButton = new ThemeButton();
             cancelButton.BackColor = Theme.Current.Surface;
             cancelButton.DialogResult = DialogResult.Cancel;
             cancelButton.Name = "cancelButton";

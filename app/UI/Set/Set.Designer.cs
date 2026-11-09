@@ -1,5 +1,4 @@
-﻿using DarkUI.Controls;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
@@ -35,15 +34,15 @@ namespace Grimoire.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.btnSave = new DarkUI.Controls.DarkButton();
-            this.listBox1 = new DarkUI.Controls.DarkListBox(this.components);
-            this.comboBox1 = new DarkUI.Controls.DarkComboBox();
+            this.btnSave = new ThemeButton();
+            this.listBox1 = new ThemeListBox(this.components);
+            this.comboBox1 = new ThemeComboBox();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
-            this.btnAdd = new DarkUI.Controls.DarkButton();
-            this.btnRefresh = new DarkUI.Controls.DarkButton();
-            this.btnLoad = new DarkUI.Controls.DarkButton();
-            this.btnClear = new DarkUI.Controls.DarkButton();
+            this.btnAdd = new ThemeButton();
+            this.btnRefresh = new ThemeButton();
+            this.btnLoad = new ThemeButton();
+            this.btnClear = new ThemeButton();
             this.SuspendLayout();
             // 
             // btnSave
@@ -144,12 +143,12 @@ namespace Grimoire.UI
         #endregion
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
-        private DarkButton btnSave;
-        private DarkListBox listBox1;
-        private DarkComboBox comboBox1;
-        private DarkButton btnAdd;
-        private DarkButton btnRefresh;
-        private DarkButton btnLoad;
-        private DarkButton btnClear;
+        private ThemeButton btnSave;
+        private ThemeListBox listBox1;
+        private ThemeComboBox comboBox1;
+        private ThemeButton btnAdd;
+        private ThemeButton btnRefresh;
+        private ThemeButton btnLoad;
+        private ThemeButton btnClear;
     }
 }

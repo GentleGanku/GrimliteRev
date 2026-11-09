@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using Grimoire.Botting;
 using Grimoire.Botting.Commands.Misc;
 using Grimoire.Botting.Commands.Misc.Statements;
@@ -53,7 +52,7 @@ namespace Grimoire.UI
         private string _customName;
         private string _customGuild;
         private string _customClassName;
-        private DarkLabel lblPackets;
+        private ThemeLabel lblPackets;
         private bool customCommandsEnabled = true;
 
         #endregion
@@ -222,7 +221,7 @@ namespace Grimoire.UI
             {
                 Font = new Font(font, 8.25f, FontStyle.Regular, GraphicsUnit.Point, 0);
             }
-            foreach (DarkTextBox nameBox in new[] { txtMonster, txtMonsterSkillCmd, txtKillFMon, txtKillFItem, txtItem, txtWhitelist, txtShopItem, txtSwapInv, txtSwapBank, txtSoundItem })
+            foreach (ThemeTextBox nameBox in new[] { txtMonster, txtMonsterSkillCmd, txtKillFMon, txtKillFItem, txtItem, txtWhitelist, txtShopItem, txtSwapInv, txtSwapBank, txtSoundItem })
             {
                 nameBox.TextChanged += NameBox_TextChanged;
             }
@@ -408,13 +407,13 @@ namespace Grimoire.UI
 
         private void TextboxEnter(object sender, EventArgs e)
         {
-            DarkTextBox textBox = (DarkTextBox)sender;
+            ThemeTextBox textBox = (ThemeTextBox)sender;
             textBox.Clear();
         }
 
         private void TextboxLeave(object sender, EventArgs e)
         {
-            DarkTextBox textBox = (DarkTextBox)sender;
+            ThemeTextBox textBox = (ThemeTextBox)sender;
             if (string.IsNullOrEmpty(textBox.Text) && _defaultControlText.TryGetValue(textBox.Name, out string value))
             {
                 textBox.Text = value;
@@ -427,7 +426,7 @@ namespace Grimoire.UI
         /// </summary>
         private void NameBox_TextChanged(object sender, EventArgs e)
         {
-            DarkTextBox textBox = (DarkTextBox)sender;
+            ThemeTextBox textBox = (ThemeTextBox)sender;
             string unified = textBox.Text.UnifyQuotes();
             if (unified != textBox.Text)
             {

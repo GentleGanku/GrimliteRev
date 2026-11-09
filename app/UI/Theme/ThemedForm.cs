@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using System;
 using System.ComponentModel;
 
@@ -9,7 +8,7 @@ namespace Grimoire.UI
     /// <see cref="Theme.Changed"/> fires, so a window never sets its own colours. It leaves the window's font, position,
     /// owner and TopMost alone. Nothing runs inside the WinForms designer.
     /// </summary>
-    public class ThemedForm : DarkForm
+    public class ThemedForm : ThemeBaseForm
     {
         #region Constructors
 

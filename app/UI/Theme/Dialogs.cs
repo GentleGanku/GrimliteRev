@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using System.Windows.Forms;
 
 namespace Grimoire.UI
@@ -13,17 +12,17 @@ namespace Grimoire.UI
 
         public static DialogResult Show(string message)
         {
-            return DarkMessageBox.Show(NewOwner(), message);
+            return ThemeMessageBox.Show(NewOwner(), message);
         }
 
         public static DialogResult Show(string message, string caption, MessageBoxIcon icon)
         {
-            return DarkMessageBox.Show(NewOwner(), message, caption, icon);
+            return ThemeMessageBox.Show(NewOwner(), message, caption, icon);
         }
 
         public static DialogResult Show(string message, string caption, MessageBoxButtons buttons, MessageBoxIcon icon)
         {
-            return DarkMessageBox.Show(NewOwner(), message, caption, buttons, icon);
+            return ThemeMessageBox.Show(NewOwner(), message, caption, buttons, icon);
         }
 
         /// <summary>

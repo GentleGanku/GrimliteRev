@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.ComponentModel;
 using System.Windows.Forms;
 
@@ -23,13 +22,13 @@ namespace Grimoire.UI
         {
             this.txtSend = new System.Windows.Forms.RichTextBox();
             this.txtReceive = new System.Windows.Forms.RichTextBox();
-            this.btnToServer = new DarkUI.Controls.DarkButton();
-            this.chkCapturePackets = new DarkUI.Controls.DarkCheckBox();
-            this.btnToClient = new DarkUI.Controls.DarkButton();
+            this.btnToServer = new ThemeButton();
+            this.chkCapturePackets = new ThemeCheckBox();
+            this.btnToClient = new ThemeButton();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.panel1 = new DarkUI.Controls.DarkPanel();
+            this.panel1 = new ThemePanel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.btnClearCaptured = new DarkUI.Controls.DarkButton();
+            this.btnClearCaptured = new ThemeButton();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -183,13 +182,13 @@ namespace Grimoire.UI
         #endregion
 
         public RichTextBox txtReceive;
-        public DarkCheckBox chkCapturePackets;
+        public ThemeCheckBox chkCapturePackets;
         private RichTextBox txtSend;
-        private DarkButton btnToServer;
+        private ThemeButton btnToServer;
         private SplitContainer splitContainer1;
-        private DarkPanel panel1;
-        private DarkButton btnToClient;
-        private DarkButton btnClearCaptured;
+        private ThemePanel panel1;
+        private ThemeButton btnToClient;
+        private ThemeButton btnClearCaptured;
         private TableLayoutPanel tableLayoutPanel1;
     }
 }

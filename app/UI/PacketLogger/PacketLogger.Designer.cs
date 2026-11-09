@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.ComponentModel;
 using System.Windows.Forms;
 
@@ -21,11 +20,11 @@ namespace Grimoire.UI
 
         private void InitializeComponent()
         {
-            this.txtPackets = new DarkUI.Controls.DarkTextBox();
-            this.btnStart = new DarkUI.Controls.DarkButton();
-            this.btnStop = new DarkUI.Controls.DarkButton();
-            this.btnCopy = new DarkUI.Controls.DarkButton();
-            this.btnClear = new DarkUI.Controls.DarkButton();
+            this.txtPackets = new ThemeTextBox();
+            this.btnStart = new ThemeButton();
+            this.btnStop = new ThemeButton();
+            this.btnCopy = new ThemeButton();
+            this.btnClear = new ThemeButton();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
@@ -137,11 +136,11 @@ namespace Grimoire.UI
 
         #endregion
 
-        public DarkTextBox txtPackets;
-        public DarkButton btnStart;
-        private DarkButton btnStop;
-        private DarkButton btnCopy;
+        public ThemeTextBox txtPackets;
+        public ThemeButton btnStart;
+        private ThemeButton btnStop;
+        private ThemeButton btnCopy;
         private TableLayoutPanel tableLayoutPanel1;
-        private DarkButton btnClear;
+        private ThemeButton btnClear;
     }
 }

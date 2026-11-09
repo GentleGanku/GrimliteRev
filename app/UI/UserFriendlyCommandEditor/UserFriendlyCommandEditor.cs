@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using Grimoire.Botting;
 using Grimoire.Botting.Commands.Misc.Statements;
 using Grimoire.Botting.Commands.Quest;
@@ -35,7 +34,7 @@ namespace Grimoire.UI
             SerializationBinder = BotFileBinder.Instance
         };
 
-        private DarkListBox listContainer1;
+        private ThemeListBox listContainer1;
         private ToolStripContainer toolStripContainer1;
         private List<StatementCommand> statementCommands;
 
@@ -85,7 +84,7 @@ namespace Grimoire.UI
                 int currentY = 13;
                 int count = 0;
                 string[] skip = { "Tag", "Description1", "Description2", "$type" };
-                Dictionary<string, KeyValuePair<DarkLabel, DarkTextBox>> currentVars = new Dictionary<string, KeyValuePair<DarkLabel, DarkTextBox>>();
+                Dictionary<string, KeyValuePair<ThemeLabel, ThemeTextBox>> currentVars = new Dictionary<string, KeyValuePair<ThemeLabel, ThemeTextBox>>();
                 foreach (KeyValuePair<string, JToken> item in content)
                 {
 
@@ -107,8 +106,8 @@ namespace Grimoire.UI
                                 tbText = JsonConvert.DeserializeObject<Quest>(item.Value.ToString()).Id.ToString() + " (use Raw Editor)";
                                 break;
                         }
-                        currentVars.Add(item.Key, new KeyValuePair<DarkLabel, DarkTextBox>(
-                            new DarkLabel()
+                        currentVars.Add(item.Key, new KeyValuePair<ThemeLabel, ThemeTextBox>(
+                            new ThemeLabel()
                             {
                                 Name = $"lbl{item.Key}{count}",
                                 Text = lblText,
@@ -116,7 +115,7 @@ namespace Grimoire.UI
                                 Location = new System.Drawing.Point(25, currentY + 2),
                                 Anchor = AnchorStyles.Left | AnchorStyles.Top
                             },
-                            new DarkTextBox()
+                            new ThemeTextBox()
                             {
                                 Name = $"tb{item.Key}{count}",
                                 Text = tbText,

@@ -1,5 +1,4 @@
-﻿using DarkUI.Controls;
-
+﻿
 namespace Grimoire.UI
 {
     partial class CommandColorForm
@@ -33,15 +32,15 @@ namespace Grimoire.UI
         private void InitializeComponent()
         {
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
-            this.comboBox1 = new DarkUI.Controls.DarkComboBox();
-            this.btnSetColor = new DarkUI.Controls.DarkButton();
-            this.checkBox1 = new DarkUI.Controls.DarkCheckBox();
+            this.comboBox1 = new ThemeComboBox();
+            this.btnSetColor = new ThemeButton();
+            this.checkBox1 = new ThemeCheckBox();
             this.trackBar1 = new System.Windows.Forms.TrackBar();
-            this.btnSave = new DarkUI.Controls.DarkButton();
-            this.btnRandomColors = new DarkUI.Controls.DarkButton();
-            this.btnRefresh = new DarkUI.Controls.DarkButton();
-            this.txtRGB = new DarkUI.Controls.DarkTextBox();
-            this.btnReloadColors = new DarkUI.Controls.DarkButton();
+            this.btnSave = new ThemeButton();
+            this.btnRandomColors = new ThemeButton();
+            this.btnRefresh = new ThemeButton();
+            this.txtRGB = new ThemeTextBox();
+            this.btnReloadColors = new ThemeButton();
             ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -187,13 +186,13 @@ namespace Grimoire.UI
         #endregion
         private System.Windows.Forms.ColorDialog colorDialog1;
         private System.Windows.Forms.TrackBar trackBar1;
-        private DarkButton btnReloadColors;
-        private DarkComboBox comboBox1;
-        private DarkButton btnSetColor;
-        private DarkCheckBox checkBox1;
-        private DarkButton btnSave;
-        private DarkButton btnRandomColors;
-        private DarkButton btnRefresh;
-        private DarkTextBox txtRGB;
+        private ThemeButton btnReloadColors;
+        private ThemeComboBox comboBox1;
+        private ThemeButton btnSetColor;
+        private ThemeCheckBox checkBox1;
+        private ThemeButton btnSave;
+        private ThemeButton btnRandomColors;
+        private ThemeButton btnRefresh;
+        private ThemeTextBox txtRGB;
     }
 }

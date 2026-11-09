@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.ComponentModel;
 using System.Windows.Forms;
 
@@ -22,22 +21,22 @@ namespace Grimoire.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.txtLogDebug = new DarkUI.Controls.DarkTextBox();
-            this.btnClear = new DarkUI.Controls.DarkButton();
-            this.btnSave = new DarkUI.Controls.DarkButton();
-            this.tabLogs = new VisualStudioTabControl.VisualStudioTabControl();
+            this.txtLogDebug = new ThemeTextBox();
+            this.btnClear = new ThemeButton();
+            this.btnSave = new ThemeButton();
+            this.tabLogs = new ThemeTabControl();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.changeFontToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.changeColorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tabLogDebug = new System.Windows.Forms.TabPage();
             this.tabLogScript = new System.Windows.Forms.TabPage();
-            this.txtLogScript = new DarkUI.Controls.DarkTextBox();
+            this.txtLogScript = new ThemeTextBox();
             this.tabLogDrops = new System.Windows.Forms.TabPage();
-            this.txtLogDrops = new DarkUI.Controls.DarkTextBox();
+            this.txtLogDrops = new ThemeTextBox();
             this.tabLogChat = new System.Windows.Forms.TabPage();
-            this.txtLogChat = new DarkUI.Controls.DarkTextBox();
+            this.txtLogChat = new ThemeTextBox();
             this.tabLogBot = new System.Windows.Forms.TabPage();
-            this.txtLogBot = new DarkUI.Controls.DarkTextBox();
+            this.txtLogBot = new ThemeTextBox();
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -292,24 +291,24 @@ namespace Grimoire.UI
 
         #endregion
 
-        public DarkTextBox txtLogDebug;
-        public DarkTextBox txtLogScript;
-        private DarkButton btnClear;
-        private DarkButton btnSave;
-        private VisualStudioTabControl.VisualStudioTabControl tabLogs;
+        public ThemeTextBox txtLogDebug;
+        public ThemeTextBox txtLogScript;
+        private ThemeButton btnClear;
+        private ThemeButton btnSave;
+        private ThemeTabControl tabLogs;
         private TabPage tabLogDebug;
         private TabPage tabLogScript;
         private TabPage tabLogDrops;
         private TabPage tabLogChat;
-        private DarkTextBox txtLogDrops;
+        private ThemeTextBox txtLogDrops;
         private ContextMenuStrip contextMenuStrip1;
         private ToolStripMenuItem changeFontToolStripMenuItem;
         private ToolStripMenuItem changeColorToolStripMenuItem;
         private ColorDialog colorDialog1;
         private TabPage tabLogBot;
-        private DarkTextBox txtLogBot;
+        private ThemeTextBox txtLogBot;
         private Panel panel1;
         private Panel panel2;
-        private DarkTextBox txtLogChat;
+        private ThemeTextBox txtLogChat;
     }
 }

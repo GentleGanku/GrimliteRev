@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -58,7 +57,7 @@ namespace Grimoire.UI
 
         private void AddHeading(string text)
         {
-            DarkLabel heading = new DarkLabel
+            ThemeLabel heading = new ThemeLabel
             {
                 AutoSize = true,
                 Font = new Font(Font, FontStyle.Bold),
@@ -74,8 +73,8 @@ namespace Grimoire.UI
         private void AddRow(string keys, string action)
         {
             tblShortcuts.RowCount++;
-            tblShortcuts.Controls.Add(new DarkLabel { AutoSize = true, Margin = new Padding(0, Theme.Metrics.RowGap, Theme.Metrics.ColumnGap, Theme.Metrics.RowGap), Text = keys }, 0, tblShortcuts.RowCount - 1);
-            tblShortcuts.Controls.Add(new DarkLabel { AutoSize = true, Margin = new Padding(0, Theme.Metrics.RowGap, 0, Theme.Metrics.RowGap), Text = action }, 1, tblShortcuts.RowCount - 1);
+            tblShortcuts.Controls.Add(new ThemeLabel { AutoSize = true, Margin = new Padding(0, Theme.Metrics.RowGap, Theme.Metrics.ColumnGap, Theme.Metrics.RowGap), Text = keys }, 0, tblShortcuts.RowCount - 1);
+            tblShortcuts.Controls.Add(new ThemeLabel { AutoSize = true, Margin = new Padding(0, Theme.Metrics.RowGap, 0, Theme.Metrics.RowGap), Text = action }, 1, tblShortcuts.RowCount - 1);
         }
 
         private void ShortcutsForm_FormClosing(object sender, FormClosingEventArgs e)

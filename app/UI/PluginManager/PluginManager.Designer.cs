@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.ComponentModel;
 using System.Windows.Forms;
 
@@ -21,15 +20,15 @@ namespace Grimoire.UI
 
         private void InitializeComponent()
         {
-            this.gbLoaded = new DarkUI.Controls.DarkGroupBox();
-            this.btnUnload = new DarkUI.Controls.DarkButton();
-            this.txtDesc = new DarkUI.Controls.DarkTextBox();
-            this.lblAuthor = new DarkUI.Controls.DarkLabel();
+            this.gbLoaded = new ThemeGroupBox();
+            this.btnUnload = new ThemeButton();
+            this.txtDesc = new ThemeTextBox();
+            this.lblAuthor = new ThemeLabel();
             this.lstLoaded = new System.Windows.Forms.ListBox();
-            this.gbLoad = new DarkUI.Controls.DarkGroupBox();
-            this.btnBrowse = new DarkUI.Controls.DarkButton();
-            this.btnLoad = new DarkUI.Controls.DarkButton();
-            this.txtPlugin = new DarkUI.Controls.DarkTextBox();
+            this.gbLoad = new ThemeGroupBox();
+            this.btnBrowse = new ThemeButton();
+            this.btnLoad = new ThemeButton();
+            this.txtPlugin = new ThemeTextBox();
             this.treePlugins = new System.Windows.Forms.TreeView();
             this.gbLoaded.SuspendLayout();
             this.gbLoad.SuspendLayout();
@@ -168,15 +167,15 @@ namespace Grimoire.UI
 
         #endregion
 
-        public DarkGroupBox gbLoaded;
-        public DarkButton btnUnload;
-        public DarkTextBox txtDesc;
-        public DarkLabel lblAuthor;
+        public ThemeGroupBox gbLoaded;
+        public ThemeButton btnUnload;
+        public ThemeTextBox txtDesc;
+        public ThemeLabel lblAuthor;
         public ListBox lstLoaded;
-        public DarkGroupBox gbLoad;
-        public DarkButton btnBrowse;
-        public DarkButton btnLoad;
-        public DarkTextBox txtPlugin;
+        public ThemeGroupBox gbLoad;
+        public ThemeButton btnBrowse;
+        public ThemeButton btnLoad;
+        public ThemeTextBox txtPlugin;
         private TreeView treePlugins;
     }
 }

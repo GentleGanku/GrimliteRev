@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.ComponentModel;
 using System.Windows.Forms;
 
@@ -21,18 +20,18 @@ namespace Grimoire.UI
 
         private void InitializeComponent()
         {
-            this.txtLoaders = new DarkUI.Controls.DarkTextBox();
-            this.cbLoad = new DarkUI.Controls.DarkComboBox();
-            this.btnLoad = new DarkUI.Controls.DarkButton();
-            this.cbGrab = new DarkUI.Controls.DarkComboBox();
-            this.btnGrab = new DarkUI.Controls.DarkButton();
-            this.btnSave = new DarkUI.Controls.DarkButton();
+            this.txtLoaders = new ThemeTextBox();
+            this.cbLoad = new ThemeComboBox();
+            this.btnLoad = new ThemeButton();
+            this.cbGrab = new ThemeComboBox();
+            this.btnGrab = new ThemeButton();
+            this.btnSave = new ThemeButton();
             this.treeGrabbed = new System.Windows.Forms.TreeView();
-            this.panel1 = new DarkUI.Controls.DarkPanel();
-            this.panel2 = new DarkUI.Controls.DarkPanel();
+            this.panel1 = new ThemePanel();
+            this.panel2 = new ThemePanel();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.btnLoad1 = new DarkUI.Controls.DarkButton();
-            this.btnForceAccept = new DarkUI.Controls.DarkButton();
+            this.btnLoad1 = new ThemeButton();
+            this.btnForceAccept = new ThemeButton();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -248,17 +247,17 @@ namespace Grimoire.UI
 
         #endregion
 
-        private DarkTextBox txtLoaders;
-        private DarkComboBox cbLoad;
-        private DarkButton btnLoad;
-        private DarkComboBox cbGrab;
-        private DarkButton btnGrab;
-        private DarkButton btnSave;
-        private DarkPanel panel1;
-        private DarkPanel panel2;
+        private ThemeTextBox txtLoaders;
+        private ThemeComboBox cbLoad;
+        private ThemeButton btnLoad;
+        private ThemeComboBox cbGrab;
+        private ThemeButton btnGrab;
+        private ThemeButton btnSave;
+        private ThemePanel panel1;
+        private ThemePanel panel2;
         private SplitContainer splitContainer1;
-        private DarkButton btnLoad1;
-        private DarkButton btnForceAccept;
+        private ThemeButton btnLoad1;
+        private ThemeButton btnForceAccept;
         private TableLayoutPanel tableLayoutPanel1;
         private TreeView treeGrabbed;
     }

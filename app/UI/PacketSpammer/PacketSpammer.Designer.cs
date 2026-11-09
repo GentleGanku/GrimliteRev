@@ -1,4 +1,3 @@
-using DarkUI.Controls;
 using System.ComponentModel;
 using System.Windows.Forms;
 
@@ -22,16 +21,16 @@ namespace Grimoire.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.lstPackets = new DarkUI.Controls.DarkListBox(this.components);
-            this.txtPacket = new DarkUI.Controls.DarkTextBox();
-            this.btnAdd = new DarkUI.Controls.DarkButton();
-            this.btnClear = new DarkUI.Controls.DarkButton();
-            this.btnLoad = new DarkUI.Controls.DarkButton();
-            this.btnSave = new DarkUI.Controls.DarkButton();
-            this.btnStartAndStop = new DarkUI.Controls.DarkButton();
-            this.numDelay = new DarkUI.Controls.DarkNumericUpDown();
-            this.btnSend = new DarkUI.Controls.DarkButton();
-            this.btnRemove = new DarkUI.Controls.DarkButton();
+            this.lstPackets = new ThemeListBox(this.components);
+            this.txtPacket = new ThemeTextBox();
+            this.btnAdd = new ThemeButton();
+            this.btnClear = new ThemeButton();
+            this.btnLoad = new ThemeButton();
+            this.btnSave = new ThemeButton();
+            this.btnStartAndStop = new ThemeButton();
+            this.numDelay = new ThemeNumericUpDown();
+            this.btnSend = new ThemeButton();
+            this.btnRemove = new ThemeButton();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)(this.numDelay)).BeginInit();
             this.tableLayoutPanel1.SuspendLayout();
@@ -223,16 +222,16 @@ namespace Grimoire.UI
 
         #endregion
 
-        public DarkListBox lstPackets;
-        public DarkTextBox txtPacket;
-        public DarkButton btnAdd;
-        public DarkButton btnClear;
-        public DarkButton btnLoad;
-        public DarkButton btnSave;
-        public DarkButton btnStartAndStop;
-        public DarkNumericUpDown numDelay;
-        public DarkButton btnRemove;
-        private DarkButton btnSend;
+        public ThemeListBox lstPackets;
+        public ThemeTextBox txtPacket;
+        public ThemeButton btnAdd;
+        public ThemeButton btnClear;
+        public ThemeButton btnLoad;
+        public ThemeButton btnSave;
+        public ThemeButton btnStartAndStop;
+        public ThemeNumericUpDown numDelay;
+        public ThemeButton btnRemove;
+        private ThemeButton btnSend;
         private TableLayoutPanel tableLayoutPanel1;
     }
 }
