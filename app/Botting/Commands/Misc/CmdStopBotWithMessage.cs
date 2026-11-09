@@ -30,9 +30,8 @@ namespace Grimoire.Botting.Commands.Misc
             await Task.Delay(2000);
             Root.Instance.BotStateChanged(IsRunning: false);
             BotManager.Instance.UpdateStartEnabled();
-            DarkMessageBox.Show
+            Dialogs.Show
             (
-                new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen },
                 $"{(string.IsNullOrWhiteSpace(Message) ? "Bot has stopped!" : Message)}", "Bot has stopped!", MessageBoxIcon.Information
             );
         }

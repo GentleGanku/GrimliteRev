@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using Grimoire.Botting;
 using Grimoire.Botting.Commands.Misc;
 using Grimoire.Game.Data;
@@ -114,7 +113,7 @@ namespace Grimoire.UI
                     catch (Exception ex)
                     {
                         ErrorReporter.Log("applying an edited command", ex);
-                        DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, $"The edited command isn't valid, so it wasn't changed.\r\n\r\n{ex.Message}", "Edit Command", MessageBoxIcon.Error);
+                        Dialogs.Show($"The edited command isn't valid, so it wasn't changed.\r\n\r\n{ex.Message}", "Edit Command", MessageBoxIcon.Error);
                     }
                 }
             }
@@ -195,7 +194,7 @@ namespace Grimoire.UI
 
         private void btnClear_Click(object sender, EventArgs e)
         {
-            DialogResult result = DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "Are you sure you wanna clear this command list?", "Clear Button", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            DialogResult result = Dialogs.Show("Are you sure you wanna clear this command list?", "Clear Button", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (result == DialogResult.Yes)
             {
                 SelectedList.Items.Clear();
@@ -205,7 +204,7 @@ namespace Grimoire.UI
 
         private void clearAllCommandLists_Click(object sender, EventArgs e)
         {
-            DialogResult result = DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "Are you sure you wanna clear all command lists?", "Clear Button", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            DialogResult result = Dialogs.Show("Are you sure you wanna clear all command lists?", "Clear Button", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (result == DialogResult.Yes)
             {
                 lstBoosts.Items.Clear();
@@ -341,7 +340,7 @@ namespace Grimoire.UI
                         }
                         catch (Exception ex)
                         {
-                            DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "Unable to save bot: " + ex.Message);
+                            Dialogs.Show("Unable to save bot: " + ex.Message);
                         }
                     }
                 }

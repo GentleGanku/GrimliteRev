@@ -42,7 +42,7 @@ namespace Grimoire.UI
 
         private void listBox1_DragLeave(object sender, EventArgs e)
         {
-            System.Windows.Forms.MessageBox.Show(JsonConvert.SerializeObject(listBox1.SelectedItem));
+            Dialogs.ShowSystem(JsonConvert.SerializeObject(listBox1.SelectedItem));
         }
 
         private void Form1_DragDrop(object sender, DragEventArgs e)

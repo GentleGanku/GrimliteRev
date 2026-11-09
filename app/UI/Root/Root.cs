@@ -1,5 +1,4 @@
 ﻿using AxShockwaveFlashObjects;
-using DarkUI.Forms;
 using Grimoire.Botting;
 using Grimoire.Game;
 using Grimoire.Game.Data;
@@ -276,7 +275,7 @@ namespace Grimoire.UI
             rtbPing.Visible = !rtbPing.Visible;
             if (rtbPing.Visible)
             {
-                DialogResult result = DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "Do you wish to save this setting?", "Save Config", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                DialogResult result = Dialogs.Show("Do you wish to save this setting?", "Save Config", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.Yes)
                 {
                     BotClientConfig.Instance.SetValue("pingMonitor", rtbPing.Visible.ToString());
@@ -629,7 +628,7 @@ namespace Grimoire.UI
 
         private void discordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            DialogResult result = DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "This opens a new tab on your default browser. Proceed?", "Discord Server", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult result = Dialogs.Show("This opens a new tab on your default browser. Proceed?", "Discord Server", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
                 Process.Start("https://discord.gg/NZ6vmDTu44");
@@ -638,7 +637,7 @@ namespace Grimoire.UI
 
         private void supportMeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            DialogResult result = DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "This opens a new tab on your default browser. Proceed?", "Support Me!", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult result = Dialogs.Show("This opens a new tab on your default browser. Proceed?", "Support Me!", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
                 Process.Start("https://ko-fi.com/gentleganku");
@@ -826,7 +825,7 @@ namespace Grimoire.UI
         {
             if (!pluginsStrip.HasDropDownItems)
             {
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "No plugins were found. In order to use the plugins, you may have to load them first\r\n" +
+                Dialogs.Show("No plugins were found. In order to use the plugins, you may have to load them first\r\n" +
        "from the Plugin Manager (which is in Tools' dropdown list on the main menu).", "Plugin Manager", MessageBoxIcon.Error);
             }
         }
@@ -856,7 +855,7 @@ namespace Grimoire.UI
             ApplyCamouflage(camouflageToolStripMenuItem.Checked);
             if (camouflageToolStripMenuItem.Checked)
             {
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "The main menu is now hidden. Press Ctrl+F12 to show or hide it while Camouflage is on. To turn Camouflage off, show the menu and uncheck Settings > Camouflage.", "Camouflage", MessageBoxIcon.Information);
+                Dialogs.Show("The main menu is now hidden. Press Ctrl+F12 to show or hide it while Camouflage is on. To turn Camouflage off, show the menu and uncheck Settings > Camouflage.", "Camouflage", MessageBoxIcon.Information);
             }
         }
 
@@ -870,7 +869,7 @@ namespace Grimoire.UI
                 }
                 if (Travel.Instance.travels.Count == 0)
                 {
-                    DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen },
+                    Dialogs.Show(
                         "Failed to execute a Custom Travel. Please make sure that you have a pre-existing list.", "Custom Travels", MessageBoxIcon.Error);
                     return;
                 }

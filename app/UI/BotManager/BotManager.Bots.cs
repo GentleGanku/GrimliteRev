@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using Grimoire.Botting;
 using Grimoire.Botting.Commands.Misc;
 using Grimoire.Game.Data;
@@ -269,7 +268,7 @@ namespace Grimoire.UI
             catch (Exception e)
             {
                 var specifiedError = e.Message;
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen, Icon = global::Properties.Resources.GrimoireIcon }, $"Failed to load the bot. You cannot load any bot that has commands not available in this client.\r\n\r\nError Message:\r\n{specifiedError}", "Load Bot", MessageBoxIcon.Error);
+                Dialogs.Show($"Failed to load the bot. You cannot load any bot that has commands not available in this client.\r\n\r\nError Message:\r\n{specifiedError}", "Load Bot", MessageBoxIcon.Error);
             }
             config = null;
             return false;
@@ -285,7 +284,7 @@ namespace Grimoire.UI
             catch (Exception e)
             {
                 var specifiedError = e.Message;
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, $"Failed to process the event.\r\n\r\nError Message:\r\n{specifiedError}", "Load Bot", MessageBoxIcon.Error);
+                Dialogs.Show($"Failed to process the event.\r\n\r\nError Message:\r\n{specifiedError}", "Load Bot", MessageBoxIcon.Error);
             }
             config = null;
             return false;
@@ -309,7 +308,7 @@ namespace Grimoire.UI
                     }
                     catch (Exception ex)
                     {
-                        System.Windows.Forms.MessageBox.Show("Unable to save bot: " + ex.Message);
+                        Dialogs.ShowSystem("Unable to save bot: " + ex.Message);
                     }
                 }
             }
@@ -410,7 +409,7 @@ namespace Grimoire.UI
                     }
                     catch (Exception ex)
                     {
-                        DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "Unable to create directory: " + ex.Message, "Grimoire", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+                        Dialogs.Show("Unable to create directory: " + ex.Message, "Grimoire", MessageBoxButtons.OK, MessageBoxIcon.Hand);
                     }
                 }
                 UpdateTree();

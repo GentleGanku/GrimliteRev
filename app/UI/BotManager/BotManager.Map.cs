@@ -1,5 +1,4 @@
 using DarkUI.Controls;
-using DarkUI.Forms;
 using Grimoire.Botting.Commands.Map;
 using Grimoire.Game;
 using Grimoire.Tools;
@@ -19,7 +18,7 @@ namespace Grimoire.UI
             string[] split = mapName.Split('-');
             if (!mapName.Contains('-'))
             {
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen },
+                Dialogs.Show(
                     "Failed to add the Join Map command. You have to insert the map name AND the room number (ex. \"battleon-1e99\") in order to add the command.", "Join Map Command", MessageBoxIcon.Error);
                 return;
             }

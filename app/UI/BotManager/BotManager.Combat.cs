@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using Grimoire.Botting.Commands;
 using Grimoire.Botting.Commands.Combat;
 using Grimoire.Game;
@@ -41,7 +40,7 @@ namespace Grimoire.UI
         {
             if (lstSkills.Items.Cast<Skill>().ToList().FirstOrDefault((Skill s) => s.Type == Skill.SkillType.Label) == null)
             {
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "Please add a Skill Set label on top of the skills in the list.", "Add Skill", MessageBoxIcon.Error);
+                Dialogs.Show("Please add a Skill Set label on top of the skills in the list.", "Add Skill", MessageBoxIcon.Error);
                 return;
             }
             string skillIndex = numSkill.Text;
@@ -57,7 +56,7 @@ namespace Grimoire.UI
         {
             if (lstSkills.Items.Cast<Skill>().ToList().FirstOrDefault((Skill s) => s.Type == Skill.SkillType.Label) == null)
             {
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "Please add a Skill Set label on top of the skills in the list.", "Add Safe Skill", MessageBoxIcon.Error);
+                Dialogs.Show("Please add a Skill Set label on top of the skills in the list.", "Add Safe Skill", MessageBoxIcon.Error);
                 return;
             }
             string skillIndex = numSkill.Text;

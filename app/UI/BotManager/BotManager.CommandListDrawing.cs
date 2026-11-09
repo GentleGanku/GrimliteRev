@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using Grimoire.Botting;
 using Grimoire.Botting.Commands.Misc;
 using Grimoire.Utils;
@@ -77,7 +76,7 @@ namespace Grimoire.UI
                 {
                     control.Font = new Font(fdlg.Font.FontFamily, fdlg.Font.Size, FontStyle.Regular, GraphicsUnit.Point, 0);
                 }
-                var selectedOption = DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "Would you like to save style and have it load on the next startup?", "Save?", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                var selectedOption = Dialogs.Show("Would you like to save style and have it load on the next startup?", "Save?", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (selectedOption == DialogResult.Yes)
                 {
                     Config.Instance.SetValue("font", fdlg.Font.FontFamily.Name.ToString());

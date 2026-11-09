@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using Grimoire.Botting.Commands.Quest;
 using Grimoire.Game.Data;
 using System;
@@ -47,12 +46,12 @@ namespace Grimoire.UI
         {
             if (numQuestID.Text.StartsWith("[") || numQuestItem.Text.StartsWith("["))
             {
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "You cannot add a Variable value to the Quest List.", $"Error!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Dialogs.Show("You cannot add a Variable value to the Quest List.", $"Error!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if (!int.TryParse(numQuestID.Text, out int questId))
             {
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "The quest ID must be a number.", $"Error!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Dialogs.Show("The quest ID must be a number.", $"Error!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             AddQuest(questId, chkQuestItem.Checked ? numQuestItem.Text : null);

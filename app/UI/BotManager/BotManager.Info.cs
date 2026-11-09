@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using Grimoire.Utils;
 using System;
 using System.Windows.Forms;
@@ -31,7 +30,7 @@ namespace Grimoire.UI
 
         private void lblGuideDescription_Click(object sender, EventArgs e)
         {
-            DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen },
+            Dialogs.Show(
             "Do the steps in order:\r\n\r\n" +
             "1) Create and edit an RTF file with the WordPad application or any RTF editor.\r\n" +
             "2) Type anything you wish for the information panel. You can also insert links, images, and shapes.\r\n" +

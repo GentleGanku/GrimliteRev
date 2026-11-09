@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using Grimoire.Tools.Plugins;
 using System;
 using System.IO;
@@ -150,7 +149,7 @@ namespace Grimoire.UI
                 grimoirePlugin = new GrimoirePlugin(dllPath);
                 if (!grimoirePlugin.Load())
                 {
-                    DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, grimoirePlugin.LastError, errorTitle, MessageBoxButtons.OK, errorIcon);
+                    Dialogs.Show(grimoirePlugin.LastError, errorTitle, MessageBoxButtons.OK, errorIcon);
                     return;
                 }
             }
@@ -212,7 +211,7 @@ namespace Grimoire.UI
                 }
                 else
                 {
-                    DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, grimoirePlugin.LastError, "Error Detected!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Dialogs.Show(grimoirePlugin.LastError, "Error Detected!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

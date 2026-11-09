@@ -439,7 +439,7 @@ namespace Grimoire.UI
                 }
                 else
                 {
-                    DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen },
+                    Dialogs.Show(
                         "Failed to execute a Custom Travel. Please make sure that you have a pre-existing list.", "Custom Travels", MessageBoxIcon.Error);
                 }
             }
@@ -465,7 +465,7 @@ namespace Grimoire.UI
                 }
                 else
                 {
-                    DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen },
+                    Dialogs.Show(
                         "Failed to remove the targeted Custom Travel. Please make sure that you have typed the travel name correctly.", "Load Custom Travels", MessageBoxIcon.Error);
                 }
             }
@@ -479,7 +479,7 @@ namespace Grimoire.UI
             }
             catch
             {
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen },
+                Dialogs.Show(
                     "Failed to load the Custom Travel list. Please make sure that you have a pre-existing list.", "Load Custom Travels", MessageBoxIcon.Error);
             }
         }
@@ -539,7 +539,7 @@ namespace Grimoire.UI
                     rBtnAdd.Checked = true;
                 else
                     rBtnRemove.Checked = true;
-                DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen },
+                Dialogs.Show(
                     "Failed to show the Custom Travel. Please make sure that you have selected a target.", "Show Custom Travel", MessageBoxIcon.Error);
             }
         }

@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using Grimoire.Botting;
 using Grimoire.Botting.Commands.Item;
 using Grimoire.Botting.Commands.Misc;
@@ -135,7 +134,7 @@ namespace Grimoire.UI
             {
                 if (lbLabels.Items.IndexOf($"[{txtLabel.Text.ToUpper()}]") > -1)
                 {
-                    DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, "A label with the same name has already been added to the Command list.", "Add Label", MessageBoxIcon.Error);
+                    Dialogs.Show("A label with the same name has already been added to the Command list.", "Add Label", MessageBoxIcon.Error);
                     return;
                 }
                 AddCommand(new CmdLabel

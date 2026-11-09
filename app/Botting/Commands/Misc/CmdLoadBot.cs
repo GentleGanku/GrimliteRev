@@ -3,7 +3,6 @@ using Newtonsoft.Json;
 using System;
 using System.IO;
 using System.Threading.Tasks;
-using DarkUI.Forms;
 using System.Windows.Forms;
 
 namespace Grimoire.Botting.Commands.Misc
@@ -78,7 +77,7 @@ namespace Grimoire.Botting.Commands.Misc
                 catch (Exception e) 
                 {
                     var specifiedError = e.Message;
-                    DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen, Icon = global::Properties.Resources.GrimoireIcon }, $"Failed to load the bot. You cannot load any bot that has commands not available in this client.\r\n\r\nError Message:\r\n{specifiedError}", "Load Bot", MessageBoxIcon.Error);
+                    Dialogs.Show($"Failed to load the bot. You cannot load any bot that has commands not available in this client.\r\n\r\nError Message:\r\n{specifiedError}", "Load Bot", MessageBoxIcon.Error);
                 }
             }
         }

@@ -1,4 +1,3 @@
-using DarkUI.Forms;
 using Grimoire.UI;
 using System;
 using System.Diagnostics;
@@ -118,7 +117,7 @@ namespace Grimoire.Utils
             {
                 try
                 {
-                    DarkMessageBox.Show(new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen }, message, title, MessageBoxIcon.Error);
+                    Dialogs.Show(message, title, MessageBoxIcon.Error);
                 }
                 finally
                 {

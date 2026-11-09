@@ -229,7 +229,7 @@ namespace Grimoire.UI
                 }
                 catch (Exception ex)
                 {
-                    System.Windows.Forms.MessageBox.Show("Unable to save bot: " + ex.Message);
+                    Dialogs.ShowSystem("Unable to save bot: " + ex.Message);
                 }
             }
         }
