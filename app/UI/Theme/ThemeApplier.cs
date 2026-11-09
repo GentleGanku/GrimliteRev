@@ -92,11 +92,13 @@ namespace Grimoire.UI
                     combo.BackColor = palette.Background;
                     combo.ForeColor = palette.Text;
                     combo.BorderColor = palette.Shades.GreySelection;
+                    combo.ButtonColor = palette.Background;
                     break;
                 case DarkComboBox2 combo2:
                     combo2.BackColor = palette.Background;
                     combo2.ForeColor = palette.Text;
                     combo2.BorderColor = palette.Shades.GreySelection;
+                    combo2.ButtonColor = palette.Background;
                     break;
                 case Label _:
                 case RadioButton _:

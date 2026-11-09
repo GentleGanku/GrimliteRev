@@ -8,11 +8,7 @@ namespace Grimoire.UI
         Background,
         Surface,
         Text,
-        TextStrong,
-        Muted,
         Accent,
-        AccentText,
-        Disabled,
-        Success
+        AccentText
     }
 }

@@ -106,18 +106,10 @@ namespace Grimoire.UI
                     return Current.Background;
                 case ThemeRole.Surface:
                     return Current.Surface;
-                case ThemeRole.TextStrong:
-                    return Current.TextStrong;
-                case ThemeRole.Muted:
-                    return Current.Muted;
                 case ThemeRole.Accent:
                     return Current.Accent;
                 case ThemeRole.AccentText:
                     return Current.AccentText;
-                case ThemeRole.Disabled:
-                    return Current.Disabled;
-                case ThemeRole.Success:
-                    return Current.Success;
                 default:
                     return Current.Text;
             }
