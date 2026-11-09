@@ -39,10 +39,10 @@ namespace Grimoire.Utils
 
             RichTextBox label = new RichTextBox();
             label.Text = prompt;
-            label.Location = new Point(5, 5);
+            label.Location = new Point(Theme.Metrics.DialogMargin, Theme.Metrics.DialogMargin);
             label.Multiline = true;
             label.BorderStyle = BorderStyle.None;
-            label.Size = new Size(size.Width - 10, labelHeight);
+            label.Size = new Size(size.Width - 2 * Theme.Metrics.DialogMargin, labelHeight);
             label.ReadOnly = true;
             label.ForeColor = Theme.Current.TextStrong;
             label.BackColor = Theme.Current.Background;
@@ -51,8 +51,8 @@ namespace Grimoire.Utils
 
             DarkTextBox textBox = new DarkTextBox();
             textBox.BorderStyle = BorderStyle.FixedSingle;
-            textBox.Size = new Size(size.Width - 10, 23);
-            textBox.Location = new Point(5, label.Location.Y + extraHeight);
+            textBox.Size = new Size(size.Width - 2 * Theme.Metrics.DialogMargin, Theme.Metrics.ControlHeight);
+            textBox.Location = new Point(Theme.Metrics.DialogMargin, label.Location.Y + extraHeight);
             textBox.Text = "";
             textBox.TabIndex = 1;
             inputBox.Controls.Add(textBox);
@@ -61,18 +61,18 @@ namespace Grimoire.Utils
             okButton.DialogResult = DialogResult.OK;
             okButton.BackColor = Theme.Current.Surface;
             okButton.Name = "okButton";
-            okButton.Size = new Size(75, 23);
+            okButton.Size = new Size(Theme.Metrics.DialogButtonWidth, Theme.Metrics.ControlHeight);
             okButton.Text = "OK";
-            okButton.Location = new Point(size.Width - 80 - 80, size.Height - 30);
+            okButton.Location = new Point(size.Width - 2 * Theme.Metrics.DialogButtonSlot, size.Height - Theme.Metrics.DialogButtonBottom);
             inputBox.Controls.Add(okButton);
 
             DarkButton cancelButton = new DarkButton();
             cancelButton.BackColor = Theme.Current.Surface;
             cancelButton.DialogResult = DialogResult.Cancel;
             cancelButton.Name = "cancelButton";
-            cancelButton.Size = new Size(75, 23);
+            cancelButton.Size = new Size(Theme.Metrics.DialogButtonWidth, Theme.Metrics.ControlHeight);
             cancelButton.Text = "Cancel";
-            cancelButton.Location = new Point(size.Width - 80, size.Height - 30);
+            cancelButton.Location = new Point(size.Width - Theme.Metrics.DialogButtonSlot, size.Height - Theme.Metrics.DialogButtonBottom);
             inputBox.Controls.Add(cancelButton);
 
             inputBox.AcceptButton = okButton;

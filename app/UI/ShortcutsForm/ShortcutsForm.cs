@@ -62,7 +62,7 @@ namespace Grimoire.UI
             {
                 AutoSize = true,
                 Font = new Font(Font, FontStyle.Bold),
-                Margin = new Padding(0, tblShortcuts.RowCount == 0 ? 4 : 12, 0, 4),
+                Margin = new Padding(0, tblShortcuts.RowCount == 0 ? Theme.Metrics.HeadingGap : Theme.Metrics.SectionGap, 0, Theme.Metrics.HeadingGap),
                 Text = text
             };
             Theme.SetRole(heading, ThemeRole.AccentText);
@@ -74,8 +74,8 @@ namespace Grimoire.UI
         private void AddRow(string keys, string action)
         {
             tblShortcuts.RowCount++;
-            tblShortcuts.Controls.Add(new DarkLabel { AutoSize = true, Margin = new Padding(0, 2, 16, 2), Text = keys }, 0, tblShortcuts.RowCount - 1);
-            tblShortcuts.Controls.Add(new DarkLabel { AutoSize = true, Margin = new Padding(0, 2, 0, 2), Text = action }, 1, tblShortcuts.RowCount - 1);
+            tblShortcuts.Controls.Add(new DarkLabel { AutoSize = true, Margin = new Padding(0, Theme.Metrics.RowGap, Theme.Metrics.ColumnGap, Theme.Metrics.RowGap), Text = keys }, 0, tblShortcuts.RowCount - 1);
+            tblShortcuts.Controls.Add(new DarkLabel { AutoSize = true, Margin = new Padding(0, Theme.Metrics.RowGap, 0, Theme.Metrics.RowGap), Text = action }, 1, tblShortcuts.RowCount - 1);
         }
 
         private void ShortcutsForm_FormClosing(object sender, FormClosingEventArgs e)
