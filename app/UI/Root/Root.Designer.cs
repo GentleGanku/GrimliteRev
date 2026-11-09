@@ -22,7 +22,6 @@ namespace Grimoire.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Root));
             this.nTray = new System.Windows.Forms.NotifyIcon(this.components);
             this.prgLoader = new DarkUI.Controls.DarkProgressBar();
             this.MenuMain = new System.Windows.Forms.MenuStrip();
@@ -78,7 +77,7 @@ namespace Grimoire.UI
             // 
             // nTray
             // 
-            this.nTray.Icon = ((System.Drawing.Icon)(resources.GetObject("nTray.Icon")));
+            this.nTray.Icon = global::Properties.Resources.GrimoireIcon;
             this.nTray.Text = "Grimlite Rev";
             this.nTray.Visible = true;
             this.nTray.MouseClick += new System.Windows.Forms.MouseEventHandler(this.nTray_MouseClick);
@@ -86,8 +85,6 @@ namespace Grimoire.UI
             // prgLoader
             // 
             this.prgLoader.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.prgLoader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.prgLoader.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.prgLoader.Location = new System.Drawing.Point(12, 276);
             this.prgLoader.Name = "prgLoader";
             this.prgLoader.Size = new System.Drawing.Size(936, 23);
@@ -95,9 +92,7 @@ namespace Grimoire.UI
             // 
             // MenuMain
             // 
-            this.MenuMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.MenuMain.Dock = System.Windows.Forms.DockStyle.None;
-            this.MenuMain.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.MenuMain.Location = new System.Drawing.Point(0, 0);
             this.MenuMain.Name = "MenuMain";
             this.MenuMain.Padding = new System.Windows.Forms.Padding(3, 2, 0, 2);
@@ -112,7 +107,6 @@ namespace Grimoire.UI
             // 
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.panel1.Controls.Add(this.rtbPing);
             this.panel1.Controls.Add(this.cbCells);
             this.panel1.Controls.Add(this.cbPads);
@@ -129,9 +123,7 @@ namespace Grimoire.UI
             // 
             this.rtbPing.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.rtbPing.AutoWordSelection = true;
-            this.rtbPing.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.rtbPing.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.rtbPing.ForeColor = System.Drawing.Color.Gainsboro;
             this.rtbPing.Location = new System.Drawing.Point(662, 4);
             this.rtbPing.Margin = new System.Windows.Forms.Padding(0);
             this.rtbPing.Multiline = false;
@@ -174,10 +166,8 @@ namespace Grimoire.UI
             // 
             this.btnGetCurrentCell.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnGetCurrentCell.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnGetCurrentCell.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnGetCurrentCell.BackColorUseGeneric = false;
             this.btnGetCurrentCell.Checked = false;
-            this.btnGetCurrentCell.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
             this.btnGetCurrentCell.Location = new System.Drawing.Point(878, 1);
             this.btnGetCurrentCell.Name = "btnGetCurrentCell";
             this.btnGetCurrentCell.Size = new System.Drawing.Size(18, 21);
@@ -189,10 +179,8 @@ namespace Grimoire.UI
             // 
             this.btnJump.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnJump.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnJump.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnJump.BackColorUseGeneric = false;
             this.btnJump.Checked = false;
-            this.btnJump.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
             this.btnJump.Location = new System.Drawing.Point(895, 1);
             this.btnJump.Name = "btnJump";
             this.btnJump.Size = new System.Drawing.Size(62, 21);
@@ -202,8 +190,6 @@ namespace Grimoire.UI
             // 
             // MenuStrip1
             // 
-            this.MenuStrip1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.MenuStrip1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.MenuStrip1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.MenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.grimliteToolStripMenuItem,
@@ -224,10 +210,7 @@ namespace Grimoire.UI
             // 
             // grimliteToolStripMenuItem
             // 
-            this.grimliteToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.grimliteToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.grimliteToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
-            this.grimliteToolStripMenuItem.ImageTransparentColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
+            this.grimliteToolStripMenuItem.Font = Theme.Fonts.Menu;
             this.grimliteToolStripMenuItem.Name = "grimliteToolStripMenuItem";
             this.grimliteToolStripMenuItem.Size = new System.Drawing.Size(53, 20);
             this.grimliteToolStripMenuItem.Text = "About";
@@ -236,7 +219,6 @@ namespace Grimoire.UI
             // 
             // botToolStripMenuItem
             // 
-            this.botToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.botToolStripMenuItem.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.botToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.loadBotToolStripMenuItem,
@@ -244,7 +226,6 @@ namespace Grimoire.UI
             this.stopToolStripMenuItem,
             this.managerToolStripMenuItem,
             this.logsToolStripMenuItem1});
-            this.botToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.botToolStripMenuItem.Name = "botToolStripMenuItem";
             this.botToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
             this.botToolStripMenuItem.Text = "Bot";
@@ -252,8 +233,6 @@ namespace Grimoire.UI
             // 
             // startToolStripMenuItem
             // 
-            this.startToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.startToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.startToolStripMenuItem.Enabled = false;
             this.startToolStripMenuItem.Name = "startToolStripMenuItem";
             this.startToolStripMenuItem.Size = new System.Drawing.Size(121, 22);
@@ -262,10 +241,8 @@ namespace Grimoire.UI
             // 
             // stopToolStripMenuItem
             // 
-            this.stopToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.stopToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.stopToolStripMenuItem.Enabled = false;
-            this.stopToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(81)))), ((int)(((byte)(81)))), ((int)(((byte)(81)))));
             this.stopToolStripMenuItem.Name = "stopToolStripMenuItem";
             this.stopToolStripMenuItem.Size = new System.Drawing.Size(121, 22);
             this.stopToolStripMenuItem.Text = "Stop";
@@ -273,8 +250,6 @@ namespace Grimoire.UI
             // 
             // managerToolStripMenuItem
             // 
-            this.managerToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.managerToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.managerToolStripMenuItem.Name = "managerToolStripMenuItem";
             this.managerToolStripMenuItem.Size = new System.Drawing.Size(121, 22);
             this.managerToolStripMenuItem.Text = "Manager";
@@ -282,8 +257,6 @@ namespace Grimoire.UI
             // 
             // loadBotToolStripMenuItem
             // 
-            this.loadBotToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.loadBotToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.loadBotToolStripMenuItem.Name = "loadBotToolStripMenuItem";
             this.loadBotToolStripMenuItem.Size = new System.Drawing.Size(121, 22);
             this.loadBotToolStripMenuItem.Text = "Load";
@@ -291,7 +264,6 @@ namespace Grimoire.UI
             // 
             // toolsToolStripMenuItem
             // 
-            this.toolsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.toolsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fastTravelsToolStripMenuItem,
             this.loadersgrabbersToolStripMenuItem,
@@ -301,15 +273,12 @@ namespace Grimoire.UI
             this.DPSMeterToolStripMenuItem,
             this.setsToolStripMenuItem,
             this.commandeditornodeToolStripMenuItem});
-            this.toolsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             this.toolsToolStripMenuItem.Size = new System.Drawing.Size(46, 20);
             this.toolsToolStripMenuItem.Text = "Tools";
             // 
             // fastTravelsToolStripMenuItem
             // 
-            this.fastTravelsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.fastTravelsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.fastTravelsToolStripMenuItem.Name = "fastTravelsToolStripMenuItem";
             this.fastTravelsToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.fastTravelsToolStripMenuItem.Text = "Fast Travels";
@@ -317,8 +286,6 @@ namespace Grimoire.UI
             // 
             // loadersgrabbersToolStripMenuItem
             // 
-            this.loadersgrabbersToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.loadersgrabbersToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.loadersgrabbersToolStripMenuItem.Name = "loadersgrabbersToolStripMenuItem";
             this.loadersgrabbersToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.loadersgrabbersToolStripMenuItem.Text = "Loaders/Grabbers";
@@ -326,8 +293,6 @@ namespace Grimoire.UI
             // 
             // hotkeysToolStripMenuItem
             // 
-            this.hotkeysToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.hotkeysToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.hotkeysToolStripMenuItem.Name = "hotkeysToolStripMenuItem";
             this.hotkeysToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.hotkeysToolStripMenuItem.Text = "Keyboard Shortcuts";
@@ -335,8 +300,6 @@ namespace Grimoire.UI
             // 
             // pluginManagerToolStripMenuItem
             // 
-            this.pluginManagerToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.pluginManagerToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.pluginManagerToolStripMenuItem.Name = "pluginManagerToolStripMenuItem";
             this.pluginManagerToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.pluginManagerToolStripMenuItem.Text = "Plugin Manager";
@@ -344,8 +307,6 @@ namespace Grimoire.UI
             // 
             // cosmeticsToolStripMenuItem
             // 
-            this.cosmeticsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.cosmeticsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.cosmeticsToolStripMenuItem.Name = "cosmeticsToolStripMenuItem";
             this.cosmeticsToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.cosmeticsToolStripMenuItem.Text = "Cosmetics Panel";
@@ -353,8 +314,6 @@ namespace Grimoire.UI
             // 
             // logsToolStripMenuItem1
             // 
-            this.logsToolStripMenuItem1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.logsToolStripMenuItem1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.logsToolStripMenuItem1.Name = "logsToolStripMenuItem1";
             this.logsToolStripMenuItem1.Size = new System.Drawing.Size(187, 22);
             this.logsToolStripMenuItem1.Text = "Logs";
@@ -362,8 +321,6 @@ namespace Grimoire.UI
             // 
             // pingMonitorToolStripMenuItem
             // 
-            this.pingMonitorToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.pingMonitorToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.pingMonitorToolStripMenuItem.Name = "pingMonitorToolStripMenuItem";
             this.pingMonitorToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.pingMonitorToolStripMenuItem.Text = "Ping Monitor";
@@ -371,11 +328,9 @@ namespace Grimoire.UI
             // 
             // FPSToolStripMenuItem
             // 
-            this.FPSToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.FPSToolStripMenuItem.CheckOnClick = true;
             this.FPSToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripTextBox2});
-            this.FPSToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.FPSToolStripMenuItem.Name = "FPSToolStripMenuItem";
             this.FPSToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.FPSToolStripMenuItem.Text = "FPS Limiter";
@@ -383,8 +338,6 @@ namespace Grimoire.UI
             // 
             // toolStripTextBox2
             // 
-            this.toolStripTextBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.toolStripTextBox2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.toolStripTextBox2.Name = "toolStripTextBox2";
             this.toolStripTextBox2.Size = new System.Drawing.Size(100, 23);
             this.toolStripTextBox2.Text = "60";
@@ -392,11 +345,9 @@ namespace Grimoire.UI
             // 
             // loginToolStripMenuItem
             // 
-            this.loginToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.loginToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripComboBoxLoginServer,
             this.quickLoginStartupToolStripMenuItem});
-            this.loginToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.loginToolStripMenuItem.Name = "loginToolStripMenuItem";
             this.loginToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.loginToolStripMenuItem.Text = "Quick Login";
@@ -404,8 +355,6 @@ namespace Grimoire.UI
             // 
             // toolStripComboBoxLoginServer
             // 
-            this.toolStripComboBoxLoginServer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.toolStripComboBoxLoginServer.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.toolStripComboBoxLoginServer.Name = "toolStripComboBoxLoginServer";
             this.toolStripComboBoxLoginServer.Size = new System.Drawing.Size(121, 23);
             this.toolStripComboBoxLoginServer.Text = "Server";
@@ -413,9 +362,7 @@ namespace Grimoire.UI
             //
             // quickLoginStartupToolStripMenuItem
             //
-            this.quickLoginStartupToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.quickLoginStartupToolStripMenuItem.CheckOnClick = true;
-            this.quickLoginStartupToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.quickLoginStartupToolStripMenuItem.Name = "quickLoginStartupToolStripMenuItem";
             this.quickLoginStartupToolStripMenuItem.Size = new System.Drawing.Size(225, 22);
             this.quickLoginStartupToolStripMenuItem.Text = "Automatic upon App Startup";
@@ -423,9 +370,7 @@ namespace Grimoire.UI
             // 
             // DPSMeterToolStripMenuItem
             // 
-            this.DPSMeterToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.DPSMeterToolStripMenuItem.Enabled = false;
-            this.DPSMeterToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(81)))), ((int)(((byte)(81)))), ((int)(((byte)(81)))));
             this.DPSMeterToolStripMenuItem.Name = "DPSMeterToolStripMenuItem";
             this.DPSMeterToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.DPSMeterToolStripMenuItem.Text = "DPS Meter";
@@ -434,9 +379,7 @@ namespace Grimoire.UI
             // 
             // setsToolStripMenuItem
             // 
-            this.setsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.setsToolStripMenuItem.Enabled = false;
-            this.setsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(81)))), ((int)(((byte)(81)))), ((int)(((byte)(81)))));
             this.setsToolStripMenuItem.Name = "setsToolStripMenuItem";
             this.setsToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.setsToolStripMenuItem.Text = "Sets";
@@ -445,9 +388,7 @@ namespace Grimoire.UI
             // 
             // commandeditornodeToolStripMenuItem
             // 
-            this.commandeditornodeToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.commandeditornodeToolStripMenuItem.Enabled = false;
-            this.commandeditornodeToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(81)))), ((int)(((byte)(81)))), ((int)(((byte)(81)))));
             this.commandeditornodeToolStripMenuItem.Name = "commandeditornodeToolStripMenuItem";
             this.commandeditornodeToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.commandeditornodeToolStripMenuItem.Text = "commandeditornode";
@@ -456,20 +397,16 @@ namespace Grimoire.UI
             // 
             // packetsToolStripMenuItem
             // 
-            this.packetsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.packetsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.snifferToolStripMenuItem,
             this.spammerToolStripMenuItem,
             this.tampererToolStripMenuItem});
-            this.packetsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.packetsToolStripMenuItem.Name = "packetsToolStripMenuItem";
             this.packetsToolStripMenuItem.Size = new System.Drawing.Size(59, 20);
             this.packetsToolStripMenuItem.Text = "Packets";
             // 
             // snifferToolStripMenuItem
             // 
-            this.snifferToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.snifferToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.snifferToolStripMenuItem.Name = "snifferToolStripMenuItem";
             this.snifferToolStripMenuItem.Size = new System.Drawing.Size(125, 22);
             this.snifferToolStripMenuItem.Text = "Sniffer";
@@ -477,8 +414,6 @@ namespace Grimoire.UI
             // 
             // spammerToolStripMenuItem
             // 
-            this.spammerToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.spammerToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.spammerToolStripMenuItem.Name = "spammerToolStripMenuItem";
             this.spammerToolStripMenuItem.Size = new System.Drawing.Size(125, 22);
             this.spammerToolStripMenuItem.Text = "Spammer";
@@ -486,8 +421,6 @@ namespace Grimoire.UI
             // 
             // tampererToolStripMenuItem
             // 
-            this.tampererToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.tampererToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.tampererToolStripMenuItem.Name = "tampererToolStripMenuItem";
             this.tampererToolStripMenuItem.Size = new System.Drawing.Size(125, 22);
             this.tampererToolStripMenuItem.Text = "Tamperer";
@@ -495,7 +428,6 @@ namespace Grimoire.UI
             // 
             // optionsToolStripMenuItem
             // 
-            this.optionsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.optionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.infRangeToolStripMenuItem,
             this.provokeToolStripMenuItem1,
@@ -503,16 +435,13 @@ namespace Grimoire.UI
             this.lagKillerToolStripMenuItem,
             this.skipCutscenesToolStripMenuItem,
             this.walkSpeedToolStripMenuItem});
-            this.optionsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.optionsToolStripMenuItem.Name = "optionsToolStripMenuItem";
             this.optionsToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
             this.optionsToolStripMenuItem.Text = "Manipulation Options";
             // 
             // infRangeToolStripMenuItem
             // 
-            this.infRangeToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.infRangeToolStripMenuItem.CheckOnClick = true;
-            this.infRangeToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.infRangeToolStripMenuItem.Name = "infRangeToolStripMenuItem";
             this.infRangeToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
             this.infRangeToolStripMenuItem.Text = "Infinite Range";
@@ -520,9 +449,7 @@ namespace Grimoire.UI
             // 
             // provokeToolStripMenuItem1
             // 
-            this.provokeToolStripMenuItem1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.provokeToolStripMenuItem1.CheckOnClick = true;
-            this.provokeToolStripMenuItem1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.provokeToolStripMenuItem1.Name = "provokeToolStripMenuItem1";
             this.provokeToolStripMenuItem1.Size = new System.Drawing.Size(209, 22);
             this.provokeToolStripMenuItem1.Text = "Provoke Monsters in Cell";
@@ -531,9 +458,7 @@ namespace Grimoire.UI
             // 
             // enemyMagnetToolStripMenuItem
             // 
-            this.enemyMagnetToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.enemyMagnetToolStripMenuItem.CheckOnClick = true;
-            this.enemyMagnetToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.enemyMagnetToolStripMenuItem.Name = "enemyMagnetToolStripMenuItem";
             this.enemyMagnetToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
             this.enemyMagnetToolStripMenuItem.Text = "Target Magnet";
@@ -541,9 +466,7 @@ namespace Grimoire.UI
             // 
             // lagKillerToolStripMenuItem
             // 
-            this.lagKillerToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lagKillerToolStripMenuItem.CheckOnClick = true;
-            this.lagKillerToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.lagKillerToolStripMenuItem.Name = "lagKillerToolStripMenuItem";
             this.lagKillerToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
             this.lagKillerToolStripMenuItem.Text = "Lag Killer";
@@ -551,9 +474,7 @@ namespace Grimoire.UI
             // 
             // skipCutscenesToolStripMenuItem
             // 
-            this.skipCutscenesToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.skipCutscenesToolStripMenuItem.CheckOnClick = true;
-            this.skipCutscenesToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.skipCutscenesToolStripMenuItem.Name = "skipCutscenesToolStripMenuItem";
             this.skipCutscenesToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
             this.skipCutscenesToolStripMenuItem.Text = "Skip Cutscenes";
@@ -561,9 +482,7 @@ namespace Grimoire.UI
             // 
             // walkSpeedToolStripMenuItem
             // 
-            this.walkSpeedToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.walkSpeedToolStripMenuItem.CheckOnClick = true;
-            this.walkSpeedToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.walkSpeedToolStripMenuItem.Name = "walkSpeedToolStripMenuItem";
             this.walkSpeedToolStripMenuItem.Size = new System.Drawing.Size(209, 22);
             this.walkSpeedToolStripMenuItem.Text = "Fast Walk Speed";
@@ -571,8 +490,6 @@ namespace Grimoire.UI
             // 
             // pluginsStrip
             // 
-            this.pluginsStrip.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.pluginsStrip.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.pluginsStrip.Name = "pluginsStrip";
             this.pluginsStrip.Size = new System.Drawing.Size(58, 20);
             this.pluginsStrip.Text = "Plugins";
@@ -580,23 +497,19 @@ namespace Grimoire.UI
             //
             // settingsToolStripMenuItem
             //
-            this.settingsToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.camouflageToolStripMenuItem,
             this.pingMonitorToolStripMenuItem,
             this.loginToolStripMenuItem,
             this.FPSToolStripMenuItem,
             this.optionsToolStripMenuItem});
-            this.settingsToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             this.settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
             this.settingsToolStripMenuItem.Text = "Settings";
             //
             // camouflageToolStripMenuItem
             //
-            this.camouflageToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.camouflageToolStripMenuItem.CheckOnClick = true;
-            this.camouflageToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.camouflageToolStripMenuItem.Name = "camouflageToolStripMenuItem";
             this.camouflageToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.camouflageToolStripMenuItem.Text = "Camouflage";
@@ -604,8 +517,6 @@ namespace Grimoire.UI
             //
             // discordToolStripMenuItem
             //
-            this.discordToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.discordToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.discordToolStripMenuItem.Name = "discordToolStripMenuItem";
             this.discordToolStripMenuItem.Size = new System.Drawing.Size(59, 20);
             this.discordToolStripMenuItem.Text = "Discord";
@@ -613,8 +524,6 @@ namespace Grimoire.UI
             //
             // supportMeToolStripMenuItem
             //
-            this.supportMeToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.supportMeToolStripMenuItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.supportMeToolStripMenuItem.Name = "supportMeToolStripMenuItem";
             this.supportMeToolStripMenuItem.Size = new System.Drawing.Size(80, 20);
             this.supportMeToolStripMenuItem.Text = "Support Me!";
@@ -625,7 +534,6 @@ namespace Grimoire.UI
             this.GamePanel.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.GamePanel.ForeColor = System.Drawing.Color.Transparent;
             this.GamePanel.Location = new System.Drawing.Point(0, 24);
             this.GamePanel.Name = "GamePanel";
             this.GamePanel.Size = new System.Drawing.Size(960, 551);
@@ -635,14 +543,11 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(960, 575);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.prgLoader);
             this.Controls.Add(this.GamePanel);
             this.Controls.Add(this.MenuMain);
-            this.ForeColor = System.Drawing.Color.Gainsboro;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.KeyPreview = true;
             this.Name = "Root";
             this.RightToLeft = System.Windows.Forms.RightToLeft.No;

@@ -20,7 +20,7 @@ using Properties;
 
 namespace Grimoire.UI
 {
-    public partial class Root : DarkForm
+    public partial class Root : ThemedForm
     {
         #region Fields
 
@@ -81,6 +81,9 @@ namespace Grimoire.UI
         public Root()
         {
             InitializeComponent();
+            Theme.SetRole(this, ThemeRole.Text);
+            Theme.SetRole(prgLoader, ThemeRole.Background);
+            Theme.SetBackRole(prgLoader, ThemeRole.Background);
             PreloadedPlugins = new PluginManager();
             Instance = this;
             pingMonitorToggle();
@@ -566,7 +569,7 @@ namespace Grimoire.UI
                     List<string> pads = World.Pads ?? new List<string>();
                     if (pads.Count > 0 && pads.Find((string p) => p.Equals(s)) != null)
                     {
-                        e.Graphics.DrawString(s, e.Font, new SolidBrush(Color.LimeGreen), e.Bounds, StringFormat.GenericDefault);
+                        e.Graphics.DrawString(s, e.Font, new SolidBrush(Theme.Current.Success), e.Bounds, StringFormat.GenericDefault);
                     }
                     else
                     {
