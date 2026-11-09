@@ -22,7 +22,6 @@ namespace Grimoire.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Hotkeys));
             this.lstKeys = new DarkUI.Controls.DarkListBox(this.components);
             this.cbKeys = new DarkUI.Controls.DarkComboBox();
             this.cbActions = new DarkUI.Controls.DarkComboBox();
@@ -40,11 +39,8 @@ namespace Grimoire.UI
             this.lstKeys.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lstKeys.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstKeys.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lstKeys.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.lstKeys.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lstKeys.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lstKeys.FormattingEnabled = true;
             this.lstKeys.HorizontalScrollbar = true;
             this.lstKeys.ItemHeight = 18;
@@ -152,7 +148,6 @@ namespace Grimoire.UI
             // 
             // btnAdd
             // 
-            this.btnAdd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnAdd.BackColorUseGeneric = false;
             this.btnAdd.Checked = false;
             this.btnAdd.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -165,7 +160,6 @@ namespace Grimoire.UI
             // 
             // btnRemove
             // 
-            this.btnRemove.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRemove.BackColorUseGeneric = false;
             this.btnRemove.Checked = false;
             this.btnRemove.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -181,7 +175,6 @@ namespace Grimoire.UI
             // 
             this.btnSave.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSave.BackColorUseGeneric = false;
             this.btnSave.Checked = false;
             this.btnSave.Location = new System.Drawing.Point(15, 154);
@@ -215,8 +208,6 @@ namespace Grimoire.UI
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
-            this.label1.ForeColor = System.Drawing.Color.Gainsboro;
             this.label1.Location = new System.Drawing.Point(12, 9);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(46, 13);
@@ -226,8 +217,6 @@ namespace Grimoire.UI
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
-            this.label2.ForeColor = System.Drawing.Color.Gainsboro;
             this.label2.Location = new System.Drawing.Point(132, 9);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(42, 13);
@@ -238,14 +227,12 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(300, 186);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.lstKeys);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Hotkeys";

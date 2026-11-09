@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class PluginManager : DarkForm
+    public partial class PluginManager : ThemedForm
     {
         #region Fields
 

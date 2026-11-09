@@ -64,7 +64,6 @@ namespace Grimoire.UI
             // btnSetColor
             // 
             this.btnSetColor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSetColor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSetColor.BackColorUseGeneric = false;
             this.btnSetColor.Checked = false;
             this.btnSetColor.Location = new System.Drawing.Point(20, 41);
@@ -102,7 +101,6 @@ namespace Grimoire.UI
             // btnSave
             // 
             this.btnSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSave.BackColorUseGeneric = false;
             this.btnSave.Checked = false;
             this.btnSave.Location = new System.Drawing.Point(20, 137);
@@ -115,7 +113,6 @@ namespace Grimoire.UI
             // btnRandomColors
             // 
             this.btnRandomColors.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnRandomColors.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRandomColors.BackColorUseGeneric = false;
             this.btnRandomColors.Checked = false;
             this.btnRandomColors.Location = new System.Drawing.Point(20, 166);
@@ -128,7 +125,6 @@ namespace Grimoire.UI
             // btnRefresh
             // 
             this.btnRefresh.Anchor = System.Windows.Forms.AnchorStyles.Right;
-            this.btnRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRefresh.BackColorUseGeneric = false;
             this.btnRefresh.Checked = false;
             this.btnRefresh.Location = new System.Drawing.Point(209, 14);
@@ -150,7 +146,6 @@ namespace Grimoire.UI
             // btnReloadColors
             // 
             this.btnReloadColors.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnReloadColors.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnReloadColors.BackColorUseGeneric = false;
             this.btnReloadColors.Checked = false;
             this.btnReloadColors.Location = new System.Drawing.Point(21, 220);
@@ -164,7 +159,6 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(245, 251);
             this.Controls.Add(this.txtRGB);
             this.Controls.Add(this.btnRefresh);
@@ -175,7 +169,6 @@ namespace Grimoire.UI
             this.Controls.Add(this.checkBox1);
             this.Controls.Add(this.btnSetColor);
             this.Controls.Add(this.comboBox1);
-            this.Icon = global::Properties.Resources.GrimoireIcon;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "CommandColorForm";

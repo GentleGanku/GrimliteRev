@@ -21,7 +21,6 @@ namespace Grimoire.UI
 
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Loaders));
             this.txtLoaders = new DarkUI.Controls.DarkTextBox();
             this.cbLoad = new DarkUI.Controls.DarkComboBox();
             this.btnLoad = new DarkUI.Controls.DarkButton();
@@ -73,7 +72,6 @@ namespace Grimoire.UI
             // 
             this.btnLoad.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLoad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLoad.BackColorUseGeneric = false;
             this.btnLoad.Checked = false;
             this.btnLoad.Location = new System.Drawing.Point(52, 62);
@@ -102,7 +100,6 @@ namespace Grimoire.UI
             // 
             // btnGrab
             // 
-            this.btnGrab.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnGrab.BackColorUseGeneric = false;
             this.btnGrab.Checked = false;
             this.btnGrab.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -115,7 +112,6 @@ namespace Grimoire.UI
             // 
             // btnSave
             // 
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSave.BackColorUseGeneric = false;
             this.btnSave.Checked = false;
             this.btnSave.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -131,11 +127,8 @@ namespace Grimoire.UI
             this.treeGrabbed.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.treeGrabbed.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.treeGrabbed.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.treeGrabbed.ForeColor = System.Drawing.Color.Gainsboro;
             this.treeGrabbed.LabelEdit = true;
-            this.treeGrabbed.LineColor = System.Drawing.Color.Gainsboro;
             this.treeGrabbed.Location = new System.Drawing.Point(12, 94);
             this.treeGrabbed.Name = "treeGrabbed";
             this.treeGrabbed.Size = new System.Drawing.Size(257, 201);
@@ -181,7 +174,6 @@ namespace Grimoire.UI
             // 
             // btnLoad1
             // 
-            this.btnLoad1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLoad1.BackColorUseGeneric = false;
             this.btnLoad1.Checked = false;
             this.btnLoad1.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -195,7 +187,6 @@ namespace Grimoire.UI
             // 
             // btnForceAccept
             // 
-            this.btnForceAccept.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnForceAccept.BackColorUseGeneric = false;
             this.btnForceAccept.Checked = false;
             this.btnForceAccept.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -237,7 +228,6 @@ namespace Grimoire.UI
             this.Controls.Add(this.btnLoad);
             this.Controls.Add(this.cbLoad);
             this.Controls.Add(this.txtLoaders);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Loaders";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Loaders and Grabbers";

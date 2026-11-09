@@ -50,7 +50,6 @@ namespace Grimoire.UI
             // 
             // btnUnload
             // 
-            this.btnUnload.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnUnload.BackColorUseGeneric = false;
             this.btnUnload.Checked = false;
             this.btnUnload.Location = new System.Drawing.Point(148, 231);
@@ -74,7 +73,6 @@ namespace Grimoire.UI
             // lblAuthor
             // 
             this.lblAuthor.AutoSize = true;
-            this.lblAuthor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblAuthor.Location = new System.Drawing.Point(3, 96);
             this.lblAuthor.Name = "lblAuthor";
             this.lblAuthor.Size = new System.Drawing.Size(92, 13);
@@ -83,9 +81,7 @@ namespace Grimoire.UI
             // 
             // lstLoaded
             // 
-            this.lstLoaded.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.lstLoaded.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lstLoaded.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lstLoaded.FormattingEnabled = true;
             this.lstLoaded.Location = new System.Drawing.Point(6, 19);
             this.lstLoaded.Name = "lstLoaded";
@@ -107,7 +103,6 @@ namespace Grimoire.UI
             // 
             // btnBrowse
             // 
-            this.btnBrowse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBrowse.BackColorUseGeneric = false;
             this.btnBrowse.Checked = false;
             this.btnBrowse.Location = new System.Drawing.Point(200, 19);
@@ -119,7 +114,6 @@ namespace Grimoire.UI
             // 
             // btnLoad
             // 
-            this.btnLoad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLoad.BackColorUseGeneric = false;
             this.btnLoad.Checked = false;
             this.btnLoad.Location = new System.Drawing.Point(231, 19);
@@ -138,9 +132,7 @@ namespace Grimoire.UI
             // 
             // treePlugins
             // 
-            this.treePlugins.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.treePlugins.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.treePlugins.ForeColor = System.Drawing.Color.Gainsboro;
             this.treePlugins.HotTracking = true;
             this.treePlugins.Location = new System.Drawing.Point(12, 70);
             this.treePlugins.Name = "treePlugins";
@@ -153,12 +145,10 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(316, 485);
             this.Controls.Add(this.treePlugins);
             this.Controls.Add(this.gbLoaded);
             this.Controls.Add(this.gbLoad);
-            this.Icon = global::Properties.Resources.GrimoireIcon;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "PluginManager";

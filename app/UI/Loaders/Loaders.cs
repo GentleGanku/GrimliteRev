@@ -13,7 +13,7 @@ using System.Xml;
 
 namespace Grimoire.UI
 {
-    public partial class Loaders : DarkForm
+    public partial class Loaders : ThemedForm
     {
         #region Fields
 
@@ -31,6 +31,7 @@ namespace Grimoire.UI
         private Loaders()
         {
             InitializeComponent();
+            Theme.Bind(treeGrabbed, palette => treeGrabbed.LineColor = palette.Text);
         }
 
         #endregion
