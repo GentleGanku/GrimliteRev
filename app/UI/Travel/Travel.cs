@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class Travel : DarkForm
+    public partial class Travel : ThemedForm
     {
         #region Constructors
 
@@ -24,6 +24,9 @@ namespace Grimoire.UI
         private Travel()
         {
             InitializeComponent();
+            btnGo.Font = Theme.Fonts.Large;
+            chkCustomHotkeys.Font = Theme.Fonts.Bold;
+            chkCustomChatTrigger.Font = Theme.Fonts.Bold;
         }
 
         #endregion

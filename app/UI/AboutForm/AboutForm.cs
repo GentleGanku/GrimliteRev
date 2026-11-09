@@ -5,13 +5,23 @@ using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class AboutForm : DarkForm
+    public partial class AboutForm : ThemedForm
     {
         #region Constructors
 
         public AboutForm()
         {
             InitializeComponent();
+            lblUpdate.Font = Theme.Fonts.Subtitle;
+            darkLabel4.Font = Theme.Fonts.Title;
+            Theme.SetRole(lblUpdate, ThemeRole.Accent);
+            Theme.SetRole(darkLabel4, ThemeRole.Accent);
+            Theme.Bind(linkLabel1, palette =>
+            {
+                linkLabel1.ForeColor = palette.Text;
+                linkLabel1.LinkColor = palette.TextStrong;
+                linkLabel1.VisitedLinkColor = palette.TextStrong;
+            });
             lblUpdate.Text = $"v{Program.version} ({Program.releaseDate})";
         }
 

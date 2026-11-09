@@ -67,7 +67,6 @@ namespace Grimoire.UI
             // 
             // btnClear
             // 
-            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnClear.BackColorUseGeneric = false;
             this.btnClear.Checked = false;
             this.btnClear.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -80,7 +79,6 @@ namespace Grimoire.UI
             // 
             // btnSave
             // 
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSave.BackColorUseGeneric = false;
             this.btnSave.Checked = false;
             this.btnSave.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -93,14 +91,10 @@ namespace Grimoire.UI
             // 
             // tabLogs
             // 
-            this.tabLogs.ActiveColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.tabLogs.AllowDrop = true;
             this.tabLogs.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.tabLogs.BackTabColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.tabLogs.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(54)))), ((int)(((byte)(61)))), ((int)(((byte)(78)))));
-            this.tabLogs.ClosingButtonColor = System.Drawing.Color.WhiteSmoke;
             this.tabLogs.ClosingMessage = null;
             this.tabLogs.ContextMenuStrip = this.contextMenuStrip1;
             this.tabLogs.Controls.Add(this.tabLogChat);
@@ -108,20 +102,15 @@ namespace Grimoire.UI
             this.tabLogs.Controls.Add(this.tabLogBot);
             this.tabLogs.Controls.Add(this.tabLogDebug);
             this.tabLogs.Controls.Add(this.tabLogScript);
-            this.tabLogs.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabLogs.HeaderColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.tabLogs.HorizontalLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.tabLogs.HotTrack = true;
             this.tabLogs.ItemSize = new System.Drawing.Size(48, 16);
             this.tabLogs.Location = new System.Drawing.Point(0, 0);
             this.tabLogs.Name = "tabLogs";
             this.tabLogs.SelectedIndex = 0;
-            this.tabLogs.SelectedTextColor = System.Drawing.Color.White;
             this.tabLogs.ShowClosingButton = false;
             this.tabLogs.ShowClosingMessage = false;
             this.tabLogs.Size = new System.Drawing.Size(428, 243);
             this.tabLogs.TabIndex = 3;
-            this.tabLogs.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(203)))), ((int)(((byte)(203)))));
             // 
             // contextMenuStrip1
             // 
@@ -147,10 +136,8 @@ namespace Grimoire.UI
             // 
             // tabLogDebug
             // 
-            this.tabLogDebug.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabLogDebug.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabLogDebug.Controls.Add(this.txtLogDebug);
-            this.tabLogDebug.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabLogDebug.Location = new System.Drawing.Point(4, 20);
             this.tabLogDebug.Name = "tabLogDebug";
             this.tabLogDebug.Padding = new System.Windows.Forms.Padding(3);
@@ -160,10 +147,8 @@ namespace Grimoire.UI
             // 
             // tabLogScript
             // 
-            this.tabLogScript.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabLogScript.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabLogScript.Controls.Add(this.txtLogScript);
-            this.tabLogScript.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabLogScript.Location = new System.Drawing.Point(4, 20);
             this.tabLogScript.Name = "tabLogScript";
             this.tabLogScript.Padding = new System.Windows.Forms.Padding(3);
@@ -185,10 +170,8 @@ namespace Grimoire.UI
             // 
             // tabLogDrops
             // 
-            this.tabLogDrops.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabLogDrops.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabLogDrops.Controls.Add(this.txtLogDrops);
-            this.tabLogDrops.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabLogDrops.Location = new System.Drawing.Point(4, 20);
             this.tabLogDrops.Name = "tabLogDrops";
             this.tabLogDrops.Padding = new System.Windows.Forms.Padding(3);
@@ -210,10 +193,8 @@ namespace Grimoire.UI
             // 
             // tabLogChat
             // 
-            this.tabLogChat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabLogChat.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabLogChat.Controls.Add(this.txtLogChat);
-            this.tabLogChat.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabLogChat.Location = new System.Drawing.Point(4, 20);
             this.tabLogChat.Name = "tabLogChat";
             this.tabLogChat.Padding = new System.Windows.Forms.Padding(3);
@@ -235,10 +216,8 @@ namespace Grimoire.UI
             // 
             // tabLogBot
             // 
-            this.tabLogBot.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.tabLogBot.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabLogBot.Controls.Add(this.txtLogBot);
-            this.tabLogBot.ForeColor = System.Drawing.Color.Gainsboro;
             this.tabLogBot.Location = new System.Drawing.Point(4, 20);
             this.tabLogBot.Name = "tabLogBot";
             this.tabLogBot.Padding = new System.Windows.Forms.Padding(3);
@@ -287,7 +266,6 @@ namespace Grimoire.UI
             this.Controls.Add(this.tabLogs);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel2);
-            this.Icon = global::Properties.Resources.GrimoireIcon;
             this.Name = "LogForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Logs";

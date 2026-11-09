@@ -21,7 +21,6 @@ namespace Grimoire.UI
 
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Travel));
             this.btnDage = new DarkUI.Controls.DarkButton();
             this.btnEscherion = new DarkUI.Controls.DarkButton();
             this.btnBinky = new DarkUI.Controls.DarkButton();
@@ -84,7 +83,6 @@ namespace Grimoire.UI
             // 
             // btnDage
             // 
-            this.btnDage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnDage.BackColorUseGeneric = false;
             this.btnDage.Checked = false;
             this.btnDage.Location = new System.Drawing.Point(6, 287);
@@ -96,7 +94,6 @@ namespace Grimoire.UI
             // 
             // btnEscherion
             // 
-            this.btnEscherion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnEscherion.BackColorUseGeneric = false;
             this.btnEscherion.Checked = false;
             this.btnEscherion.Location = new System.Drawing.Point(6, 314);
@@ -108,7 +105,6 @@ namespace Grimoire.UI
             // 
             // btnBinky
             // 
-            this.btnBinky.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnBinky.BackColorUseGeneric = false;
             this.btnBinky.Checked = false;
             this.btnBinky.Location = new System.Drawing.Point(6, 260);
@@ -120,7 +116,6 @@ namespace Grimoire.UI
             // 
             // btnNulgath
             // 
-            this.btnNulgath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnNulgath.BackColorUseGeneric = false;
             this.btnNulgath.Checked = false;
             this.btnNulgath.Location = new System.Drawing.Point(6, 125);
@@ -132,7 +127,6 @@ namespace Grimoire.UI
             // 
             // btnSwindle
             // 
-            this.btnSwindle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnSwindle.BackColorUseGeneric = false;
             this.btnSwindle.Checked = false;
             this.btnSwindle.Location = new System.Drawing.Point(6, 152);
@@ -144,7 +138,6 @@ namespace Grimoire.UI
             // 
             // btnTaro
             // 
-            this.btnTaro.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnTaro.BackColorUseGeneric = false;
             this.btnTaro.Checked = false;
             this.btnTaro.Location = new System.Drawing.Point(6, 98);
@@ -156,7 +149,6 @@ namespace Grimoire.UI
             // 
             // btnTwins
             // 
-            this.btnTwins.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnTwins.BackColorUseGeneric = false;
             this.btnTwins.Checked = false;
             this.btnTwins.Location = new System.Drawing.Point(6, 71);
@@ -168,7 +160,6 @@ namespace Grimoire.UI
             // 
             // btnTercess
             // 
-            this.btnTercess.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnTercess.BackColorUseGeneric = false;
             this.btnTercess.Checked = false;
             this.btnTercess.Location = new System.Drawing.Point(6, 44);
@@ -206,7 +197,6 @@ namespace Grimoire.UI
             // 
             // btnUltraBosses
             // 
-            this.btnUltraBosses.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnUltraBosses.BackColorUseGeneric = false;
             this.btnUltraBosses.Checked = false;
             this.btnUltraBosses.Location = new System.Drawing.Point(6, 422);
@@ -218,7 +208,6 @@ namespace Grimoire.UI
             // 
             // btnRaxgore
             // 
-            this.btnRaxgore.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnRaxgore.BackColorUseGeneric = false;
             this.btnRaxgore.Checked = false;
             this.btnRaxgore.Location = new System.Drawing.Point(6, 395);
@@ -230,7 +219,6 @@ namespace Grimoire.UI
             // 
             // btnDummy
             // 
-            this.btnDummy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnDummy.BackColorUseGeneric = false;
             this.btnDummy.Checked = false;
             this.btnDummy.Location = new System.Drawing.Point(6, 368);
@@ -242,7 +230,6 @@ namespace Grimoire.UI
             // 
             // btnFrostSpirit
             // 
-            this.btnFrostSpirit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnFrostSpirit.BackColorUseGeneric = false;
             this.btnFrostSpirit.Checked = false;
             this.btnFrostSpirit.Location = new System.Drawing.Point(6, 341);
@@ -278,7 +265,6 @@ namespace Grimoire.UI
             // 
             // btnPolish
             // 
-            this.btnPolish.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnPolish.BackColorUseGeneric = false;
             this.btnPolish.Checked = false;
             this.btnPolish.Location = new System.Drawing.Point(6, 179);
@@ -290,7 +276,6 @@ namespace Grimoire.UI
             // 
             // btnLae
             // 
-            this.btnLae.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnLae.BackColorUseGeneric = false;
             this.btnLae.Checked = false;
             this.btnLae.Location = new System.Drawing.Point(6, 233);
@@ -302,7 +287,6 @@ namespace Grimoire.UI
             // 
             // btnCarnage
             // 
-            this.btnCarnage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnCarnage.BackColorUseGeneric = false;
             this.btnCarnage.Checked = false;
             this.btnCarnage.Location = new System.Drawing.Point(6, 206);
@@ -324,7 +308,6 @@ namespace Grimoire.UI
             // 
             // AweTravel
             // 
-            this.AweTravel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.AweTravel.BackColorUseGeneric = false;
             this.AweTravel.Checked = false;
             this.AweTravel.Location = new System.Drawing.Point(6, 91);
@@ -543,10 +526,8 @@ namespace Grimoire.UI
             // 
             // btnGo
             // 
-            this.btnGo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.btnGo.BackColorUseGeneric = false;
             this.btnGo.Checked = false;
-            this.btnGo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btnGo.Location = new System.Drawing.Point(167, 28);
             this.btnGo.Name = "btnGo";
             this.btnGo.Size = new System.Drawing.Size(16, 20);
@@ -570,7 +551,6 @@ namespace Grimoire.UI
             // chkCustomHotkeys
             // 
             this.chkCustomHotkeys.AutoSize = true;
-            this.chkCustomHotkeys.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkCustomHotkeys.Location = new System.Drawing.Point(6, 4);
             this.chkCustomHotkeys.Name = "chkCustomHotkeys";
             this.chkCustomHotkeys.Size = new System.Drawing.Size(130, 17);
@@ -581,7 +561,7 @@ namespace Grimoire.UI
             // lblCustomHotkeyTip1
             // 
             this.lblCustomHotkeyTip1.AutoSize = true;
-            this.lblCustomHotkeyTip1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.lblCustomHotkeyTip1.Font = Theme.Fonts.Body;
             this.lblCustomHotkeyTip1.Location = new System.Drawing.Point(3, 24);
             this.lblCustomHotkeyTip1.Name = "lblCustomHotkeyTip1";
             this.lblCustomHotkeyTip1.Size = new System.Drawing.Size(172, 13);
@@ -591,7 +571,7 @@ namespace Grimoire.UI
             // lblCustomHotkeyTip4
             // 
             this.lblCustomHotkeyTip4.AutoSize = true;
-            this.lblCustomHotkeyTip4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.lblCustomHotkeyTip4.Font = Theme.Fonts.Body;
             this.lblCustomHotkeyTip4.Location = new System.Drawing.Point(3, 75);
             this.lblCustomHotkeyTip4.Name = "lblCustomHotkeyTip4";
             this.lblCustomHotkeyTip4.Size = new System.Drawing.Size(127, 13);
@@ -601,7 +581,7 @@ namespace Grimoire.UI
             // lblCustomHotkeyTip3
             // 
             this.lblCustomHotkeyTip3.AutoSize = true;
-            this.lblCustomHotkeyTip3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.lblCustomHotkeyTip3.Font = Theme.Fonts.Body;
             this.lblCustomHotkeyTip3.Location = new System.Drawing.Point(3, 59);
             this.lblCustomHotkeyTip3.Name = "lblCustomHotkeyTip3";
             this.lblCustomHotkeyTip3.Size = new System.Drawing.Size(167, 13);
@@ -611,7 +591,7 @@ namespace Grimoire.UI
             // lblCustomHotkeyTip2
             // 
             this.lblCustomHotkeyTip2.AutoSize = true;
-            this.lblCustomHotkeyTip2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.lblCustomHotkeyTip2.Font = Theme.Fonts.Body;
             this.lblCustomHotkeyTip2.Location = new System.Drawing.Point(3, 40);
             this.lblCustomHotkeyTip2.Name = "lblCustomHotkeyTip2";
             this.lblCustomHotkeyTip2.Size = new System.Drawing.Size(169, 13);
@@ -621,7 +601,7 @@ namespace Grimoire.UI
             // lblCustomChatTriggerTip1
             // 
             this.lblCustomChatTriggerTip1.AutoSize = true;
-            this.lblCustomChatTriggerTip1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.lblCustomChatTriggerTip1.Font = Theme.Fonts.Body;
             this.lblCustomChatTriggerTip1.Location = new System.Drawing.Point(3, 24);
             this.lblCustomChatTriggerTip1.Name = "lblCustomChatTriggerTip1";
             this.lblCustomChatTriggerTip1.Size = new System.Drawing.Size(171, 26);
@@ -640,7 +620,6 @@ namespace Grimoire.UI
             // 
             // chkCustomChatTrigger
             // 
-            this.chkCustomChatTrigger.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkCustomChatTrigger.Location = new System.Drawing.Point(6, 4);
             this.chkCustomChatTrigger.Name = "chkCustomChatTrigger";
             this.chkCustomChatTrigger.Size = new System.Drawing.Size(177, 17);
@@ -652,7 +631,6 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(359, 459);
             this.Controls.Add(this.darkGroupBox1);
             this.Controls.Add(this.grpCustomTravel3);
@@ -660,7 +638,6 @@ namespace Grimoire.UI
             this.Controls.Add(this.grpCustomTravel);
             this.Controls.Add(this.aweGroup);
             this.Controls.Add(this.grpTravel);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "Travel";

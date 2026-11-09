@@ -99,9 +99,7 @@ namespace Grimoire.UI
             // 
             // richTextBox2
             // 
-            this.richTextBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.richTextBox2.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.richTextBox2.ForeColor = System.Drawing.Color.Gainsboro;
             this.richTextBox2.Location = new System.Drawing.Point(17, 63);
             this.richTextBox2.Name = "richTextBox2";
             this.richTextBox2.ReadOnly = true;
@@ -113,21 +111,17 @@ namespace Grimoire.UI
             // linkLabel1
             // 
             this.linkLabel1.AutoSize = true;
-            this.linkLabel1.ForeColor = System.Drawing.Color.Gainsboro;
-            this.linkLabel1.LinkColor = System.Drawing.Color.White;
             this.linkLabel1.Location = new System.Drawing.Point(14, 127);
             this.linkLabel1.Name = "linkLabel1";
             this.linkLabel1.Size = new System.Drawing.Size(148, 13);
             this.linkLabel1.TabIndex = 22;
             this.linkLabel1.TabStop = true;
             this.linkLabel1.Text = "Donate to support the project!";
-            this.linkLabel1.VisitedLinkColor = System.Drawing.Color.White;
             this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 
             // darkLabel6
             // 
             this.darkLabel6.AutoSize = true;
-            this.darkLabel6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel6.Location = new System.Drawing.Point(14, 322);
             this.darkLabel6.Name = "darkLabel6";
             this.darkLabel6.Size = new System.Drawing.Size(39, 13);
@@ -136,7 +130,6 @@ namespace Grimoire.UI
             // 
             // pictureBox1
             // 
-            this.pictureBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.pictureBox1.Image = global::Properties.Resources.GitHub;
             this.pictureBox1.Location = new System.Drawing.Point(17, 170);
@@ -149,7 +142,6 @@ namespace Grimoire.UI
             // darkLabel2
             // 
             this.darkLabel2.AutoSize = true;
-            this.darkLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel2.Location = new System.Drawing.Point(39, 173);
             this.darkLabel2.Name = "darkLabel2";
             this.darkLabel2.Size = new System.Drawing.Size(39, 13);
@@ -159,7 +151,6 @@ namespace Grimoire.UI
             // darkLabel3
             // 
             this.darkLabel3.AutoSize = true;
-            this.darkLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel3.Location = new System.Drawing.Point(14, 154);
             this.darkLabel3.Name = "darkLabel3";
             this.darkLabel3.Size = new System.Drawing.Size(116, 13);
@@ -170,7 +161,6 @@ namespace Grimoire.UI
             // 
             this.label2.AutoSize = true;
             this.label2.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.label2.ForeColor = System.Drawing.Color.Gainsboro;
             this.label2.Location = new System.Drawing.Point(34, 154);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(0, 13);
@@ -180,8 +170,6 @@ namespace Grimoire.UI
             // lblUpdate
             // 
             this.lblUpdate.AutoSize = true;
-            this.lblUpdate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUpdate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.lblUpdate.Location = new System.Drawing.Point(14, 39);
             this.lblUpdate.Name = "lblUpdate";
             this.lblUpdate.Size = new System.Drawing.Size(183, 16);
@@ -190,8 +178,6 @@ namespace Grimoire.UI
             // 
             // rtbCredits
             // 
-            this.rtbCredits.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
-            this.rtbCredits.ForeColor = System.Drawing.Color.Gainsboro;
             this.rtbCredits.Location = new System.Drawing.Point(17, 338);
             this.rtbCredits.Name = "rtbCredits";
             this.rtbCredits.ReadOnly = true;
@@ -223,7 +209,6 @@ namespace Grimoire.UI
             // darkLabel5
             // 
             this.darkLabel5.AutoSize = true;
-            this.darkLabel5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel5.Location = new System.Drawing.Point(14, 259);
             this.darkLabel5.Name = "darkLabel5";
             this.darkLabel5.Size = new System.Drawing.Size(141, 13);
@@ -232,9 +217,7 @@ namespace Grimoire.UI
             // 
             // richTextBox1
             // 
-            this.richTextBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.richTextBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.richTextBox1.ForeColor = System.Drawing.Color.Gainsboro;
             this.richTextBox1.Location = new System.Drawing.Point(74, 63);
             this.richTextBox1.Name = "richTextBox1";
             this.richTextBox1.ReadOnly = true;
@@ -248,8 +231,6 @@ namespace Grimoire.UI
             // darkLabel4
             // 
             this.darkLabel4.AutoSize = true;
-            this.darkLabel4.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.darkLabel4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(32)))), ((int)(((byte)(71)))));
             this.darkLabel4.Location = new System.Drawing.Point(12, 9);
             this.darkLabel4.Name = "darkLabel4";
             this.darkLabel4.Size = new System.Drawing.Size(129, 25);
@@ -303,7 +284,6 @@ namespace Grimoire.UI
             // lblCat
             // 
             this.lblCat.AutoSize = true;
-            this.lblCat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblCat.Location = new System.Drawing.Point(39, 237);
             this.lblCat.Name = "lblCat";
             this.lblCat.Size = new System.Drawing.Size(22, 13);
@@ -313,7 +293,6 @@ namespace Grimoire.UI
             // lblEmperorAnts
             // 
             this.lblEmperorAnts.AutoSize = true;
-            this.lblEmperorAnts.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblEmperorAnts.Location = new System.Drawing.Point(39, 298);
             this.lblEmperorAnts.Name = "lblEmperorAnts";
             this.lblEmperorAnts.Size = new System.Drawing.Size(64, 13);
@@ -323,7 +302,6 @@ namespace Grimoire.UI
             // lblBiney
             // 
             this.lblBiney.AutoSize = true;
-            this.lblBiney.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblBiney.Location = new System.Drawing.Point(39, 278);
             this.lblBiney.Name = "lblBiney";
             this.lblBiney.Size = new System.Drawing.Size(33, 13);
@@ -333,7 +311,6 @@ namespace Grimoire.UI
             // lblWisp
             // 
             this.lblWisp.AutoSize = true;
-            this.lblWisp.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.lblWisp.Location = new System.Drawing.Point(39, 215);
             this.lblWisp.Name = "lblWisp";
             this.lblWisp.Size = new System.Drawing.Size(59, 13);
@@ -343,7 +320,6 @@ namespace Grimoire.UI
             // darkLabel1
             // 
             this.darkLabel1.AutoSize = true;
-            this.darkLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel1.Location = new System.Drawing.Point(14, 196);
             this.darkLabel1.Name = "darkLabel1";
             this.darkLabel1.Size = new System.Drawing.Size(137, 13);
@@ -354,7 +330,6 @@ namespace Grimoire.UI
             // 
             this.label1.AutoSize = true;
             this.label1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.label1.ForeColor = System.Drawing.Color.Gainsboro;
             this.label1.Location = new System.Drawing.Point(34, 193);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(0, 13);
@@ -365,10 +340,8 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(573, 440);
             this.Controls.Add(this.panel1);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(449, 342);

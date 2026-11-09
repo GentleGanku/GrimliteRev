@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class LogForm : DarkForm
+    public partial class LogForm : ThemedForm
     {
         #region Fields
 
@@ -22,6 +22,7 @@ namespace Grimoire.UI
         public LogForm()
         {
             InitializeComponent();
+            tabLogs.Font = Theme.Fonts.Body;
             logRec = new DebugLogger(this);
         }
 
