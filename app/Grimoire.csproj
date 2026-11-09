@@ -477,6 +477,15 @@
       <DependentUpon>LogForm.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Controls\NewBadge.cs" />
+    <Compile Include="UI\Theme\Palette.cs" />
+    <Compile Include="UI\Theme\Theme.cs" />
+    <Compile Include="UI\Theme\Theme.Fonts.cs" />
+    <Compile Include="UI\Theme\Theme.Metrics.cs" />
+    <Compile Include="UI\Theme\ThemeApplier.cs" />
+    <Compile Include="UI\Theme\ThemedForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Theme\ThemeRole.cs" />
     <Compile Include="UI\Controls\SingleLineListBox.cs">
       <SubType>Component</SubType>
     </Compile>
