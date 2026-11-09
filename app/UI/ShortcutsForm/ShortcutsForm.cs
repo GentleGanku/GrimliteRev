@@ -1,11 +1,10 @@
 using DarkUI.Controls;
-using DarkUI.Forms;
 using System.Drawing;
 using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class ShortcutsForm : DarkForm
+    public partial class ShortcutsForm : ThemedForm
     {
         #region Fields
 
@@ -63,10 +62,10 @@ namespace Grimoire.UI
             {
                 AutoSize = true,
                 Font = new Font(Font, FontStyle.Bold),
-                ForeColor = Color.FromArgb(246, 64, 97),
                 Margin = new Padding(0, tblShortcuts.RowCount == 0 ? 4 : 12, 0, 4),
                 Text = text
             };
+            Theme.SetRole(heading, ThemeRole.AccentText);
             tblShortcuts.RowCount++;
             tblShortcuts.Controls.Add(heading, 0, tblShortcuts.RowCount - 1);
             tblShortcuts.SetColumnSpan(heading, 2);

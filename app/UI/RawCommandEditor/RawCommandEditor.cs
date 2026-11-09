@@ -1,10 +1,9 @@
-using DarkUI.Forms;
 using System;
 using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class RawCommandEditor : DarkForm
+    public partial class RawCommandEditor : ThemedForm
     {
         #region Fields
 

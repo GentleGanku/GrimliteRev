@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
-    public partial class Set : DarkForm
+    public partial class Set : ThemedForm
     {
         #region Fields
 
@@ -31,6 +31,7 @@ namespace Grimoire.UI
         public Set()
         {
             InitializeComponent();
+            Theme.SetBackRole(listBox1, ThemeRole.Surface);
         }
 
         #endregion

@@ -58,10 +58,8 @@ namespace Grimoire.UI
             // 
             // listBox1
             // 
-            this.listBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(51)))), ((int)(((byte)(66)))));
             this.listBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.listBox1.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.listBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.listBox1.FormattingEnabled = true;
             this.listBox1.ItemHeight = 18;
             this.listBox1.Location = new System.Drawing.Point(10, 65);
@@ -127,7 +125,6 @@ namespace Grimoire.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(32)))), ((int)(((byte)(40)))));
             this.ClientSize = new System.Drawing.Size(374, 387);
             this.Controls.Add(this.btnRefresh);
             this.Controls.Add(this.btnClear);
@@ -136,7 +133,6 @@ namespace Grimoire.UI
             this.Controls.Add(this.listBox1);
             this.Controls.Add(this.btnLoad);
             this.Controls.Add(this.btnSave);
-            this.Icon = global::Properties.Resources.GrimoireIcon;
             this.Name = "Set";
             this.Text = "Set";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Set_FormClosing);

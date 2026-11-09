@@ -1,5 +1,4 @@
-﻿using DarkUI.Forms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -7,7 +6,7 @@ using System.Windows.Forms.DataVisualization.Charting;
 
 namespace Grimoire.UI
 {
-    public partial class DPSForm : DarkForm
+    public partial class DPSForm : ThemedForm
     {
         #region Fields
 

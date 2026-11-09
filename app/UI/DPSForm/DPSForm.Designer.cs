@@ -44,7 +44,6 @@ namespace Grimoire.UI
             // 
             // chart1
             // 
-            this.chart1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(63)))), ((int)(((byte)(65)))));
             this.chart1.BackSecondaryColor = System.Drawing.Color.Transparent;
             this.chart1.BorderlineColor = System.Drawing.Color.Empty;
             chartArea1.Name = "ChartArea1";
@@ -71,7 +70,6 @@ namespace Grimoire.UI
             // darkLabel1
             // 
             this.darkLabel1.AutoSize = true;
-            this.darkLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(220)))), ((int)(((byte)(220)))));
             this.darkLabel1.Location = new System.Drawing.Point(55, 319);
             this.darkLabel1.Name = "darkLabel1";
             this.darkLabel1.Size = new System.Drawing.Size(57, 13);
@@ -85,7 +83,6 @@ namespace Grimoire.UI
             this.ClientSize = new System.Drawing.Size(541, 356);
             this.Controls.Add(this.darkLabel1);
             this.Controls.Add(this.chart1);
-            this.Icon = global::Properties.Resources.GrimoireIcon;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(210, 173);

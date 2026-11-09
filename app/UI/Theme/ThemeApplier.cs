@@ -1,4 +1,5 @@
 using DarkUI.Controls;
+using System.Drawing;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 
@@ -16,10 +17,38 @@ namespace Grimoire.UI
         public static void Apply(Control control, Palette palette)
         {
             Style(control, palette);
-            Theme.ApplyOverrides(control, color => control.ForeColor = color, color => control.BackColor = color);
+            Theme.ApplyOverrides(control, color => SetText(control, color), color => SetBack(control, color));
             foreach (Control child in control.Controls)
             {
                 Apply(child, palette);
+            }
+        }
+
+        /// <summary>
+        /// DarkLabel hides ForeColor and BackColor with its own properties and keeps separate values behind them, so
+        /// setting them through a Control reference would leave those values stale.
+        /// </summary>
+        private static void SetText(Control control, Color color)
+        {
+            if (control is DarkLabel label)
+            {
+                label.ForeColor = color;
+            }
+            else
+            {
+                control.ForeColor = color;
+            }
+        }
+
+        private static void SetBack(Control control, Color color)
+        {
+            if (control is DarkLabel label)
+            {
+                label.BackColor = color;
+            }
+            else
+            {
+                control.BackColor = color;
             }
         }
 
@@ -71,7 +100,7 @@ namespace Grimoire.UI
                     break;
                 case Label _:
                 case RadioButton _:
-                    control.ForeColor = palette.Text;
+                    SetText(control, palette.Text);
                     break;
                 case TabPage _:
                 case TextBox _:
