@@ -529,7 +529,8 @@ namespace Grimoire.UI
             this.btnGo.BackColorUseGeneric = false;
             this.btnGo.Checked = false;
             this.btnGo.Location = new System.Drawing.Point(167, 28);
-            this.btnGo.Name = "btnGo";
+            this.btnGo.Font = Theme.Fonts.Large;
+            this.btnGo.Name ="btnGo";
             this.btnGo.Size = new System.Drawing.Size(16, 20);
             this.btnGo.TabIndex = 8;
             this.btnGo.Text = "▶";
@@ -552,7 +553,8 @@ namespace Grimoire.UI
             // 
             this.chkCustomHotkeys.AutoSize = true;
             this.chkCustomHotkeys.Location = new System.Drawing.Point(6, 4);
-            this.chkCustomHotkeys.Name = "chkCustomHotkeys";
+            this.chkCustomHotkeys.Font = Theme.Fonts.Bold;
+            this.chkCustomHotkeys.Name ="chkCustomHotkeys";
             this.chkCustomHotkeys.Size = new System.Drawing.Size(130, 17);
             this.chkCustomHotkeys.TabIndex = 7;
             this.chkCustomHotkeys.Text = "Keyboard Shortcuts";
@@ -621,7 +623,8 @@ namespace Grimoire.UI
             // chkCustomChatTrigger
             // 
             this.chkCustomChatTrigger.Location = new System.Drawing.Point(6, 4);
-            this.chkCustomChatTrigger.Name = "chkCustomChatTrigger";
+            this.chkCustomChatTrigger.Font = Theme.Fonts.Bold;
+            this.chkCustomChatTrigger.Name ="chkCustomChatTrigger";
             this.chkCustomChatTrigger.Size = new System.Drawing.Size(177, 17);
             this.chkCustomChatTrigger.TabIndex = 6;
             this.chkCustomChatTrigger.Text = "Chat Trigger (Type In-game)";

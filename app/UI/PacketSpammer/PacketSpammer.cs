@@ -25,7 +25,6 @@ namespace Grimoire.UI
         public PacketSpammer()
         {
             InitializeComponent();
-            lstPackets.Font = Theme.Fonts.List;
             UpdateButtons();
         }
 

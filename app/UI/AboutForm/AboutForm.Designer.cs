@@ -171,7 +171,8 @@ namespace Grimoire.UI
             // 
             this.lblUpdate.AutoSize = true;
             this.lblUpdate.Location = new System.Drawing.Point(14, 39);
-            this.lblUpdate.Name = "lblUpdate";
+            this.lblUpdate.Font = Theme.Fonts.Subtitle;
+            this.lblUpdate.Name ="lblUpdate";
             this.lblUpdate.Size = new System.Drawing.Size(183, 16);
             this.lblUpdate.TabIndex = 15;
             this.lblUpdate.Text = "v";
@@ -232,7 +233,8 @@ namespace Grimoire.UI
             // 
             this.darkLabel4.AutoSize = true;
             this.darkLabel4.Location = new System.Drawing.Point(12, 9);
-            this.darkLabel4.Name = "darkLabel4";
+            this.darkLabel4.Font = Theme.Fonts.Title;
+            this.darkLabel4.Name ="darkLabel4";
             this.darkLabel4.Size = new System.Drawing.Size(129, 25);
             this.darkLabel4.TabIndex = 9;
             this.darkLabel4.Text = "Grimlite Rev";

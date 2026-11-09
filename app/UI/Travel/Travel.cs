@@ -24,9 +24,6 @@ namespace Grimoire.UI
         private Travel()
         {
             InitializeComponent();
-            btnGo.Font = Theme.Fonts.Large;
-            chkCustomHotkeys.Font = Theme.Fonts.Bold;
-            chkCustomChatTrigger.Font = Theme.Fonts.Bold;
         }
 
         #endregion

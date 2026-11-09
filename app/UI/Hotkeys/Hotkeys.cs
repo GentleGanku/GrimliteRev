@@ -161,9 +161,6 @@ namespace Grimoire.UI
         private Hotkeys()
         {
             InitializeComponent();
-            lstKeys.Font = Theme.Fonts.List;
-            label1.Font = Theme.Fonts.Body;
-            label2.Font = Theme.Fonts.Body;
         }
 
         #endregion

@@ -105,7 +105,8 @@ namespace Grimoire.UI
             this.tabLogs.HotTrack = true;
             this.tabLogs.ItemSize = new System.Drawing.Size(48, 16);
             this.tabLogs.Location = new System.Drawing.Point(0, 0);
-            this.tabLogs.Name = "tabLogs";
+            this.tabLogs.Font = Theme.Fonts.Body;
+            this.tabLogs.Name ="tabLogs";
             this.tabLogs.SelectedIndex = 0;
             this.tabLogs.ShowClosingButton = false;
             this.tabLogs.ShowClosingMessage = false;

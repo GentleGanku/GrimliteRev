@@ -47,7 +47,8 @@ namespace Grimoire.UI
             this.lstPackets.FormattingEnabled = true;
             this.lstPackets.ItemHeight = 18;
             this.lstPackets.Location = new System.Drawing.Point(14, 12);
-            this.lstPackets.Name = "lstPackets";
+            this.lstPackets.Font = Theme.Fonts.List;
+            this.lstPackets.Name ="lstPackets";
             this.lstPackets.Size = new System.Drawing.Size(316, 128);
             this.lstPackets.TabIndex = 0;
             this.lstPackets.SelectedIndexChanged += new System.EventHandler(this.lstPackets_SelectedIndexChanged);

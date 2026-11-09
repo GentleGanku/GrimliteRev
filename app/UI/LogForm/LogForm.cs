@@ -22,7 +22,6 @@ namespace Grimoire.UI
         public LogForm()
         {
             InitializeComponent();
-            tabLogs.Font = Theme.Fonts.Body;
             logRec = new DebugLogger(this);
         }
 

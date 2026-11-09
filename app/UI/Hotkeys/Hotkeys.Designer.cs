@@ -45,7 +45,8 @@ namespace Grimoire.UI
             this.lstKeys.HorizontalScrollbar = true;
             this.lstKeys.ItemHeight = 18;
             this.lstKeys.Location = new System.Drawing.Point(15, 76);
-            this.lstKeys.Name = "lstKeys";
+            this.lstKeys.Font = Theme.Fonts.List;
+            this.lstKeys.Name ="lstKeys";
             this.lstKeys.Size = new System.Drawing.Size(269, 74);
             this.lstKeys.TabIndex = 28;
             this.lstKeys.SelectedIndexChanged += new System.EventHandler(this.lstKeys_SelectedIndexChanged);
@@ -209,7 +210,8 @@ namespace Grimoire.UI
             // 
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(12, 9);
-            this.label1.Name = "label1";
+            this.label1.Font = Theme.Fonts.Body;
+            this.label1.Name ="label1";
             this.label1.Size = new System.Drawing.Size(46, 13);
             this.label1.TabIndex = 35;
             this.label1.Text = "Keyboard Shortcuts";
@@ -218,7 +220,8 @@ namespace Grimoire.UI
             // 
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(132, 9);
-            this.label2.Name = "label2";
+            this.label2.Font = Theme.Fonts.Body;
+            this.label2.Name ="label2";
             this.label2.Size = new System.Drawing.Size(42, 13);
             this.label2.TabIndex = 36;
             this.label2.Text = "Actions";

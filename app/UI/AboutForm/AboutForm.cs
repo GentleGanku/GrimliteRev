@@ -12,8 +12,6 @@ namespace Grimoire.UI
         public AboutForm()
         {
             InitializeComponent();
-            lblUpdate.Font = Theme.Fonts.Subtitle;
-            darkLabel4.Font = Theme.Fonts.Title;
             Theme.SetRole(lblUpdate, ThemeRole.Accent);
             Theme.SetRole(darkLabel4, ThemeRole.Accent);
             Theme.Bind(linkLabel1, palette =>
