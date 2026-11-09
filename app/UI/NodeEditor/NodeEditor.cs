@@ -52,6 +52,7 @@ namespace Grimoire.UI
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            ThemedForm.CenterOnMainWindow(this);
             var classes = AppDomain.CurrentDomain.GetAssemblies()
                 .SelectMany(s => s.GetTypes())
                 .Where(p => typeof(Grimoire.Botting.IBotCommand).IsAssignableFrom(p) && p.GetProperties().Length > 0);

@@ -174,7 +174,6 @@ namespace Grimoire.UI
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Colors";
-            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.CommandColorForm_FormClosing);
             this.Load += new System.EventHandler(this.CommandColorForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).EndInit();

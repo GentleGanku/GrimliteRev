@@ -126,7 +126,6 @@ namespace Grimoire.UI
             this.Name = "PacketLogger";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Packet Sniffer";
-            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.PacketLogger_FormClosing);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.ResumeLayout(false);

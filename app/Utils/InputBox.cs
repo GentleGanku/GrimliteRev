@@ -29,8 +29,8 @@ namespace Grimoire.Utils
 
             inputBox.MaximizeBox = false;
             inputBox.MinimizeBox = false;
-            inputBox.TopMost = true;
             inputBox.StartPosition = FormStartPosition.CenterScreen;
+            inputBox.Load += (sender, e) => ThemedForm.CenterOnMainWindow(inputBox);
             inputBox.FormBorderStyle = FormBorderStyle.FixedDialog;
             inputBox.ClientSize = size;
             inputBox.Text = title;

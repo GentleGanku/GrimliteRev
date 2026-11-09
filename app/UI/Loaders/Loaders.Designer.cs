@@ -230,7 +230,6 @@ namespace Grimoire.UI
             this.Name = "Loaders";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Loaders and Grabbers";
-            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Loaders_FormClosing);
             this.Load += new System.EventHandler(this.Loaders_Load);
             this.panel1.ResumeLayout(false);

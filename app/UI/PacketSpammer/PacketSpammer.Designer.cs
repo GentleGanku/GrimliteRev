@@ -211,7 +211,6 @@ namespace Grimoire.UI
             this.Name = "PacketSpammer";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Packet Spammer";
-            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.PacketSpammer_FormClosing);
             ((System.ComponentModel.ISupportInitialize)(this.numDelay)).EndInit();
             this.tableLayoutPanel1.ResumeLayout(false);

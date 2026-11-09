@@ -54,6 +54,10 @@ namespace Grimoire.UI
 		{
 			base.OnLoad(e);
 			CalculateSize();
+			if (Owner != null)
+			{
+				Location = new System.Drawing.Point(Owner.Left + (Owner.Width - Width) / 2, Owner.Top + (Owner.Height - Height) / 2);
+			}
 		}
 
 		private void CalculateSize()

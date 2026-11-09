@@ -4933,7 +4933,6 @@ namespace Grimoire.UI
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Bot Manager";
-            this.TopMost = true;
             this.TransparencyKey = System.Drawing.Color.Transparent;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.BotManager_FormClosing);
             this.Load += new System.EventHandler(this.BotManager_Load);

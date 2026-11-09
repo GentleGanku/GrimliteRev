@@ -241,7 +241,6 @@ namespace Grimoire.UI
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Keyboard Shortcuts";
-            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Hotkeys_FormClosing);
             this.Load += new System.EventHandler(this.Hotkeys_Load);
             this.tableLayoutPanel1.ResumeLayout(false);

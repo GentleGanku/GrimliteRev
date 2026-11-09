@@ -154,7 +154,6 @@ namespace Grimoire.UI
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Plugin Manager";
-            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.PluginManager_FormClosing);
             this.Load += new System.EventHandler(this.PluginManager_Load);
             this.gbLoaded.ResumeLayout(false);

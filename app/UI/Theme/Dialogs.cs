@@ -3,8 +3,7 @@ using System.Windows.Forms;
 namespace Grimoire.UI
 {
     /// <summary>
-    /// The one way to show a message box. Each box is owned by a hidden top-most window centred on the screen, so it
-    /// appears above the game and other windows wherever it was asked for.
+    /// The one way to show a message box. Each box opens centred on the main window.
     /// </summary>
     public static class Dialogs
     {
@@ -33,9 +32,20 @@ namespace Grimoire.UI
             return MessageBox.Show(message);
         }
 
+        /// <summary>
+        /// A hidden owner covering the main window, so the box centres on the app. It's created on the calling thread
+        /// because bot and network threads show message boxes too.
+        /// </summary>
         private static Form NewOwner()
         {
-            return new Form { TopMost = true, StartPosition = FormStartPosition.CenterScreen };
+            Form main = Root.Instance;
+            bool onApp = main != null && main.Visible && main.WindowState != FormWindowState.Minimized;
+            return new Form
+            {
+                ShowInTaskbar = false,
+                StartPosition = FormStartPosition.Manual,
+                Bounds = onApp ? main.Bounds : Screen.PrimaryScreen.WorkingArea
+            };
         }
 
         #endregion

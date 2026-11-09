@@ -88,7 +88,6 @@ namespace Grimoire.UI
             this.Name = "DPSForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "DPS Form";
-            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.DPSForm_FormClosing);
             this.Load += new System.EventHandler(this.DPSForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();

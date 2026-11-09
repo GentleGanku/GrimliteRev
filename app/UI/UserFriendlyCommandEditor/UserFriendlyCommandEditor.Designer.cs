@@ -96,7 +96,6 @@ namespace Grimoire.UI
             this.Name = "UserFriendlyCommandEditor";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Command Editor";
-            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.UserFriendlyCommandEditor_FormClosing);
             this.Load += new System.EventHandler(this.RawCommandEditor_Load);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.UserFriendlyCommandEditor_KeyDown);

@@ -269,7 +269,6 @@ namespace Grimoire.UI
             this.Name = "LogForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Logs";
-            this.TopMost = true;
             this.Load += new System.EventHandler(this.LogForm_Load);
             this.tabLogs.ResumeLayout(false);
             this.contextMenuStrip1.ResumeLayout(false);
