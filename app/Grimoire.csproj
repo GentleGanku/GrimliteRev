@@ -87,7 +87,6 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Core" />
     <Reference Include="System.Net.Http" />
-    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Xml.Linq" />
@@ -95,7 +94,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="PluginCompat\PluginControls.cs" />
-    <Compile Include="UI\Controls\**\*.cs" Exclude="UI\Controls\NewBadge.cs;UI\Controls\SingleLineListBox.cs;UI\Controls\ResizableUserControl.cs" />
+    <Compile Include="UI\Controls\**\*.cs" Exclude="UI\Controls\NewBadge.cs;UI\Controls\SingleLineListBox.cs" />
     <EmbeddedResource Include="UI\Controls\Icons\*.resx">
       <LogicalName>Grimoire.UI.%(Filename).resources</LogicalName>
     </EmbeddedResource>
@@ -342,30 +341,11 @@
     <Compile Include="Networking\XtMessage.cs" />
     <Compile Include="Tools\ChatCommand.cs" />
     <Compile Include="Tools\DocConvert.cs" />
-    <Compile Include="UI\CommandNode\CommandNode.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UI\Controls\ResizableUserControl.cs" />
-    <Compile Include="UI\CommandNode\CommandNode.Designer.cs">
-      <DependentUpon>CommandNode.cs</DependentUpon>
-    </Compile>
     <Compile Include="UI\CosmeticForm\CosmeticForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\CosmeticForm\CosmeticForm.Designer.cs">
       <DependentUpon>CosmeticForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\DPSForm\DPSForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\DPSForm\DPSForm.Designer.cs">
-      <DependentUpon>DPSForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\NodeEditor\NodeEditor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\NodeEditor\NodeEditor.Designer.cs">
-      <DependentUpon>NodeEditor.cs</DependentUpon>
     </Compile>
     <Compile Include="Utils\InputBox.cs" />
     <Compile Include="Utils\GameObject.cs" />
@@ -532,15 +512,6 @@
     <Compile Include="UI\Root\Root.Designer.cs">
       <DependentUpon>Root.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Set\Set.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\Models\Item.cs" />
-    <Compile Include="UI\Models\SetItem.cs" />
-    <Compile Include="UI\Models\ISetInterface.cs" />
-    <Compile Include="UI\Set\Set.Designer.cs">
-      <DependentUpon>Set.cs</DependentUpon>
-    </Compile>
     <Compile Include="UI\ShortcutsForm\ShortcutsForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -575,15 +546,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="UI\CommandNode\CommandNode.resx">
-      <DependentUpon>CommandNode.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UI\DPSForm\DPSForm.resx">
-      <DependentUpon>DPSForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UI\NodeEditor\NodeEditor.resx">
-      <DependentUpon>NodeEditor.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <SubType>Designer</SubType>
       <Generator>PublicResXFileCodeGenerator</Generator>
@@ -631,9 +593,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Root\Root.resx">
       <DependentUpon>Root.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UI\Set\Set.resx">
-      <DependentUpon>Set.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Travel\Travel.resx">
       <DependentUpon>Travel.cs</DependentUpon>

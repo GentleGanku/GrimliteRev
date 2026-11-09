@@ -18,7 +18,6 @@ namespace Grimoire.UI
             Name = "Dark",
             Background = Color.FromArgb(28, 32, 40),
             Surface = Color.FromArgb(45, 51, 66),
-            ChartBackground = Color.FromArgb(60, 63, 65),
             Text = Color.FromArgb(220, 220, 220),
             TextStrong = Color.FromArgb(255, 255, 255),
             TabText = Color.FromArgb(201, 203, 203),
@@ -82,15 +81,6 @@ namespace Grimoire.UI
         /// Buttons and raised areas.
         /// </summary>
         public Color Surface
-        {
-            get;
-            private set;
-        }
-
-        /// <summary>
-        /// The background of the DPS chart.
-        /// </summary>
-        public Color ChartBackground
         {
             get;
             private set;

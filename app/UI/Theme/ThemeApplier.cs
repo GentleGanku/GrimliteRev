@@ -1,6 +1,5 @@
 using System.Drawing;
 using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
 
 namespace Grimoire.UI
 {
@@ -114,9 +113,6 @@ namespace Grimoire.UI
                     break;
                 case ToolStrip strip:
                     StyleToolStrip(strip, palette);
-                    break;
-                case Chart chart:
-                    chart.BackColor = palette.ChartBackground;
                     break;
             }
         }

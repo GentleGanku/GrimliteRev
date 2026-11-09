@@ -50,9 +50,6 @@ namespace Grimoire.UI
             this.loginToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripComboBoxLoginServer = new System.Windows.Forms.ToolStripComboBox();
             this.quickLoginStartupToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.DPSMeterToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.setsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.commandeditornodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.packetsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.snifferToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.spammerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -268,10 +265,7 @@ namespace Grimoire.UI
             this.loadersgrabbersToolStripMenuItem,
             this.hotkeysToolStripMenuItem,
             this.pluginManagerToolStripMenuItem,
-            this.cosmeticsToolStripMenuItem,
-            this.DPSMeterToolStripMenuItem,
-            this.setsToolStripMenuItem,
-            this.commandeditornodeToolStripMenuItem});
+            this.cosmeticsToolStripMenuItem});
             this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             this.toolsToolStripMenuItem.Size = new System.Drawing.Size(46, 20);
             this.toolsToolStripMenuItem.Text = "Tools";
@@ -366,33 +360,6 @@ namespace Grimoire.UI
             this.quickLoginStartupToolStripMenuItem.Size = new System.Drawing.Size(225, 22);
             this.quickLoginStartupToolStripMenuItem.Text = "Automatic upon App Startup";
             this.quickLoginStartupToolStripMenuItem.Click += new System.EventHandler(this.quickLoginStartupToolStripMenuItem_Click);
-            // 
-            // DPSMeterToolStripMenuItem
-            // 
-            this.DPSMeterToolStripMenuItem.Enabled = false;
-            this.DPSMeterToolStripMenuItem.Name = "DPSMeterToolStripMenuItem";
-            this.DPSMeterToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
-            this.DPSMeterToolStripMenuItem.Text = "DPS Meter";
-            this.DPSMeterToolStripMenuItem.Visible = false;
-            this.DPSMeterToolStripMenuItem.Click += new System.EventHandler(this.dPSMeterToolStripMenuItem_Click);
-            // 
-            // setsToolStripMenuItem
-            // 
-            this.setsToolStripMenuItem.Enabled = false;
-            this.setsToolStripMenuItem.Name = "setsToolStripMenuItem";
-            this.setsToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
-            this.setsToolStripMenuItem.Text = "Sets";
-            this.setsToolStripMenuItem.Visible = false;
-            this.setsToolStripMenuItem.Click += new System.EventHandler(this.setsToolStripMenuItem_Click);
-            // 
-            // commandeditornodeToolStripMenuItem
-            // 
-            this.commandeditornodeToolStripMenuItem.Enabled = false;
-            this.commandeditornodeToolStripMenuItem.Name = "commandeditornodeToolStripMenuItem";
-            this.commandeditornodeToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
-            this.commandeditornodeToolStripMenuItem.Text = "commandeditornode";
-            this.commandeditornodeToolStripMenuItem.Visible = false;
-            this.commandeditornodeToolStripMenuItem.Click += new System.EventHandler(this.commandeditornodeToolStripMenuItem_Click);
             // 
             // packetsToolStripMenuItem
             // 
@@ -605,9 +572,6 @@ namespace Grimoire.UI
         private ToolStripMenuItem logsToolStripMenuItem1;
         private ToolStripMenuItem FPSToolStripMenuItem;
         private ToolStripTextBox toolStripTextBox2;
-        private ToolStripMenuItem DPSMeterToolStripMenuItem;
-        private ToolStripMenuItem setsToolStripMenuItem;
-        private ToolStripMenuItem commandeditornodeToolStripMenuItem;
         private ToolStripMenuItem packetsToolStripMenuItem;
         private ToolStripMenuItem snifferToolStripMenuItem;
         private ToolStripMenuItem spammerToolStripMenuItem;

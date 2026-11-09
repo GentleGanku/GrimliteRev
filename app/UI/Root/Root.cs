@@ -644,11 +644,6 @@ namespace Grimoire.UI
             }
         }
 
-        private void setsToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowForm(Set.Instance);
-        }
-
         private void nTray_MouseClick(object sender, MouseEventArgs e)
         {
             ShowForm(this);
@@ -804,16 +799,6 @@ namespace Grimoire.UI
         private void managerToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowForm(BotManager.Instance);
-        }
-
-        private void dPSMeterToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowForm(DPSForm.Instance);
-        }
-
-        private void commandeditornodeToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ShowForm(NodeEditor.Instance);
         }
 
         private void loadBotToolStripMenuItem_Click(object sender, EventArgs e)

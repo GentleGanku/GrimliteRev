@@ -315,10 +315,9 @@
 			"lane": "completed",
 			"version": "v1.4.1",
 			"title": "Bot commands that work",
-			"description": "Equip Set, Index, Restart and Load bot do what they say, and the Drop Delay setting and packet spam delay apply.",
+			"description": "Index, Restart and Load bot do what they say, and the Drop Delay setting and packet spam delay apply.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed the Equip Set command not working. It finds the set file by name or path, equips each item by ID, skips items you don't have, and gives up on an item after 5 tries.",
 					"Fixed the Index command (jump up or down) moving the bot when the target command doesn't exist.",
 					"Fixed the Restart bot command skipping the first command. It now starts again from the first one.",
 					"Fixed the Load bot command not finding a bot saved with a relative path after you've opened a file from another folder.",
