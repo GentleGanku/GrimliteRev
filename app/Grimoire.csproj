@@ -69,10 +69,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>Dependency\AxInterop.ShockwaveFlashObjects.dll</HintPath>
     </Reference>
-    <Reference Include="DarkUI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>Dependency\DarkUI.dll</HintPath>
-    </Reference>
     <Reference Include="HtmlAgilityPack, Version=1.11.42.0, Culture=neutral, PublicKeyToken=bd319b19eaf3b43a, processorArchitecture=MSIL">
       <HintPath>packages\HtmlAgilityPack.1.11.42\lib\Net45\HtmlAgilityPack.dll</HintPath>
     </Reference>
@@ -96,9 +92,13 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Web" />
-    <Reference Include="VisualStudioTabControl">
-      <HintPath>Dependency\VisualStudioTabControl.dll</HintPath>
-    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DarkUI\**\*.cs" />
+    <Compile Include="VisualStudioTabControl\*.cs" />
+    <EmbeddedResource Include="DarkUI\Icons\*.resx">
+      <LogicalName>DarkUI.Icons.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Botting\Commands\Combat\CmdCancelAutoAttack.cs" />
@@ -675,6 +675,12 @@
         <DestinationSubDirectory>Libs\%(ReferenceCopyLocalPaths.DestinationSubDirectory)</DestinationSubDirectory>
       </ReferenceCopyLocalPaths>
     </ItemGroup>
+  </Target>
+  <!-- DarkUI and VisualStudioTabControl are compiled into Grimoire.exe. Plugins built against those DLLs still ask for them, so these two code-free assemblies with the same names redirect each type to Grimoire.exe. -->
+  <Target Name="BuildPluginRedirects" BeforeTargets="CreateRuntimeLayout" Inputs="$(TargetPath);Forwarders\DarkUI.Forwards.cs;Forwarders\VisualStudioTabControl.Forwards.cs" Outputs="$(OutDir)Libs\DarkUI.dll;$(OutDir)Libs\VisualStudioTabControl.dll">
+    <MakeDir Directories="$(OutDir)Libs" />
+    <Csc Sources="Forwarders\DarkUI.Forwards.cs" TargetType="library" Platform="$(PlatformTarget)" OutputAssembly="$(OutDir)Libs\DarkUI.dll" References="$(TargetPath);@(ReferencePath)" />
+    <Csc Sources="Forwarders\VisualStudioTabControl.Forwards.cs" TargetType="library" Platform="$(PlatformTarget)" OutputAssembly="$(OutDir)Libs\VisualStudioTabControl.dll" References="$(TargetPath);@(ReferencePath)" />
   </Target>
   <Target Name="CreateRuntimeLayout" AfterTargets="Build">
     <MakeDir Directories="$(OutDir)Bots;$(OutDir)Plugins" />

@@ -11,8 +11,9 @@ Not covered by this licence:
 
 - docs/ (the Grimlite Rev website) and worker/ (the website's counter
   service): all rights reserved. See docs/LICENSE and worker/LICENSE.
-- Third-party libraries, such as those in app/Dependency/ and the NuGet
-  packages, which keep their own licences.
+- Third-party libraries, such as those in app/Dependency/, app/DarkUI/,
+  app/VisualStudioTabControl/ and the NuGet packages, which keep their own
+  licences.
 - Code that came from Grimoire and Grimlite (see "Contributors and Credits"
   in README.md), which this licence covers only as far as Grimlite Rev
   holds the rights to it.
