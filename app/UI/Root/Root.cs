@@ -654,6 +654,24 @@ namespace Grimoire.UI
             ShowForm(LogForm.Instance);
         }
 
+        private void bankToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (Player.IsAlive && Player.IsLoggedIn)
+            {
+                Player.Bank.Show();
+            }
+        }
+
+        // Reload asks the server for the whole bank again, then reads the refreshed list back from the game.
+        private async void reloadToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (Player.IsAlive && Player.IsLoggedIn)
+            {
+                await Proxy.Instance.SendToServer($"%xt%zm%loadBank%{World.RoomId}%All%");
+                Player.Bank.SavedItems = Flash.Call<List<InventoryItem>>("GetBankItems", new string[0]);
+            }
+        }
+
         private void infRangeToolStripMenuItem_Click(object sender, EventArgs e)
         {
             OptionsManager.MenuOptions.InfiniteRange = infRangeToolStripMenuItem.Checked;

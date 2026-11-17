@@ -61,6 +61,8 @@ namespace Grimoire.UI
             this.lagKillerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.skipCutscenesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.walkSpeedToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.bankToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.reloadToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pluginsStrip = new System.Windows.Forms.ToolStripMenuItem();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.camouflageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -192,6 +194,7 @@ namespace Grimoire.UI
             this.botToolStripMenuItem,
             this.toolsToolStripMenuItem,
             this.packetsToolStripMenuItem,
+            this.bankToolStripMenuItem,
             this.pluginsStrip,
             this.settingsToolStripMenuItem,
             this.discordToolStripMenuItem,
@@ -454,6 +457,22 @@ namespace Grimoire.UI
             this.walkSpeedToolStripMenuItem.Text = "Fast Walk Speed";
             this.walkSpeedToolStripMenuItem.CheckedChanged += new System.EventHandler(this.walkSpeedToolStripMenuItem_Click);
             // 
+            // bankToolStripMenuItem
+            // 
+            this.bankToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.reloadToolStripMenuItem});
+            this.bankToolStripMenuItem.Name = "bankToolStripMenuItem";
+            this.bankToolStripMenuItem.Size = new System.Drawing.Size(45, 20);
+            this.bankToolStripMenuItem.Text = "Bank";
+            this.bankToolStripMenuItem.Click += new System.EventHandler(this.bankToolStripMenuItem_Click);
+            // 
+            // reloadToolStripMenuItem
+            // 
+            this.reloadToolStripMenuItem.Name = "reloadToolStripMenuItem";
+            this.reloadToolStripMenuItem.Size = new System.Drawing.Size(110, 22);
+            this.reloadToolStripMenuItem.Text = "Reload";
+            this.reloadToolStripMenuItem.Click += new System.EventHandler(this.reloadToolStripMenuItem_Click);
+            // 
             // pluginsStrip
             // 
             this.pluginsStrip.Name = "pluginsStrip";
@@ -548,6 +567,8 @@ namespace Grimoire.UI
         public ToolStripMenuItem enemyMagnetToolStripMenuItem;
         public ToolStripMenuItem lagKillerToolStripMenuItem;
         public ToolStripMenuItem skipCutscenesToolStripMenuItem;
+        public ToolStripMenuItem bankToolStripMenuItem;
+        public ToolStripMenuItem reloadToolStripMenuItem;
         public ToolStripMenuItem pluginsStrip;
         public ToolStripMenuItem settingsToolStripMenuItem;
         public ToolStripMenuItem camouflageToolStripMenuItem;
