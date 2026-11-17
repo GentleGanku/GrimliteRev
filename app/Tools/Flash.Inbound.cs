@@ -18,7 +18,8 @@ namespace Grimoire.Tools
         /// <summary>
         /// Handles the calls the bridge SWF makes into C#. For <c>getBackgroundIndex</c>, -1 keeps the game's own
         /// backgrounds (Official Default, and always under Camouflage) and 0 and up are the bridge's own
-        /// (<see cref="Root.BackgroundIndex"/>). <c>loadError</c> arrives when the game version or
+        /// (<see cref="Root.BackgroundIndex"/>). <c>getAnonymousMode</c> answers with the bridge's Root.trueString or
+        /// falseString, which are "True" and "False" with their quotes. <c>loadError</c> arrives when the game version or
         /// the game SWF can't be downloaded, which otherwise leaves the client on the loading screen with no message.
         /// <c>chatCommand</c> returns whether the line is a bot command, so the bridge keeps it from the game.
         /// </summary>
@@ -40,6 +41,10 @@ namespace Grimoire.Tools
                 if (callName == "getBackgroundIndex")
                 {
                     Root.Instance.Client.SetReturnValue($"<number>{Root.Instance.BackgroundIndex}</number>");
+                }
+                if (callName == "getAnonymousMode")
+                {
+                    Root.Instance.Client.SetReturnValue(Root.Instance.anonymousModeToolStripMenuItem.Checked ? "<string>\"True\"</string>" : "<string>\"False\"</string>");
                 }
                 if (callName == "chatCommand")
                 {

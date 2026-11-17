@@ -490,7 +490,7 @@ namespace Grimoire.UI
 
         /// <summary>
         /// Reads the Settings menu's saved choices: the Manipulation Options, FPS Limiter, automatic Quick Login,
-        /// Anti-AFK, Death Ads Hider and Game Background.
+        /// Anti-AFK, Death Ads Hider, Game Background and Anonymous Mode.
         /// Each option item's handler runs as it is checked, which hands it to <see cref="OptionsManager"/>.
         /// </summary>
         private void LoadSettings()
@@ -508,6 +508,7 @@ namespace Grimoire.UI
             OptionsManager._antiAfk = antiAfkToolStripMenuItem.Checked;
             deathAdsHiderToolStripMenuItem.Checked = AppConfig.GetBool("settings", "deathAdsHider");
             CheckBackground(ChosenBackground);
+            anonymousModeToolStripMenuItem.Checked = AppConfig.GetBool("settings", "anonymousMode");
         }
 
         /// <summary>
@@ -751,6 +752,16 @@ namespace Grimoire.UI
             {
                 OptionsManager.DisableDeathAds();
             }
+        }
+
+        /// <summary>
+        /// Anonymous Mode blanks out the player's own profile in the game's interface. The bridge asks for it once the
+        /// game loads (getAnonymousMode); turning it on or off here applies it at once.
+        /// </summary>
+        private void anonymousModeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveSetting("anonymousMode", anonymousModeToolStripMenuItem.Checked);
+            Flash.Call("setAnonymousMode", anonymousModeToolStripMenuItem.Checked);
         }
 
         /// <summary>
