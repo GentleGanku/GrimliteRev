@@ -582,6 +582,7 @@
         {
             Client.hookChat();
             Client.reportLoginScreen();
+            ServerPings.update();
         }
 
         private function onGameAdded(e:Event):void
