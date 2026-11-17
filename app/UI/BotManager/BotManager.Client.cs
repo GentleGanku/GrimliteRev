@@ -86,13 +86,6 @@ namespace Grimoire.UI
             AddCommand(cmd, (ModifierKeys & Keys.Control) == Keys.Control);
         }
 
-        private void chkAntiAfk_CheckedChanged(object sender, EventArgs e)
-        {
-            AppConfig.Set("settings", "antiAfk", chkAntiAfk.Checked);
-            OptionsManager._antiAfk = chkAntiAfk.Checked;
-            OptionsManager.AntiAfk();
-        }
-
         private void chkChangeRoomTag_CheckedChanged(object sender, EventArgs e)
         {
             AppConfig.Set("botManager", "anonymousRoom", chkChangeRoomTag.Checked);

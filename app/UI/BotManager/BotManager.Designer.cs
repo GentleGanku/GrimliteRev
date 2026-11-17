@@ -314,7 +314,6 @@ namespace Grimoire.UI
             this.btnSetModerator = new ThemeButton();
             this.btnSetNonMem = new ThemeButton();
             this.chkChangeChat = new ThemeCheckBox();
-            this.chkAntiAfk = new ThemeCheckBox();
             this.grpAlignment = new ThemeGroupBox();
             this.btnSetChaos = new ThemeButton();
             this.btnSetUndecided = new ThemeButton();
@@ -3877,7 +3876,6 @@ namespace Grimoire.UI
             this.tabOptions2.Controls.Add(this.chkChangeRoomTag);
             this.tabOptions2.Controls.Add(this.grpAccessLevel);
             this.tabOptions2.Controls.Add(this.chkChangeChat);
-            this.tabOptions2.Controls.Add(this.chkAntiAfk);
             this.tabOptions2.Controls.Add(this.grpAlignment);
             this.tabOptions2.Location = new System.Drawing.Point(4, 20);
             this.tabOptions2.Margin = new System.Windows.Forms.Padding(0);
@@ -4092,7 +4090,7 @@ namespace Grimoire.UI
             // chkToggleMute
             // 
             this.chkToggleMute.AutoSize = true;
-            this.chkToggleMute.Location = new System.Drawing.Point(6, 261);
+            this.chkToggleMute.Location = new System.Drawing.Point(6, 238);
             this.chkToggleMute.Name = "chkToggleMute";
             this.chkToggleMute.Size = new System.Drawing.Size(109, 21);
             this.chkToggleMute.TabIndex = 6;
@@ -4240,16 +4238,6 @@ namespace Grimoire.UI
             this.chkChangeChat.TabIndex = 144;
             this.chkChangeChat.Text = "Anonymous user";
             this.chkChangeChat.CheckedChanged += new System.EventHandler(this.chkChangeChat_CheckedChanged);
-            // 
-            // chkAntiAfk
-            // 
-            this.chkAntiAfk.AutoSize = true;
-            this.chkAntiAfk.Location = new System.Drawing.Point(6, 238);
-            this.chkAntiAfk.Name = "chkAntiAfk";
-            this.chkAntiAfk.Size = new System.Drawing.Size(85, 21);
-            this.chkAntiAfk.TabIndex = 144;
-            this.chkAntiAfk.Text = "Anti-AFK";
-            this.chkAntiAfk.CheckedChanged += new System.EventHandler(this.chkAntiAfk_CheckedChanged);
             // 
             // grpAlignment
             // 
@@ -5096,7 +5084,6 @@ namespace Grimoire.UI
         public ThemeComboBox cbServers;
         public ThemeCheckBox chkRelog;
         public ThemeCheckBox chkGender;
-        public ThemeCheckBox chkAntiAfk;
         public ThemeCheckBox chkChangeRoomTag;
         public ThemeCheckBox chkChangeChat;
         public ThemeTextBox txtSearchCmd;

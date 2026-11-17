@@ -334,7 +334,6 @@ namespace Grimoire.UI
 
         public void triggerToggle()
         {
-            BotManager.Instance.chkAntiAfk.Checked = AppConfig.GetBool("settings", "antiAfk");
             BotManager.Instance.chkChangeRoomTag.Checked = AppConfig.GetBool("botManager", "anonymousRoom");
             BotManager.Instance.chkChangeChat.Checked = AppConfig.GetBool("botManager", "anonymousUser");
             BotManager.Instance.chkExitCombatUponStop.Checked = AppConfig.GetBool("botManager", "exitCombatUponStop");
@@ -421,7 +420,8 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Reads the Settings menu's saved choices: the Manipulation Options, FPS Limiter and automatic Quick Login.
+        /// Reads the Settings menu's saved choices: the Manipulation Options, FPS Limiter, automatic Quick Login and
+        /// Anti-AFK.
         /// Each option item's handler runs as it is checked, which hands it to <see cref="OptionsManager"/>.
         /// </summary>
         private void LoadSettings()
@@ -435,6 +435,8 @@ namespace Grimoire.UI
             toolStripTextBox2.Text = AppConfig.GetString("settings", "fpsLimit") ?? toolStripTextBox2.Text;
             FPSToolStripMenuItem.Checked = AppConfig.GetBool("settings", "fpsLimiter");
             quickLoginStartupToolStripMenuItem.Checked = AppConfig.GetBool("settings", "quickLoginOnStartup");
+            antiAfkToolStripMenuItem.Checked = AppConfig.GetBool("settings", "antiAfk");
+            OptionsManager._antiAfk = antiAfkToolStripMenuItem.Checked;
         }
 
         /// <summary>
@@ -659,6 +661,14 @@ namespace Grimoire.UI
         private void logsToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             ShowForm(LogForm.Instance);
+        }
+
+        // Anti-AFK starts on every login (HandlerLogin); turning it on while logged in starts it at once.
+        private void antiAfkToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveSetting("antiAfk", antiAfkToolStripMenuItem.Checked);
+            OptionsManager._antiAfk = antiAfkToolStripMenuItem.Checked;
+            OptionsManager.AntiAfk();
         }
 
         private void bankToolStripMenuItem_Click(object sender, EventArgs e)

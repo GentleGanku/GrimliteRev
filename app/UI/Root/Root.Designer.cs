@@ -66,6 +66,7 @@ namespace Grimoire.UI
             this.pluginsStrip = new System.Windows.Forms.ToolStripMenuItem();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.camouflageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.antiAfkToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.discordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.supportMeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.GamePanel = new ThemePanel();
@@ -487,10 +488,19 @@ namespace Grimoire.UI
             this.pingMonitorToolStripMenuItem,
             this.loginToolStripMenuItem,
             this.FPSToolStripMenuItem,
+            this.antiAfkToolStripMenuItem,
             this.optionsToolStripMenuItem});
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             this.settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
             this.settingsToolStripMenuItem.Text = "Settings";
+            // 
+            // antiAfkToolStripMenuItem
+            // 
+            this.antiAfkToolStripMenuItem.CheckOnClick = true;
+            this.antiAfkToolStripMenuItem.Name = "antiAfkToolStripMenuItem";
+            this.antiAfkToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.antiAfkToolStripMenuItem.Text = "Anti-AFK";
+            this.antiAfkToolStripMenuItem.Click += new System.EventHandler(this.antiAfkToolStripMenuItem_Click);
             //
             // camouflageToolStripMenuItem
             //
@@ -572,6 +582,7 @@ namespace Grimoire.UI
         public ToolStripMenuItem pluginsStrip;
         public ToolStripMenuItem settingsToolStripMenuItem;
         public ToolStripMenuItem camouflageToolStripMenuItem;
+        public ToolStripMenuItem antiAfkToolStripMenuItem;
         private NotifyIcon nTray;
         private ThemeProgressBar prgLoader;
         private Panel panel1;
