@@ -581,6 +581,7 @@
         private function onGameEnter(e:Event):void
         {
             Client.hookChat();
+            Client.reportLoginScreen();
         }
 
         private function onGameAdded(e:Event):void

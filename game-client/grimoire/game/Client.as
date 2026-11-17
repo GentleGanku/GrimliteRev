@@ -38,6 +38,8 @@
         private static var hookedInterface:*;
         private static var officialStandby:DisplayObject;
         private static var officialLoader:DisplayObject;
+        // Whether the Log-in or Server Selection screen was up when C# was last told.
+        private static var loginScreenShown:Boolean = false;
 
         // #endregion
 
@@ -94,6 +96,19 @@
         public static function inConnStage():String
         {
             return (game.mcConnDetail.stage != null) ? Root.trueString : Root.falseString;
+        }
+
+        // This function tells C# when the Log-in or Server Selection screen (mcLogin, on the stage only during the Login frame)
+        // comes up or goes, so Private Mode can keep it out of screen captures. Root calls this every frame; it calls C#
+        // only on a change.
+        public static function reportLoginScreen():void
+        {
+            var shown:Boolean = game.mcLogin != null && game.mcLogin.stage != null;
+            if (shown != loginScreenShown)
+            {
+                loginScreenShown = shown;
+                ExternalInterface.call("loginScreen", shown ? "true" : "false");
+            }
         }
 
         // This function puts the bridge's chat listeners on the game's chat input once per interface the game builds. They
