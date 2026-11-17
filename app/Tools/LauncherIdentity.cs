@@ -8,7 +8,8 @@ namespace Grimoire.Tools
     /// Launcher User Agent: the Flash player's requests to the game identify themselves with the same User-Agent as the
     /// official Artix Game Launcher 2.2.0 (Electron 8.5.5, which sends its default). It is always on. The Flash ActiveX
     /// control downloads through urlmon, so the string is set as urlmon's session option, which covers every request
-    /// it makes in this process; the app's own HttpClient calls are not affected.
+    /// it makes in this process. The app's own HttpClient calls don't go through urlmon; the startup server list
+    /// (<see cref="ServerDirectory"/>) sets the same string itself.
     /// </summary>
     public static class LauncherIdentity
     {

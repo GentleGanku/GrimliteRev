@@ -26,8 +26,6 @@ namespace Grimoire.Tools
 
         private const int PingTimeout = 2000;
 
-        private static readonly string UserAgent = "GrimliteRev/" + typeof(ServerDirectory).Assembly.GetName().Version.ToString(3);
-
         private static Task _loading;
 
         #endregion
@@ -136,13 +134,13 @@ namespace Grimoire.Tools
             }
         }
 
-        // The game's site refuses requests that carry no User-Agent (403), so the list is fetched as the app, by name
-        // and version.
+        // The game's site refuses requests that carry no User-Agent (403). The list is fetched with the Launcher User
+        // Agent, the same one the game's own requests carry.
         private static async Task<Server[]> Fetch()
         {
             using (HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) })
             {
-                client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
+                client.DefaultRequestHeaders.UserAgent.ParseAdd(LauncherIdentity.UserAgent);
                 string json = await client.GetStringAsync(ListUrl + "?v=" + DateTime.UtcNow.Ticks);
                 return JArray.Parse(json).OfType<JObject>().Select(Server.FromJson).Where(s => s.Name != null).ToArray();
             }
