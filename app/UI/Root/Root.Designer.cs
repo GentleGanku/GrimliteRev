@@ -66,6 +66,7 @@ namespace Grimoire.UI
             this.pluginsStrip = new System.Windows.Forms.ToolStripMenuItem();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.camouflageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.deathAdsHiderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.antiAfkToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.discordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.supportMeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -489,6 +490,7 @@ namespace Grimoire.UI
             this.loginToolStripMenuItem,
             this.FPSToolStripMenuItem,
             this.antiAfkToolStripMenuItem,
+            this.deathAdsHiderToolStripMenuItem,
             this.optionsToolStripMenuItem});
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             this.settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
@@ -501,6 +503,14 @@ namespace Grimoire.UI
             this.antiAfkToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.antiAfkToolStripMenuItem.Text = "Anti-AFK";
             this.antiAfkToolStripMenuItem.Click += new System.EventHandler(this.antiAfkToolStripMenuItem_Click);
+            // 
+            // deathAdsHiderToolStripMenuItem
+            // 
+            this.deathAdsHiderToolStripMenuItem.CheckOnClick = true;
+            this.deathAdsHiderToolStripMenuItem.Name = "deathAdsHiderToolStripMenuItem";
+            this.deathAdsHiderToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.deathAdsHiderToolStripMenuItem.Text = "Death Ads Hider";
+            this.deathAdsHiderToolStripMenuItem.Click += new System.EventHandler(this.deathAdsHiderToolStripMenuItem_Click);
             //
             // camouflageToolStripMenuItem
             //
@@ -582,6 +592,7 @@ namespace Grimoire.UI
         public ToolStripMenuItem pluginsStrip;
         public ToolStripMenuItem settingsToolStripMenuItem;
         public ToolStripMenuItem camouflageToolStripMenuItem;
+        public ToolStripMenuItem deathAdsHiderToolStripMenuItem;
         public ToolStripMenuItem antiAfkToolStripMenuItem;
         private NotifyIcon nTray;
         private ThemeProgressBar prgLoader;

@@ -420,8 +420,8 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Reads the Settings menu's saved choices: the Manipulation Options, FPS Limiter, automatic Quick Login and
-        /// Anti-AFK.
+        /// Reads the Settings menu's saved choices: the Manipulation Options, FPS Limiter, automatic Quick Login,
+        /// Anti-AFK and Death Ads Hider.
         /// Each option item's handler runs as it is checked, which hands it to <see cref="OptionsManager"/>.
         /// </summary>
         private void LoadSettings()
@@ -437,6 +437,7 @@ namespace Grimoire.UI
             quickLoginStartupToolStripMenuItem.Checked = AppConfig.GetBool("settings", "quickLoginOnStartup");
             antiAfkToolStripMenuItem.Checked = AppConfig.GetBool("settings", "antiAfk");
             OptionsManager._antiAfk = antiAfkToolStripMenuItem.Checked;
+            deathAdsHiderToolStripMenuItem.Checked = AppConfig.GetBool("settings", "deathAdsHider");
         }
 
         /// <summary>
@@ -669,6 +670,17 @@ namespace Grimoire.UI
             SaveSetting("antiAfk", antiAfkToolStripMenuItem.Checked);
             OptionsManager._antiAfk = antiAfkToolStripMenuItem.Checked;
             OptionsManager.AntiAfk();
+        }
+
+        // Death Ads Hider is applied on every login (HandlerLogin). Turning it on while logged in applies it at once; turning
+        // it off leaves the game's own death ad setting to come back on the next login.
+        private void deathAdsHiderToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveSetting("deathAdsHider", deathAdsHiderToolStripMenuItem.Checked);
+            if (deathAdsHiderToolStripMenuItem.Checked && Player.IsLoggedIn)
+            {
+                OptionsManager.DisableDeathAds();
+            }
         }
 
         private void bankToolStripMenuItem_Click(object sender, EventArgs e)

@@ -52,7 +52,10 @@ namespace Grimoire.Networking.Handlers
                     InstallSettings();
                     OptionsManager.AntiAfk();
                     Player.EnableChat();
-                    OptionsManager.DisableDeathAds();
+                    if (AppConfig.GetBool("settings", "deathAdsHider"))
+                    {
+                        OptionsManager.DisableDeathAds();
+                    }
                     OptionsManager.ApplyOnLogin();
                     BotUtilities.ShouldUseSkill = true;
                     await BotManager.Instance.ActiveBotEngine.WaitUntil(() => Player.Bank.IsBankLoaded, () => !_cts.IsCancellationRequested, 20, 500);

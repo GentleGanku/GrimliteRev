@@ -6,7 +6,8 @@
     "quickLoginOnStartup": false,
     "fpsLimiter": false,
     "fpsLimit": 60,
-    "antiAfk": false
+    "antiAfk": false,
+    "deathAdsHider": true
   },
   "options": {
     "infiniteRange": false,
