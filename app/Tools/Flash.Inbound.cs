@@ -20,7 +20,8 @@ namespace Grimoire.Tools
         /// backgrounds (Official Default, and always under Camouflage) and 0 and up are the bridge's own
         /// (<see cref="Root.BackgroundIndex"/>). <c>getAnonymousMode</c> answers with the bridge's Root.trueString or
         /// falseString, which are "True" and "False" with their quotes. <c>loginScreen</c> says whether the Log-in or
-        /// Server Selection screen is up, for Private Mode. <c>loadError</c> arrives when the game version or
+        /// Server Selection screen is up, for Private Mode. <c>getServerPings</c> returns the startup pings for the Server
+        /// Selection screen's Ping Indicator. <c>loadError</c> arrives when the game version or
         /// the game SWF can't be downloaded, which otherwise leaves the client on the loading screen with no message.
         /// <c>chatCommand</c> returns whether the line is a bot command, so the bridge keeps it from the game.
         /// </summary>
@@ -46,6 +47,10 @@ namespace Grimoire.Tools
                 if (callName == "getAnonymousMode")
                 {
                     Root.Instance.Client.SetReturnValue(Root.Instance.anonymousModeToolStripMenuItem.Checked ? "<string>\"True\"</string>" : "<string>\"False\"</string>");
+                }
+                if (callName == "getServerPings")
+                {
+                    Root.Instance.Client.SetReturnValue("<string>" + System.Security.SecurityElement.Escape(ServerDirectory.PingsJson()) + "</string>");
                 }
                 if (callName == "loginScreen")
                 {
@@ -89,26 +94,10 @@ namespace Grimoire.Tools
             JObject packet = (JObject)JObject.Parse(json);
             JObject login = (JObject)packet["login"];
             JArray servers = (JArray)packet["servers"];
-            Server[] parsedServers = new Server[servers.Count];
-
             login["iAge"] = 99;
 
-            for (int i = 0; i < servers.Count; i++)
-            {
-                JObject server = (JObject)servers[i];
-                parsedServers[i] = new Server
-                {
-                    IsChatRestricted = server.GetValue("iChat")?.ToString() == "0",
-                    PlayerCount = ParseInt(server.GetValue("iCount")),
-                    MaxCount = ParseInt(server.GetValue("iMax")),
-                    IsMemberOnly = server.GetValue("bUpg")?.ToString() == "1",
-                    IsOnline = server.GetValue("bOnline")?.ToString() == "1",
-                    Name = server.GetValue("sName")?.ToString(),
-                    Language = server.GetValue("sLang")?.ToString(),
-                    Port = ParseInt(server.GetValue("iPort")),
-                    Ip = server.GetValue("sIP")?.ToString()
-                };
-            }
+            Server[] parsedServers = servers.OfType<JObject>().Select(Server.FromJson).ToArray();
+            ServerDirectory.CopyPings(parsedServers);
             BotManager.Instance.OnServersLoaded(parsedServers);
             ParseAvatarDatas(login);
             return packet.ToString(Newtonsoft.Json.Formatting.None);

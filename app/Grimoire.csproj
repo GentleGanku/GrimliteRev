@@ -357,6 +357,7 @@
     <Compile Include="Tools\Plugins\GrimoirePluginEntry.cs" />
     <Compile Include="Tools\Plugins\IGrimoirePlugin.cs" />
     <Compile Include="Tools\AutoRelogin.cs" />
+    <Compile Include="Tools\ServerDirectory.cs" />
     <Compile Include="Tools\BoolConverter.cs" />
     <Compile Include="Tools\IntStringConverter.cs" />
     <Compile Include="Tools\Flash.cs" />

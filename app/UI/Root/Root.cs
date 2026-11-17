@@ -450,6 +450,8 @@ namespace Grimoire.UI
             this.Show();
             this.WindowState = FormWindowState.Normal;
             Hotkeys.Instance.LoadHotkeys();
+            ServerDirectory.Loaded += BotManager.Instance.OnServersLoaded;
+            ServerDirectory.Load().Forget("loading the server list at startup");
             KeyboardHook.Instance.AnyKeyDown += OnAnyKeyDown;
             Directory.CreateDirectory(PluginsPath);
             PreloadedPlugins.LoadRange(Directory.GetFiles(PluginsPath));

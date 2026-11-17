@@ -227,11 +227,20 @@ namespace Grimoire.UI
             }
         }
 
+        /// <summary>
+        /// Takes a server list, from the startup load or a login response. The newest list always replaces
+        /// <see cref="Server.List"/>, so Auto Relogin sees current player counts; Bot Manager's and Quick Login's lists
+        /// are filled from the first one.
+        /// </summary>
         public void OnServersLoaded(Server[] servers)
         {
-            if (servers != null && servers.Length != 0 && cbServers.Items.Count <= 1)
+            if (servers == null || servers.Length == 0)
             {
-                Server.List = servers.ToList();
+                return;
+            }
+            Server.List = servers.ToList();
+            if (cbServers.Items.Count <= 1)
+            {
                 cbServers.Items.AddRange(servers);
                 cbServers.SelectedIndex = 0;
                 Root.Instance.toolStripComboBoxLoginServer.Items.AddRange(servers);
