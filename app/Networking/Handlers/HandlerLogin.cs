@@ -40,15 +40,15 @@ namespace Grimoire.Networking.Handlers
             {
                 if (message.Command == "loginResponse")
                 {
-                    LogForm.Instance.AppendDebug($"[{DateTime.Now:hh:mm:ss}] Logged in to {World.ServerName()} server.\r\n");
+                    string serverName = World.ServerName();
+                    PingMonitor.SetServer(serverName);
+                    LogForm.Instance.AppendDebug($"[{DateTime.Now:hh:mm:ss}] Logged in to {serverName} server.\r\n");
                     await BotManager.Instance.ActiveBotEngine.WaitUntil(() => AutoRelogin.GameLabel, () => !_cts.IsCancellationRequested, 10, 1000);
                     Player.Quests.LoadedQuests.Clear();
                     await BotManager.Instance.ActiveBotEngine.WaitUntil(() => !World.uiLock, () => !_cts.IsCancellationRequested, 120, 500);
+                    Root.Instance.ApplyFpsLimiterIfOn();
                     Player.Bank.Load();
-                    if (!Root.Instance.camouflageToolStripMenuItem.Checked)
-                    {
-                        World.SendClientPacket("%xt%server%-1%Type \"/help\" without the quotation marks to bring information about Chat Commands into the chat.%");
-                    }
+                    ChatCommand.ShowHelpHint();
                     InstallSettings();
                     Player.EnableChat();
                     OptionsManager.ApplyOnLogin();

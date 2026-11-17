@@ -16,6 +16,8 @@ namespace Grimoire.Botting
         #region Fields
 
         private static readonly string[] empty = new string[0];
+        // What applies while Camouflage is on: every option off, at the game's own walk speed.
+        private static readonly GameOptions _camouflageOptions = new GameOptions();
         private static bool _isRunning;
         private static bool _botActive;
         private static bool _lagKiller;
@@ -71,6 +73,16 @@ namespace Grimoire.Botting
         {
             get;
         } = new GameOptions();
+
+        /// <summary>
+        /// Whether Camouflage is on. Then no option applies, the menu's or a bot's; both sets keep their values, so
+        /// turning Camouflage off brings them back on the next <see cref="Refresh"/>.
+        /// </summary>
+        public static bool Camouflaged
+        {
+            get;
+            set;
+        }
 
         public static bool ProvokeMonsters
         {
@@ -272,13 +284,14 @@ namespace Grimoire.Botting
         }
 
         /// <summary>
-        /// Sets the options the client uses: Bot Manager's while a bot runs, the main menu's Game Options
-        /// otherwise. Starting a bot switches from the menu's set to the bot's, and stopping it switches back. Only a
-        /// value that changes is sent to the game, and the options loop starts when something needs it.
+        /// Sets the options the client uses: none while Camouflage is on, otherwise Bot Manager's while a bot runs and
+        /// the main menu's Game Options when none does. Starting a bot switches from the menu's set to the bot's, and
+        /// stopping it switches back. Only a value that changes is sent to the game, and the options loop starts when
+        /// something needs it.
         /// </summary>
         public static void Refresh()
         {
-            GameOptions active = _botActive ? BotOptions : MenuOptions;
+            GameOptions active = Camouflaged ? _camouflageOptions : (_botActive ? BotOptions : MenuOptions);
             if (active.InfiniteRange != InfiniteRange)
             {
                 InfiniteRange = active.InfiniteRange;

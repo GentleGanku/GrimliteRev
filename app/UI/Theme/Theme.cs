@@ -109,6 +109,8 @@ namespace Grimoire.UI
                     return Current.Accent;
                 case ThemeRole.AccentText:
                     return Current.AccentText;
+                case ThemeRole.Success:
+                    return Current.Success;
                 default:
                     return Current.Text;
             }

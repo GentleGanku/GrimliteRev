@@ -94,7 +94,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="PluginCompat\PluginControls.cs" />
-    <Compile Include="UI\Controls\**\*.cs" Exclude="UI\Controls\NewBadge.cs;UI\Controls\SingleLineListBox.cs" />
+    <Compile Include="UI\Controls\**\*.cs" Exclude="UI\Controls\ItemBadge.cs;UI\Controls\SingleLineListBox.cs" />
     <EmbeddedResource Include="UI\Controls\Icons\*.resx">
       <LogicalName>Grimoire.UI.%(Filename).resources</LogicalName>
     </EmbeddedResource>
@@ -456,7 +456,7 @@
     <Compile Include="UI\LogForm\LogForm.Designer.cs">
       <DependentUpon>LogForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Controls\NewBadge.cs" />
+    <Compile Include="UI\Controls\ItemBadge.cs" />
     <Compile Include="UI\Theme\Dialogs.cs" />
     <Compile Include="UI\Theme\Palette.cs" />
     <Compile Include="UI\Theme\Theme.cs" />

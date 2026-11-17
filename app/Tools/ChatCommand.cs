@@ -4,6 +4,7 @@ using Grimoire.Game;
 using Grimoire.Game.Data;
 using Grimoire.UI;
 using Grimoire.Utils;
+using Newtonsoft.Json;
 using System;
 using System.Linq;
 using System.Threading;
@@ -16,6 +17,8 @@ namespace Grimoire.Tools
     public static class ChatCommand
     {
         #region Fields
+
+        private const string HelpHint = "Type \"/help\" without the quotation marks to bring information about Chat Commands into the chat.";
 
         private static Dictionary<string, string> ChatCommands = new Dictionary<string, string>
         {
@@ -87,7 +90,7 @@ namespace Grimoire.Tools
                     case "help":
                         foreach (string cmd in ChatCommands.Keys)
                         {
-                            World.SendClientPacket($"%xt%server%-1%{ChatCommands[cmd].Split('|')[0]} - {ChatCommands[cmd].Split('|')[1]}%");
+                            World.SendClientPacket($"%xt%server%-1%{HelpLine(cmd)}%");
                         }
                         break;
                     case "combat":
@@ -163,6 +166,37 @@ namespace Grimoire.Tools
             {
                 ErrorReporter.Log("running ChatCommand.ExecuteCommand", ex);
             }
+        }
+
+        /// <summary>
+        /// Puts the line pointing to /help in the chat. It's shown after each login while the bot's chat commands work
+        /// (not under Camouflage).
+        /// </summary>
+        public static void ShowHelpHint()
+        {
+            if (Enabled)
+            {
+                World.SendClientPacket($"%xt%server%-1%{HelpHint}%");
+            }
+        }
+
+        /// <summary>
+        /// Takes the /help hint and the lines /help printed out of the chat, and keeps them out while the chat redraws, for
+        /// Camouflage (game-client HiddenChatLines.as).
+        /// </summary>
+        public static void HideHelpLines()
+        {
+            List<string> lines = new List<string> { HelpHint };
+            lines.AddRange(ChatCommands.Keys.Select(HelpLine));
+            Flash.Call("hideChatLines", JsonConvert.SerializeObject(lines));
+        }
+
+        /// <summary>
+        /// Stops hiding the /help lines once Camouflage is off. No new hint is posted then; the next login shows one.
+        /// </summary>
+        public static void StopHidingHelpLines()
+        {
+            Flash.Call("stopHidingChatLines", new string[0]);
         }
 
         /// <summary>
@@ -435,6 +469,13 @@ namespace Grimoire.Tools
             {
                 ErrorReporter.Log("running ChatCommand.PickDrop", ex);
             }
+        }
+
+        // One line of the /help list: the command's usage, then what it does.
+        private static string HelpLine(string command)
+        {
+            string[] parts = ChatCommands[command].Split('|');
+            return $"{parts[0]} - {parts[1]}";
         }
 
         #endregion

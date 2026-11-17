@@ -94,7 +94,7 @@ namespace Grimoire.UI
             } = new Font(SegoeUi, 9F, FontStyle.Bold);
 
             /// <summary>
-            /// The small NEW! mark on menu items.
+            /// The small badges on menu items: NEW! and DISABLED WHILE CAMOUFLAGED (ItemBadge).
             /// </summary>
             public static Font Badge
             {

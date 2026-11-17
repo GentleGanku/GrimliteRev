@@ -7,6 +7,7 @@
     import grimoire.game.Bank;
     import grimoire.game.Client;
     import grimoire.game.DropStack;
+    import grimoire.game.HiddenChatLines;
     import grimoire.game.House;
     import grimoire.game.Inventory;
     import grimoire.game.Network;
@@ -206,6 +207,8 @@
             this.addCallback("setAnonymousMode", Anonymous.setMode);
             this.addCallback("setAntiAfk", AntiAfk.setEnabled);
             this.addCallback("refreshServerPings", ServerPings.refresh);
+            this.addCallback("hideChatLines", HiddenChatLines.hide);
+            this.addCallback("stopHidingChatLines", HiddenChatLines.stop);
 
             // Bank
             this.addCallback("UsedBankSlots", Bank.usedBankSlots);

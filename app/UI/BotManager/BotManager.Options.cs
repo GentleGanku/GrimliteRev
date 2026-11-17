@@ -5,13 +5,42 @@ using Grimoire.Networking;
 using Grimoire.Tools;
 using Grimoire.Utils;
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace Grimoire.UI
 {
     public partial class BotManager
     {
+        #region Fields
+
+        private Label _camouflagedBadge;
+
+        #endregion
+
         #region Methods
+
+        /// <summary>
+        /// Greys out the Bot Options while Camouflage is on, with a badge under them saying why. Their ticks stay as
+        /// they are and apply again once Camouflage is off (OptionsManager.Camouflaged).
+        /// </summary>
+        public void SetCamouflaged(bool on)
+        {
+            if (_camouflagedBadge == null)
+            {
+                _camouflagedBadge = ItemBadge.Camouflaged.CreateLabel();
+                _camouflagedBadge.Location = new Point(5, 236);
+                darkGroupBox19.Controls.Add(_camouflagedBadge);
+            }
+            foreach (Control control in darkGroupBox19.Controls)
+            {
+                if (control != _camouflagedBadge)
+                {
+                    control.Enabled = !on;
+                }
+            }
+            _camouflagedBadge.Visible = on;
+        }
 
         public void changeGenderAsync(object sender, EventArgs e)
         {

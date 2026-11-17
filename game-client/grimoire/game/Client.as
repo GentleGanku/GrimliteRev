@@ -99,11 +99,10 @@
         }
 
         // This function tells C# when the Log-in or Server Selection screen (mcLogin, on the stage only during the Login frame)
-        // comes up or goes, so Private Mode can keep it out of screen captures. Root calls this every frame; it calls C#
-        // only on a change.
-        public static function reportLoginScreen():void
+        // comes up or goes, so Private Mode can keep it out of screen captures. Root calls it when mcLogin is added to or
+        // removed from the game; it calls C# only on a change.
+        public static function setLoginScreenShown(shown:Boolean):void
         {
-            var shown:Boolean = game.mcLogin != null && game.mcLogin.stage != null;
             if (shown != loginScreenShown)
             {
                 loginScreenShown = shown;

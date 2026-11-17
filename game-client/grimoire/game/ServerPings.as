@@ -2,6 +2,7 @@
 {
     import flash.display.DisplayObject;
     import flash.display.Shape;
+    import flash.events.Event;
     import flash.external.ExternalInterface;
     import flash.utils.Dictionary;
     import grimoire.Root;
@@ -23,8 +24,8 @@
         private static const BULLET_NAME:String = "grimPing";
 
         private static var game:* = Root.Game;
-        // C#'s answer ({ enabled, pings }), fetched once each time the server list appears; null while it isn't shown.
-        private static var state:Object;
+        // Whether a pass over the list is waiting for the next frame.
+        private static var pending:Boolean = false;
         // Each marked row's name position and tooltip before the bullet, weakly keyed so a closed list can be collected.
         private static var marked:Dictionary = new Dictionary(true);
 
@@ -32,20 +33,55 @@
 
         // #region Methods
 
-        // This function marks rows that don't have a bullet yet. Root calls it every frame; away from the Server Selection
-        // screen it costs a few property reads.
-        public static function update():void
+        // Root calls this for everything added to the game. The server list adds its rows before filling them in, so a
+        // row added to it starts one pass over the whole list on the next frame, when every row has its server.
+        public static function onAdded(target:*):void
+        {
+            if (pending || target.parent == null || target.parent.name != "iList")
+            {
+                return;
+            }
+            var list:* = serverList();
+            if (list != null && target.parent == list.iList)
+            {
+                pending = true;
+                game.addEventListener(Event.ENTER_FRAME, onNextFrame);
+            }
+        }
+
+        // This function takes the bullets off the open list and puts them back with C#'s current answer, for when
+        // Camouflage is turned on or off while the list is showing.
+        public static function refresh():void
         {
             var list:* = serverList();
             if (list == null)
             {
-                state = null;
                 return;
             }
-            if (state == null)
+            var rows:* = list.iList;
+            for (var i:int = 0; i < rows.numChildren; i++)
             {
-                state = fetch();
+                unmark(rows.getChildAt(i));
             }
+            markAll();
+        }
+
+        private static function onNextFrame(e:Event):void
+        {
+            game.removeEventListener(Event.ENTER_FRAME, onNextFrame);
+            pending = false;
+            markAll();
+        }
+
+        // This function asks C# for the pings once and marks every row of the open list that doesn't have a bullet yet.
+        private static function markAll():void
+        {
+            var list:* = serverList();
+            if (list == null)
+            {
+                return;
+            }
+            var state:Object = fetch();
             if (!state.enabled)
             {
                 return;
@@ -59,22 +95,6 @@
                     mark(row, state.pings.hasOwnProperty(row.obj.sName) ? int(state.pings[row.obj.sName]) : -1);
                 }
             }
-        }
-
-        // This function takes the bullets off the open list and asks C# again on the next frame, for when Camouflage is
-        // turned on or off while the list is showing.
-        public static function refresh():void
-        {
-            var list:* = serverList();
-            if (list != null)
-            {
-                var rows:* = list.iList;
-                for (var i:int = 0; i < rows.numChildren; i++)
-                {
-                    unmark(rows.getChildAt(i));
-                }
-            }
-            state = null;
         }
 
         private static function serverList():*

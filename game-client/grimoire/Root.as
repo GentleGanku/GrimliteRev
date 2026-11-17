@@ -116,11 +116,22 @@
             return (name == null) ? null : name.toLowerCase().replace(/[‘’‚‛ʼ′´]/g, "'").replace(/[“”„‟″]/g, "\"");
         }
 
-        // This function sets the game's FPS to a corresponding number.
+        // This function sets the game's FPS to a corresponding number. The frame rate is set first: the in-game notice
+        // needs the game's interface, which doesn't exist on the login screen.
         public static function setFPS(rate:int):void
         {
-            Game.addUpdate("Frames Per Second (FPS) cap has been changed from " + GameStage.frameRate + " FPS to " + rate + " FPS.");
+            var previous:Number = GameStage.frameRate;
             GameStage.frameRate = rate;
+            if ((Game != null) && (Game.ui != null))
+            {
+                try
+                {
+                    Game.addUpdate("Frames Per Second (FPS) cap has been changed from " + previous + " FPS to " + rate + " FPS.");
+                }
+                catch (e:Error)
+                {
+                }
+            }
         }
 
         // This function sets the login screen's title to a corresponding string. params.sTitle keeps the plain title,
@@ -266,11 +277,16 @@
 
         // This function forwards each SmartFox debug message to C# once: extension messages (%xt%zm%, except the %hi% pings)
         // as "xtPacket" first, then every message as "packet", after keeping the bridge's ping and login state. It replaces
-        // two listeners that each searched and filtered the same message.
+        // two listeners that each searched and filtered the same message. The player's own AFK request (/afk or the AFK
+        // toggle) is noted for Anti-AFK.
         public function onDebugMessage(e:*):void
         {
             var message:String = e.params.message;
             var packet:String = this.filter(message);
+            if ((message.indexOf("[Sending - STR]: %xt%zm%afk%") > -1) && (message.indexOf("%true%") > -1))
+            {
+                AntiAfk.onManualAfk();
+            }
             if ((message.indexOf("%xt%zm%") > -1) && (message.indexOf("%hi%") < 0))
             {
                 this.forward("xtPacket", packet);
@@ -305,7 +321,11 @@
         {
             if (packet.params.type == "str")
             {
-                if (packet.params.dataObj[0] == "hi")
+                if (packet.params.dataObj[0] == "uotls")
+                {
+                    AntiAfk.onUserUpdate(packet.params.dataObj[2], packet.params.dataObj[3]);
+                }
+                else if (packet.params.dataObj[0] == "hi")
                 {
                     Client.latency = Client.latency - new Date().getTime();
                     Client.latency = Math.abs(Client.latency);
@@ -463,6 +483,7 @@
             Game.addEventListener(KeyboardEvent.KEY_DOWN, this.onGameKeyboard);
             Game.addEventListener(Event.ENTER_FRAME, this.onGameEnter);
             Game.addEventListener(Event.ADDED, this.onGameAdded);
+            Game.addEventListener(Event.REMOVED, this.onGameRemoved);
             Game.loginLoader.addEventListener(Event.COMPLETE, this.onLoginComplete);
             Game.sfc.debug = true;
             Game.sfc.addEventListener(SFSEvent.onConnectionLost, this.onDisconnect);
@@ -581,17 +602,17 @@
         private function onGameEnter(e:Event):void
         {
             Client.hookChat();
-            Client.reportLoginScreen();
-            ServerPings.update();
-            AntiAfk.update();
         }
 
         private function onGameAdded(e:Event):void
         {
             Anonymous.onAdded(e);
+            HiddenChatLines.onAdded(e.target);
+            ServerPings.onAdded(e.target);
             switch (e.target.name)
             {
                 case "mcLogin":
+                    Client.setLoginScreenShown(true);
                     if (BackgroundIndex < 0)
                     {
                         return;
@@ -612,6 +633,14 @@
 
                     Client.shiftBackgrounds(BackgroundIndex, BackgroundIndex, BackgroundIndex);
                     return;
+            }
+        }
+
+        private function onGameRemoved(e:Event):void
+        {
+            if (e.target.name == "mcLogin")
+            {
+                Client.setLoginScreenShown(false);
             }
         }
 

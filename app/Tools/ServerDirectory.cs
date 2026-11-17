@@ -64,10 +64,11 @@ namespace Grimoire.Tools
         }
 
         /// <summary>
-        /// Measures a server's latency the way the game first talks to it: on a connection to its game port, it sends
-        /// SmartFox's version check (the line the game sends before anything else, no login and no game data) and times
-        /// the server's answer (apiOK). Only the exchange is timed, not opening the connection. Returns -1 when the
-        /// server doesn't answer within the timeout.
+        /// Measures the round trip to a server's game port. The game's servers sit behind a proxy that accepts the
+        /// connection close to the player and only reaches the server itself on the first message, so the first answer
+        /// also pays for that second connection. The first SmartFox version check (the line the game sends before
+        /// anything else, no login and no game data) is therefore sent untimed, and the second one, on the same
+        /// connection, is timed. Returns -1 when the server doesn't answer within the timeout.
         /// </summary>
         public static async Task<int> Ping(string ip, int port, int timeout = PingTimeout)
         {
@@ -85,22 +86,11 @@ namespace Grimoire.Tools
                         return -1;
                     }
                     NetworkStream stream = client.GetStream();
-                    byte[] buffer = new byte[1024];
-                    Stopwatch watch = Stopwatch.StartNew();
-                    await stream.WriteAsync(VersionCheck, 0, VersionCheck.Length).ConfigureAwait(false);
-                    while (watch.ElapsedMilliseconds < timeout)
+                    if (await VersionCheckExchange(stream, timeout).ConfigureAwait(false) < 0)
                     {
-                        Task<int> read = stream.ReadAsync(buffer, 0, buffer.Length);
-                        if (await Task.WhenAny(read, Task.Delay(timeout - (int)watch.ElapsedMilliseconds)).ConfigureAwait(false) != read || read.IsFaulted || read.Result == 0)
-                        {
-                            return -1;
-                        }
-                        if (Array.IndexOf(buffer, (byte)0, 0, read.Result) >= 0)
-                        {
-                            return (int)watch.ElapsedMilliseconds;
-                        }
+                        return -1;
                     }
-                    return -1;
+                    return await VersionCheckExchange(stream, timeout).ConfigureAwait(false);
                 }
                 catch (Exception ex) when (ex is SocketException || ex is System.IO.IOException || ex is ObjectDisposedException)
                 {
@@ -110,17 +100,22 @@ namespace Grimoire.Tools
         }
 
         /// <summary>
-        /// Returns <c>{ "server name": ping, ... }</c> for the bridge's Ping Indicator, with -1 for a server that didn't
-        /// answer.
+        /// Returns <c>{ "enabled": true, "pings": { "server name": ping, ... } }</c> for the bridge's Ping Indicator, with -1
+        /// for a server that didn't answer. <paramref name="enabled"/> false (Camouflage) turns the indicator off.
         /// </summary>
-        public static string PingsJson()
+        public static string PingsJson(bool enabled)
         {
             JObject pings = new JObject();
             foreach (Server server in Servers.Where(s => s.Name != null))
             {
                 pings[server.Name] = server.Ping;
             }
-            return pings.ToString(Newtonsoft.Json.Formatting.None);
+            JObject answer = new JObject
+            {
+                ["enabled"] = enabled,
+                ["pings"] = pings
+            };
+            return answer.ToString(Newtonsoft.Json.Formatting.None);
         }
 
         /// <summary>
@@ -151,6 +146,31 @@ namespace Grimoire.Tools
             catch (Exception ex)
             {
                 ErrorReporter.Log("loading the server list at startup", ex);
+            }
+        }
+
+        // Sends the version check and returns the milliseconds until the answer's closing zero byte, or -1.
+        private static async Task<int> VersionCheckExchange(NetworkStream stream, int timeout)
+        {
+            byte[] buffer = new byte[1024];
+            Stopwatch watch = Stopwatch.StartNew();
+            await stream.WriteAsync(VersionCheck, 0, VersionCheck.Length).ConfigureAwait(false);
+            while (true)
+            {
+                int left = timeout - (int)watch.ElapsedMilliseconds;
+                if (left <= 0)
+                {
+                    return -1;
+                }
+                Task<int> read = stream.ReadAsync(buffer, 0, buffer.Length);
+                if (await Task.WhenAny(read, Task.Delay(left)).ConfigureAwait(false) != read || read.IsFaulted || read.Result == 0)
+                {
+                    return -1;
+                }
+                if (Array.IndexOf(buffer, (byte)0, 0, read.Result) >= 0)
+                {
+                    return (int)watch.ElapsedMilliseconds;
+                }
             }
         }
 

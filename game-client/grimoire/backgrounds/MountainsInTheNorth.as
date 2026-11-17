@@ -1,9 +1,8 @@
 ﻿package grimoire.backgrounds
 {
-    import flash.display.MovieClip;
     // import flash.events.MouseEvent;
 
-    public class MountainsInTheNorth extends MovieClip
+    public class MountainsInTheNorth extends Background
     {
         // #region Constructors
 

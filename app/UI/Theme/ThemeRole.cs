@@ -9,6 +9,7 @@ namespace Grimoire.UI
         Surface,
         Text,
         Accent,
-        AccentText
+        AccentText,
+        Success
     }
 }

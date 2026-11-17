@@ -85,7 +85,7 @@ namespace Grimoire.UI
         #region Constructors
 
         /// <summary>
-        /// Creates the main window. The NewBadge.Attach list holds the menu items that changed in this version; replace
+        /// Creates the main window. The ItemBadge.New.Attach list holds the menu items that changed in this version; replace
         /// it on every release.
         /// </summary>
         public Root()
@@ -104,7 +104,7 @@ namespace Grimoire.UI
             ApplyCamouflage(camouflageToolStripMenuItem.Checked);
             triggerToggle();
             LoadSettings();
-            NewBadge.Attach(grimliteToolStripMenuItem, botToolStripMenuItem, managerToolStripMenuItem, settingsToolStripMenuItem, camouflageToolStripMenuItem, moreToolStripMenuItem, discordToolStripMenuItem, supportMeToolStripMenuItem);
+            ItemBadge.New.Attach(grimliteToolStripMenuItem, botToolStripMenuItem, managerToolStripMenuItem, settingsToolStripMenuItem, camouflageToolStripMenuItem, moreToolStripMenuItem, discordToolStripMenuItem, supportMeToolStripMenuItem);
         }
 
         #endregion
@@ -393,8 +393,9 @@ namespace Grimoire.UI
 
         // Camouflage makes the client look like the official Artix Games Launcher: no title, the launcher icon on the window
         // and tray, the game's own backgrounds (-1 in the bridge's getBackgroundIndex and setBackgroundIndex), no bot chat
-        // commands and no main menu. The menu holds Camouflage's own toggle, so Ctrl+F12 (OnAnyKeyDown) shows and hides the
-        // menu and title together while Camouflage is on.
+        // commands and no /help lines in the chat, no Ping Indicator on Server Selection, no Game or Bot Options (greyed
+        // out with a badge saying why, their choices kept for later), and no main menu. The menu holds Camouflage's own
+        // toggle, so Ctrl+F12 (OnAnyKeyDown) shows and hides the menu and title together while Camouflage is on.
         public void ApplyCamouflage(bool enabled)
         {
             this.Icon = enabled ? Resources.aeIcon : defaultIcon;
@@ -402,6 +403,20 @@ namespace Grimoire.UI
             nTray.Text = enabled ? "" : "Grimlite Rev";
             Flash.Call("setBackgroundIndex", BackgroundIndex);
             ChatCommand.Enabled = !enabled;
+            if (enabled)
+            {
+                ChatCommand.HideHelpLines();
+            }
+            else
+            {
+                ChatCommand.StopHidingHelpLines();
+            }
+            Flash.Call("refreshServerPings", new string[0]);
+            OptionsManager.Camouflaged = enabled;
+            OptionsManager.Refresh();
+            optionsToolStripMenuItem.Enabled = !enabled;
+            ItemBadge.Camouflaged.Show(optionsToolStripMenuItem, enabled);
+            BotManager.Instance.SetCamouflaged(enabled);
             _camouflageRevealed = false;
             UpdateCamouflageChrome();
         }
@@ -471,6 +486,7 @@ namespace Grimoire.UI
             this.WindowState = FormWindowState.Normal;
             Hotkeys.Instance.LoadHotkeys();
             ServerDirectory.Loaded += BotManager.Instance.OnServersLoaded;
+            ServerDirectory.Loaded += servers => Flash.Call("refreshServerPings", new string[0]);
             ServerDirectory.Load().Forget("loading the server list at startup");
             PingMonitor.Start();
             KeyboardHook.Instance.AnyKeyDown += OnAnyKeyDown;
@@ -564,10 +580,7 @@ namespace Grimoire.UI
         private async Task RunStartupSettings()
         {
             await BotManager.Instance.ActiveBotEngine.WaitUntil(() => AutoRelogin.LoginLabel, null, 60, 1000);
-            if (FPSToolStripMenuItem.Checked)
-            {
-                ApplyFpsLimiter();
-            }
+            ApplyFpsLimiterIfOn();
             if (quickLoginStartupToolStripMenuItem.Checked && !Player.IsLoggedIn)
             {
                 await ServerDirectory.Load();
@@ -589,6 +602,18 @@ namespace Grimoire.UI
         private static void SaveOption(string key, bool value)
         {
             AppConfig.Set("options", key, value);
+        }
+
+        /// <summary>
+        /// Sends FPS Limiter's frame rate to the game when it is checked. Called once the game has loaded (its login
+        /// screen) and again after each login once the world has loaded, so the limit holds in both.
+        /// </summary>
+        public void ApplyFpsLimiterIfOn()
+        {
+            if (FPSToolStripMenuItem.Checked)
+            {
+                ApplyFpsLimiter();
+            }
         }
 
         /// <summary>

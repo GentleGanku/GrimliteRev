@@ -1,9 +1,8 @@
 ﻿package grimoire.backgrounds
 {
-    import flash.display.MovieClip;
     // import flash.events.MouseEvent;
 
-    public class FabledForest extends MovieClip
+    public class FabledForest extends Background
     {
         // #region Constructors
 

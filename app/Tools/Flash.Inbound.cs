@@ -50,7 +50,7 @@ namespace Grimoire.Tools
                 }
                 if (callName == "getServerPings")
                 {
-                    Root.Instance.Client.SetReturnValue("<string>" + System.Security.SecurityElement.Escape(ServerDirectory.PingsJson()) + "</string>");
+                    Root.Instance.Client.SetReturnValue("<string>" + System.Security.SecurityElement.Escape(ServerDirectory.PingsJson(!Root.Instance.camouflageToolStripMenuItem.Checked)) + "</string>");
                 }
                 if (callName == "loginScreen")
                 {
