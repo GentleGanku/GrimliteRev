@@ -30,7 +30,7 @@ namespace Grimoire.Utils
             { "optLagKiller", ("options", "lagKiller") },
             { "optSkipCutscenes", ("options", "skipCutscenes") },
             { "optFastWalk", ("options", "fastWalk") },
-            { "customTravelHotkeys", ("fastTravels", "hotkeys") },
+            { "customTravelHotkeys", (null, null) },
             { "customTravelTrigger", ("fastTravels", "chatTrigger") },
             { TravelsKey, (FastTravelList.Section, FastTravelList.Key) },
             { "exitCombatUponStop", ("botManager", "exitCombatUponStop") },
@@ -55,8 +55,8 @@ namespace Grimoire.Utils
         #region Methods
 
         /// <summary>
-        /// Where a BotClientConfig.cfg key goes in config.json. Keys of removed options have no place (a null section)
-        /// and are skipped.
+        /// Where a BotClientConfig.cfg key goes in config.json. Keys with no place here (a null section) are skipped:
+        /// removed options, and Fast Travels' hotkeys switch, which <see cref="ShortcutStore"/> imports.
         /// </summary>
         public static (string Section, string Key) Client(string key)
         {

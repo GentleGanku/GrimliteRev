@@ -581,7 +581,7 @@ namespace Grimoire.UI
 
         private void chkCustomHotkeys_CheckedChanged(object sender, EventArgs e)
         {
-            AppConfig.Set("fastTravels", "hotkeys", chkCustomHotkeys.Checked);
+            ShortcutStore.FastTravelHotkeys = chkCustomHotkeys.Checked;
         }
 
         private void chkCustomChatTrigger_CheckedChanged(object sender, EventArgs e)

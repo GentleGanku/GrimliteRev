@@ -335,7 +335,7 @@ namespace Grimoire.UI
         public void triggerToggle()
         {
             BotManager.Instance.chkExitCombatUponStop.Checked = AppConfig.GetBool("botManager", "exitCombatUponStop");
-            Travel.Instance.chkCustomHotkeys.Checked = AppConfig.GetBool("fastTravels", "hotkeys");
+            Travel.Instance.chkCustomHotkeys.Checked = ShortcutStore.FastTravelHotkeys;
             Travel.Instance.chkCustomChatTrigger.Checked = AppConfig.GetBool("fastTravels", "chatTrigger");
             Travel.Instance.scanCustomTravel();
             if (Travel.Instance.travels.Count > 0)

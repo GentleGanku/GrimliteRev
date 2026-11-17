@@ -197,7 +197,7 @@ namespace Grimoire.UI
 
         public void LoadHotkeys()
         {
-            Hotkey[] array = ShortcutStore.Load();
+            Hotkey[] array = ShortcutStore.LoadShortcuts();
             InstalledHotkeys.AddRange(array.Where(ResolveAction));
             foreach (Hotkey installedHotkey in InstalledHotkeys)
             {
@@ -403,7 +403,7 @@ namespace Grimoire.UI
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            ShortcutStore.Save(InstalledHotkeys);
+            ShortcutStore.SaveShortcuts(InstalledHotkeys);
         }
 
         private void Hotkeys_FormClosing(object sender, FormClosingEventArgs e)

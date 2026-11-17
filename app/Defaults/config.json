@@ -18,7 +18,6 @@
     "fastWalk": false
   },
   "fastTravels": {
-    "hotkeys": false,
     "chatTrigger": false,
     "travels": []
   },
