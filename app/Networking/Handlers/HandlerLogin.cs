@@ -71,11 +71,6 @@ namespace Grimoire.Networking.Handlers
         public void InstallSettings()
         {
             Flash.Call("ModifyBtnSend", new string[0]);
-            
-            if (Root.Instance.rtbPing.Visible)
-            {
-                Flash.Call("StartLatencyTimer", new string[0]);
-            }
             if (Travel.Instance.chkCustomChatTrigger.Checked)
             {
                 Flash.Call("LoadTravelTriggers", FastTravelList.Read());

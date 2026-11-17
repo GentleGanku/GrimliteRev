@@ -338,16 +338,16 @@ namespace Grimoire.UI
             loginBoxToggle(true);
         }
 
+        /// <summary>
+        /// Turns the Ping Monitor on or off at once and saves it (<see cref="PingMonitor"/> does the measuring).
+        /// </summary>
         public void pingMonitorToolStripMenuItem_Click(object sender, EventArgs e)
         {
             rtbPing.Visible = !rtbPing.Visible;
-            if (rtbPing.Visible)
+            SaveSetting("pingMonitor", rtbPing.Visible);
+            if (!rtbPing.Visible)
             {
-                DialogResult result = Dialogs.Show("Do you wish to save this setting?", "Save Config", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (result == DialogResult.Yes)
-                {
-                    AppConfig.Set("settings", "pingMonitor", rtbPing.Visible);
-                }
+                PingMonitor.Clear();
             }
         }
 
@@ -468,6 +468,7 @@ namespace Grimoire.UI
             Hotkeys.Instance.LoadHotkeys();
             ServerDirectory.Loaded += BotManager.Instance.OnServersLoaded;
             ServerDirectory.Load().Forget("loading the server list at startup");
+            PingMonitor.Start();
             KeyboardHook.Instance.AnyKeyDown += OnAnyKeyDown;
             Directory.CreateDirectory(PluginsPath);
             PreloadedPlugins.LoadRange(Directory.GetFiles(PluginsPath));

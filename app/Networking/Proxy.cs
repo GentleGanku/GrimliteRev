@@ -112,27 +112,6 @@ namespace Grimoire.Networking
             }
         }
 
-        public static void OnPingLatency(int latency)
-        {
-            if (Root.Instance.rtbPing.Visible)
-            {
-                if (latency >= 0 && latency <= 100)
-                {
-                    Root.Instance.rtbPing.ForeColor = System.Drawing.Color.LimeGreen;
-                }
-                else if (latency >= 101 && latency <= 200)
-                {
-                    Root.Instance.rtbPing.ForeColor = System.Drawing.Color.Orange;
-                }
-                else if (latency >= 201)
-                {
-                    Root.Instance.rtbPing.ForeColor = System.Drawing.Color.Red;
-                }
-                Root.Instance.rtbPing.Clear();
-                Root.Instance.rtbPing.AppendText($"⬤  {latency} ms");
-            }
-        }
-
         public void RegisterHandler(IJsonMessageHandler handler)
         {
             RegisterHandler(handler, _handlersJson);
@@ -195,8 +174,6 @@ namespace Grimoire.Networking
                         Flash.Call("dropUIOpt", false);
                     }
                 }
-                else if (Root.Instance.rtbPing.Text != "")
-                    Root.Instance.rtbPing.Clear();
                 await Task.Delay(100);
             }
         }
@@ -221,12 +198,6 @@ namespace Grimoire.Networking
                     if (_catchXtPackets)
                     {
                         PacketLogger.Instance.txtPackets.AppendCapped(text2 + "\r\n");
-                    }
-                    break;
-                case "ping":
-                    if (int.TryParse(text2, out int latency))
-                    {
-                        OnPingLatency(latency);
                     }
                     break;
                 case "chatCommand":
