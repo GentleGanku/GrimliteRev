@@ -6,10 +6,7 @@
     "quickLoginOnStartup": false,
     "fpsLimiter": false,
     "fpsLimit": 60,
-    "antiAfk": false,
-    "deathAdsHider": true,
     "background": 1,
-    "anonymousMode": false,
     "privateMode": false
   },
   "options": {
@@ -18,7 +15,10 @@
     "enemyMagnet": false,
     "lagKiller": false,
     "skipCutscenes": false,
-    "fastWalk": false
+    "fastWalk": false,
+    "antiAfk": false,
+    "hideDeathAds": true,
+    "anonymousMode": false
   },
   "fastTravels": {
     "chatTrigger": false,

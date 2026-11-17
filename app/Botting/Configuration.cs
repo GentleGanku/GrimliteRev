@@ -206,6 +206,24 @@ namespace Grimoire.Botting
             set;
         }
 
+        public bool AntiAfk
+        {
+            get;
+            set;
+        }
+
+        public bool HideDeathAds
+        {
+            get;
+            set;
+        }
+
+        public bool AnonymousMode
+        {
+            get;
+            set;
+        }
+
         public bool AutoSaveState
         {
             get;

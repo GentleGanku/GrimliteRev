@@ -88,6 +88,24 @@ namespace Grimoire.UI
             OptionsManager.Refresh();
         }
 
+        private void chkAntiAfk_CheckedChanged(object sender, EventArgs e)
+        {
+            OptionsManager.BotOptions.AntiAfk = chkAntiAfk.Checked;
+            OptionsManager.Refresh();
+        }
+
+        private void chkHideDeathAds_CheckedChanged(object sender, EventArgs e)
+        {
+            OptionsManager.BotOptions.HideDeathAds = chkHideDeathAds.Checked;
+            OptionsManager.Refresh();
+        }
+
+        private void chkAnonymousMode_CheckedChanged(object sender, EventArgs e)
+        {
+            OptionsManager.BotOptions.AnonymousMode = chkAnonymousMode.Checked;
+            OptionsManager.Refresh();
+        }
+
         private void numWalkSpeed_ValueChanged(object sender, EventArgs e)
         {
             OptionsManager.BotOptions.WalkSpeed = (int)numWalkSpeed.Value;

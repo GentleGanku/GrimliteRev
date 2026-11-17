@@ -44,6 +44,24 @@ namespace Grimoire.Botting
             set;
         } = 8;
 
+        public bool AntiAfk
+        {
+            get;
+            set;
+        }
+
+        public bool HideDeathAds
+        {
+            get;
+            set;
+        }
+
+        public bool AnonymousMode
+        {
+            get;
+            set;
+        }
+
         #endregion
     }
 }

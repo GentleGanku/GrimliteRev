@@ -257,6 +257,9 @@ namespace Grimoire.UI
             this.chkInfiniteRange = new DarkUI.Controls.DarkCheckBox();
             this.numOptionsTimer = new ThemeNumericUpDown();
             this.chkMagnet = new ThemeCheckBox();
+            this.chkAntiAfk = new ThemeCheckBox();
+            this.chkHideDeathAds = new ThemeCheckBox();
+            this.chkAnonymousMode = new ThemeCheckBox();
             this.chkLag = new DarkUI.Controls.DarkCheckBox();
             this.chkSkipCutscenes = new DarkUI.Controls.DarkCheckBox();
             this.label8 = new ThemeLabel();
@@ -3419,6 +3422,9 @@ namespace Grimoire.UI
             this.darkGroupBox19.Controls.Add(this.chkMagnet);
             this.darkGroupBox19.Controls.Add(this.chkLag);
             this.darkGroupBox19.Controls.Add(this.chkSkipCutscenes);
+            this.darkGroupBox19.Controls.Add(this.chkAntiAfk);
+            this.darkGroupBox19.Controls.Add(this.chkHideDeathAds);
+            this.darkGroupBox19.Controls.Add(this.chkAnonymousMode);
             this.darkGroupBox19.Controls.Add(this.label8);
             this.darkGroupBox19.Controls.Add(this.numWalkSpeed);
             this.darkGroupBox19.Location = new System.Drawing.Point(160, 3);
@@ -3452,7 +3458,7 @@ namespace Grimoire.UI
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(64, 156);
+            this.label6.Location = new System.Drawing.Point(64, 207);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(97, 17);
             this.label6.TabIndex = 157;
@@ -3475,7 +3481,7 @@ namespace Grimoire.UI
             0,
             0,
             65536});
-            this.numOptionsTimer.Location = new System.Drawing.Point(5, 153);
+            this.numOptionsTimer.Location = new System.Drawing.Point(5, 204);
             this.numOptionsTimer.LoopValues = false;
             this.numOptionsTimer.Maximum = new decimal(new int[] {
             10000,
@@ -3527,10 +3533,40 @@ namespace Grimoire.UI
             this.chkSkipCutscenes.Text = "Skip cutscenes";
             this.chkSkipCutscenes.CheckedChanged += new System.EventHandler(this.chkSkipCutscenes_CheckedChanged);
             // 
+            // chkAntiAfk
+            // 
+            this.chkAntiAfk.AutoSize = true;
+            this.chkAntiAfk.Location = new System.Drawing.Point(5, 101);
+            this.chkAntiAfk.Name = "chkAntiAfk";
+            this.chkAntiAfk.Size = new System.Drawing.Size(85, 21);
+            this.chkAntiAfk.TabIndex = 121;
+            this.chkAntiAfk.Text = "Anti-AFK";
+            this.chkAntiAfk.CheckedChanged += new System.EventHandler(this.chkAntiAfk_CheckedChanged);
+            // 
+            // chkHideDeathAds
+            // 
+            this.chkHideDeathAds.AutoSize = true;
+            this.chkHideDeathAds.Location = new System.Drawing.Point(5, 118);
+            this.chkHideDeathAds.Name = "chkHideDeathAds";
+            this.chkHideDeathAds.Size = new System.Drawing.Size(118, 21);
+            this.chkHideDeathAds.TabIndex = 121;
+            this.chkHideDeathAds.Text = "Hide death ads";
+            this.chkHideDeathAds.CheckedChanged += new System.EventHandler(this.chkHideDeathAds_CheckedChanged);
+            // 
+            // chkAnonymousMode
+            // 
+            this.chkAnonymousMode.AutoSize = true;
+            this.chkAnonymousMode.Location = new System.Drawing.Point(5, 135);
+            this.chkAnonymousMode.Name = "chkAnonymousMode";
+            this.chkAnonymousMode.Size = new System.Drawing.Size(127, 21);
+            this.chkAnonymousMode.TabIndex = 121;
+            this.chkAnonymousMode.Text = "Anonymous mode";
+            this.chkAnonymousMode.CheckedChanged += new System.EventHandler(this.chkAnonymousMode_CheckedChanged);
+            // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(64, 135);
+            this.label8.Location = new System.Drawing.Point(64, 186);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(82, 17);
             this.label8.TabIndex = 122;
@@ -3543,7 +3579,7 @@ namespace Grimoire.UI
             0,
             0,
             65536});
-            this.numWalkSpeed.Location = new System.Drawing.Point(5, 131);
+            this.numWalkSpeed.Location = new System.Drawing.Point(5, 182);
             this.numWalkSpeed.LoopValues = false;
             this.numWalkSpeed.Maximum = new decimal(new int[] {
             99,
@@ -5055,6 +5091,9 @@ namespace Grimoire.UI
         public DarkUI.Controls.DarkCheckBox chkSkipCutscenes;
         public DarkUI.Controls.DarkCheckBox chkLag;
         public ThemeCheckBox chkMagnet;
+        public ThemeCheckBox chkAntiAfk;
+        public ThemeCheckBox chkHideDeathAds;
+        public ThemeCheckBox chkAnonymousMode;
         public DarkUI.Controls.DarkCheckBox chkProvoke;
         public DarkUI.Controls.DarkCheckBox chkInfiniteRange;
         public ThemeComboBox cbServers;

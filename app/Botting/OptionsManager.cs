@@ -174,11 +174,33 @@ namespace Grimoire.Botting
             set;
         }
 
-        public static bool _antiAfk
+        /// <summary>
+        /// Whether Anti-AFK is on: the bridge clears an AFK status the moment the server sets it and sends a keep-alive
+        /// every few minutes (game-client AntiAfk.as).
+        /// </summary>
+        public static bool AntiAfk
         {
             get;
-            set;
-        } = false;
+            private set;
+        }
+
+        /// <summary>
+        /// Whether the game's death ads are hidden. Off sets the game's own preference back to showing them.
+        /// </summary>
+        public static bool HideDeathAds
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// Whether Anonymous Mode blanks out the player's profile (game-client Anonymous.as).
+        /// </summary>
+        public static bool AnonymousMode
+        {
+            get;
+            private set;
+        }
 
         /// <summary>
         /// Whether the options loop has something to do. A running bot always keeps it going, because bot commands
@@ -211,7 +233,17 @@ namespace Grimoire.Botting
 
         public static void SetWalkSpeed() => Flash.Call("SetWalkSpeed", WalkSpeed);
 
-        public static void DisableDeathAds() => Flash.Call("DisableDeathAd", empty);
+        /// <summary>
+        /// Hides the game's death ads, or shows them again. The game keeps the choice in its saved preferences, so
+        /// turning Hide Death Ads off has to set it back.
+        /// </summary>
+        public static void ApplyDeathAds()
+        {
+            if (Player.IsLoggedIn)
+            {
+                Player.HasDeathAd = !HideDeathAds;
+            }
+        }
 
         /// <summary>
         /// Applies the bot's options for as long as the bot runs.
@@ -256,6 +288,21 @@ namespace Grimoire.Botting
                 LagKiller = active.LagKiller;
             }
             ProvokeMonsters = active.ProvokeMonsters;
+            if (active.AntiAfk != AntiAfk)
+            {
+                AntiAfk = active.AntiAfk;
+                Flash.Call("setAntiAfk", AntiAfk);
+            }
+            if (active.HideDeathAds != HideDeathAds)
+            {
+                HideDeathAds = active.HideDeathAds;
+                ApplyDeathAds();
+            }
+            if (active.AnonymousMode != AnonymousMode)
+            {
+                AnonymousMode = active.AnonymousMode;
+                Flash.Call("setAnonymousMode", AnonymousMode);
+            }
             EnemyMagnet = active.EnemyMagnet;
             SkipCutscenes = active.SkipCutscenes;
             int walkSpeed = active.WalkSpeed;
@@ -279,6 +326,8 @@ namespace Grimoire.Botting
         /// </summary>
         public static void ApplyOnLogin()
         {
+            Flash.Call("setAntiAfk", AntiAfk);
+            ApplyDeathAds();
             if (InfiniteRange)
             {
                 SetInfiniteRange(true);
@@ -316,26 +365,6 @@ namespace Grimoire.Botting
             catch (Exception ex)
             {
                 ErrorReporter.Log("running OptionsManager.SetPacketSpam", ex);
-            }
-        }
-
-        public static async void AntiAfk()
-        {
-            try
-            {
-                if (!_antiAfk)
-                {
-                    return;
-                }
-                while (Player.IsLoggedIn && _antiAfk)
-                {
-                    Player.cancelAfk();
-                    await Task.Delay(60000);
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorReporter.Log("running OptionsManager.AntiAfk", ex);
             }
         }
 

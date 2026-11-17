@@ -23,7 +23,7 @@ namespace Grimoire.Utils
             { "quickLoginOnStartup", ("settings", "quickLoginOnStartup") },
             { "fpsLimiter", ("settings", "fpsLimiter") },
             { "fpsLimit", ("settings", "fpsLimit") },
-            { "antiAFK", ("settings", "antiAfk") },
+            { "antiAFK", ("options", "antiAfk") },
             { "optInfiniteRange", ("options", "infiniteRange") },
             { "optProvokeMonsters", ("options", "provokeMonsters") },
             { "optEnemyMagnet", ("options", "enemyMagnet") },

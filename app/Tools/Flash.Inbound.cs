@@ -46,7 +46,7 @@ namespace Grimoire.Tools
                 }
                 if (callName == "getAnonymousMode")
                 {
-                    Root.Instance.Client.SetReturnValue(Root.Instance.anonymousModeToolStripMenuItem.Checked ? "<string>\"True\"</string>" : "<string>\"False\"</string>");
+                    Root.Instance.Client.SetReturnValue(Botting.OptionsManager.AnonymousMode ? "<string>\"True\"</string>" : "<string>\"False\"</string>");
                 }
                 if (callName == "getServerPings")
                 {

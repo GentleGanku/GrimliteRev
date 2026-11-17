@@ -48,6 +48,9 @@ namespace Grimoire.UI
                 EnemyMagnet = chkMagnet.Checked,
                 LagKiller = chkLag.Checked,
                 SkipCutscenes = chkSkipCutscenes.Checked,
+                AntiAfk = chkAntiAfk.Checked,
+                HideDeathAds = chkHideDeathAds.Checked,
+                AnonymousMode = chkAnonymousMode.Checked,
                 WalkSpeed = (int)numWalkSpeed.Value,
                 NotifyUponDrop = lstSoundItems.Items.Cast<string>().ToList(),
                 RestIfMp = chkMP.Checked,
@@ -99,6 +102,9 @@ namespace Grimoire.UI
                 EnemyMagnet = chkMagnet.Checked,
                 LagKiller = chkLag.Checked,
                 SkipCutscenes = chkSkipCutscenes.Checked,
+                AntiAfk = chkAntiAfk.Checked,
+                HideDeathAds = chkHideDeathAds.Checked,
+                AnonymousMode = chkAnonymousMode.Checked,
                 WalkSpeed = (int)numWalkSpeed.Value,
                 NotifyUponDrop = lstSoundItems.Items.Cast<string>().ToList(),
                 RestIfMp = chkMP.Checked,
@@ -197,6 +203,9 @@ namespace Grimoire.UI
                 chkLag.Checked = config.LagKiller;
                 chkMagnet.Checked = config.EnemyMagnet;
                 chkSkipCutscenes.Checked = config.SkipCutscenes;
+                chkAntiAfk.Checked = config.AntiAfk;
+                chkHideDeathAds.Checked = config.HideDeathAds;
+                chkAnonymousMode.Checked = config.AnonymousMode;
                 SetInRange(numWalkSpeed, (config.WalkSpeed <= 0) ? 8 : config.WalkSpeed);
                 List<string> notifyUponDrop = config.NotifyUponDrop;
                 if (notifyUponDrop != null && notifyUponDrop.Count > 0)

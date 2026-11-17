@@ -544,11 +544,14 @@ namespace Grimoire.UI
             toolStripTextBox2.Text = AppConfig.GetString("settings", "fpsLimit") ?? toolStripTextBox2.Text;
             FPSToolStripMenuItem.Checked = AppConfig.GetBool("settings", "fpsLimiter");
             quickLoginStartupToolStripMenuItem.Checked = AppConfig.GetBool("settings", "quickLoginOnStartup");
-            antiAfkToolStripMenuItem.Checked = AppConfig.GetBool("settings", "antiAfk");
-            OptionsManager._antiAfk = antiAfkToolStripMenuItem.Checked;
-            deathAdsHiderToolStripMenuItem.Checked = AppConfig.GetBool("settings", "deathAdsHider");
+            antiAfkToolStripMenuItem.Checked = AppConfig.GetBool("options", "antiAfk");
+            deathAdsHiderToolStripMenuItem.Checked = AppConfig.GetBool("options", "hideDeathAds");
+            anonymousModeToolStripMenuItem.Checked = AppConfig.GetBool("options", "anonymousMode");
+            OptionsManager.MenuOptions.AntiAfk = antiAfkToolStripMenuItem.Checked;
+            OptionsManager.MenuOptions.HideDeathAds = deathAdsHiderToolStripMenuItem.Checked;
+            OptionsManager.MenuOptions.AnonymousMode = anonymousModeToolStripMenuItem.Checked;
+            OptionsManager.Refresh();
             CheckBackground(ChosenBackground);
-            anonymousModeToolStripMenuItem.Checked = AppConfig.GetBool("settings", "anonymousMode");
             privateModeToolStripMenuItem.Checked = AppConfig.GetBool("settings", "privateMode");
         }
 
@@ -778,33 +781,27 @@ namespace Grimoire.UI
             ShowForm(LogForm.Instance);
         }
 
-        // Anti-AFK starts on every login (HandlerLogin); turning it on while logged in starts it at once.
+        // Anti-AFK, Hide Death Ads and Anonymous Mode are Game Options: they apply while no bot runs, and a running bot's
+        // own choices (Bot Manager > Options) take their place (OptionsManager.Refresh).
         private void antiAfkToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            SaveSetting("antiAfk", antiAfkToolStripMenuItem.Checked);
-            OptionsManager._antiAfk = antiAfkToolStripMenuItem.Checked;
-            OptionsManager.AntiAfk();
+            OptionsManager.MenuOptions.AntiAfk = antiAfkToolStripMenuItem.Checked;
+            SaveOption("antiAfk", antiAfkToolStripMenuItem.Checked);
+            OptionsManager.Refresh();
         }
 
-        // Hide Death Ads is applied on every login (HandlerLogin). Turning it on while logged in applies it at once; turning
-        // it off leaves the game's own death ad setting to come back on the next login.
         private void deathAdsHiderToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            SaveSetting("deathAdsHider", deathAdsHiderToolStripMenuItem.Checked);
-            if (deathAdsHiderToolStripMenuItem.Checked && Player.IsLoggedIn)
-            {
-                OptionsManager.DisableDeathAds();
-            }
+            OptionsManager.MenuOptions.HideDeathAds = deathAdsHiderToolStripMenuItem.Checked;
+            SaveOption("hideDeathAds", deathAdsHiderToolStripMenuItem.Checked);
+            OptionsManager.Refresh();
         }
 
-        /// <summary>
-        /// Anonymous Mode blanks out the player's own profile in the game's interface. The bridge asks for it once the
-        /// game loads (getAnonymousMode); turning it on or off here applies it at once.
-        /// </summary>
         private void anonymousModeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            SaveSetting("anonymousMode", anonymousModeToolStripMenuItem.Checked);
-            Flash.Call("setAnonymousMode", anonymousModeToolStripMenuItem.Checked);
+            OptionsManager.MenuOptions.AnonymousMode = anonymousModeToolStripMenuItem.Checked;
+            SaveOption("anonymousMode", anonymousModeToolStripMenuItem.Checked);
+            OptionsManager.Refresh();
         }
 
         private void privateModeToolStripMenuItem_Click(object sender, EventArgs e)

@@ -50,12 +50,7 @@ namespace Grimoire.Networking.Handlers
                         World.SendClientPacket("%xt%server%-1%Type \"/help\" without the quotation marks to bring information about Chat Commands into the chat.%");
                     }
                     InstallSettings();
-                    OptionsManager.AntiAfk();
                     Player.EnableChat();
-                    if (AppConfig.GetBool("settings", "deathAdsHider"))
-                    {
-                        OptionsManager.DisableDeathAds();
-                    }
                     OptionsManager.ApplyOnLogin();
                     BotUtilities.ShouldUseSkill = true;
                     await BotManager.Instance.ActiveBotEngine.WaitUntil(() => Player.Bank.IsBankLoaded, () => !_cts.IsCancellationRequested, 20, 500);
