@@ -12,6 +12,7 @@
     import grimoire.game.Network;
     import grimoire.game.Player;
     import grimoire.game.Quest;
+    import grimoire.game.ServerPings;
     import grimoire.game.Setting;
     import grimoire.game.Shop;
     import grimoire.game.Skill;
@@ -204,6 +205,7 @@
             this.addCallback("setBackgroundIndex", Client.setBackgroundIndex);
             this.addCallback("setAnonymousMode", Anonymous.setMode);
             this.addCallback("setAntiAfk", AntiAfk.setEnabled);
+            this.addCallback("refreshServerPings", ServerPings.refresh);
 
             // Bank
             this.addCallback("UsedBankSlots", Bank.usedBankSlots);

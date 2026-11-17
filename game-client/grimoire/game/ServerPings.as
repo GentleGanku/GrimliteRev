@@ -1,101 +1,141 @@
 ﻿package grimoire.game
 {
     import flash.display.DisplayObject;
+    import flash.display.Shape;
     import flash.external.ExternalInterface;
-    import flash.text.TextField;
-    import flash.text.TextFieldAutoSize;
-    import flash.text.TextFormat;
     import flash.utils.Dictionary;
     import grimoire.Root;
 
-    // The Ping Indicator: on the Server Selection screen, each server's row shows its latency in milliseconds, measured
-    // once by C# when the app opened (ServerDirectory). Rows of servers that weren't measured show nothing.
+    // The Ping Indicator: on the Server Selection screen, each server's row shows a coloured bullet between its server-type
+    // icon and its name, from the latency C# measured when the app opened (ServerDirectory). The name moves right to
+    // make room, and the row's tooltip gains the value in milliseconds. Camouflage turns the indicator off.
     public class ServerPings
     {
         // #region Fields
 
-        // The same bands as the Ping Monitor: up to 100 ms, up to 200 ms, and slower.
+        // The same bands as the Ping Monitor: up to 100 ms, up to 200 ms, slower, and grey when unknown.
         private static const FAST:uint = 0x32CD32;
         private static const FAIR:uint = 0xFFA500;
         private static const SLOW:uint = 0xFF4040;
-        private static const FIELD_NAME:String = "grimPing";
+        private static const UNKNOWN:uint = 0x8C8C8C;
+        private static const RADIUS:Number = 4;
+        private static const SHIFT:Number = 12;
+        private static const BULLET_NAME:String = "grimPing";
 
         private static var game:* = Root.Game;
-        // Server name to ping, fetched from C# each time the server list appears; null while it isn't shown.
-        private static var pings:Object;
-        // Rows already given a ping field, weakly keyed so a closed list can be collected.
-        private static var stamped:Dictionary = new Dictionary(true);
+        // C#'s answer ({ enabled, pings }), fetched once each time the server list appears; null while it isn't shown.
+        private static var state:Object;
+        // Each marked row's name position and tooltip before the bullet, weakly keyed so a closed list can be collected.
+        private static var marked:Dictionary = new Dictionary(true);
 
         // #endregion
 
         // #region Methods
 
-        // This function adds the ping to rows that don't have it yet. Root calls it every frame; away from the Server
-        // Selection screen it costs a few property reads.
+        // This function marks rows that don't have a bullet yet. Root calls it every frame; away from the Server Selection
+        // screen it costs a few property reads.
         public static function update():void
         {
-            var login:* = game.mcLogin;
-            var list:* = (login != null && login.stage != null) ? login.sl : null;
-            if (list == null || list.iList == null)
+            var list:* = serverList();
+            if (list == null)
             {
-                pings = null;
+                state = null;
                 return;
             }
-            if (pings == null)
+            if (state == null)
             {
-                pings = fetch();
-                if (pings == null)
-                {
-                    return;
-                }
+                state = fetch();
+            }
+            if (!state.enabled)
+            {
+                return;
             }
             var rows:* = list.iList;
             for (var i:int = 0; i < rows.numChildren; i++)
             {
                 var row:* = rows.getChildAt(i);
-                if (stamped[row] || row.obj == null || !pings.hasOwnProperty(row.obj.sName))
+                if (marked[row] == null && row.obj != null && row.tName != null)
                 {
-                    continue;
+                    mark(row, state.pings.hasOwnProperty(row.obj.sName) ? int(state.pings[row.obj.sName]) : -1);
                 }
-                stamped[row] = true;
-                addField(row, int(pings[row.obj.sName]));
             }
+        }
+
+        // This function takes the bullets off the open list and asks C# again on the next frame, for when Camouflage is
+        // turned on or off while the list is showing.
+        public static function refresh():void
+        {
+            var list:* = serverList();
+            if (list != null)
+            {
+                var rows:* = list.iList;
+                for (var i:int = 0; i < rows.numChildren; i++)
+                {
+                    unmark(rows.getChildAt(i));
+                }
+            }
+            state = null;
+        }
+
+        private static function serverList():*
+        {
+            var login:* = game.mcLogin;
+            var list:* = (login != null && login.stage != null) ? login.sl : null;
+            return (list != null && list.iList != null) ? list : null;
         }
 
         private static function fetch():Object
         {
             try
             {
-                var json:String = String(ExternalInterface.call("getServerPings"));
-                return (json && json != "null") ? JSON.parse(json) : null;
+                var answer:Object = JSON.parse(String(ExternalInterface.call("getServerPings")));
+                if (answer != null && answer.pings != null)
+                {
+                    return answer;
+                }
             }
             catch (e:Error)
             {
             }
-            return null;
+            return {enabled: false, pings: {}};
         }
 
-        // This function puts the ping at the right of the row, just left of the population and language, and centred
-        // on the server name's line. An unmeasured server (-1) gets no field.
-        private static function addField(row:*, ping:int):void
+        // This function draws the bullet where the name started and moves the name right by the bullet's room. The bullet
+        // is centred on the name's line.
+        private static function mark(row:*, ping:int):void
         {
-            if (ping < 0 || row.getChildByName(FIELD_NAME) != null)
+            var name:DisplayObject = row.tName as DisplayObject;
+            marked[row] = {nameX: name.x, tooltip: row.ttStr};
+            var bullet:Shape = new Shape();
+            bullet.name = BULLET_NAME;
+            bullet.graphics.beginFill(ping < 0 ? UNKNOWN : (ping <= 100 ? FAST : (ping <= 200 ? FAIR : SLOW)));
+            bullet.graphics.drawCircle(0, 0, RADIUS);
+            bullet.graphics.endFill();
+            bullet.x = name.x + RADIUS;
+            bullet.y = name.y + name.height / 2;
+            row.addChild(bullet);
+            name.x += SHIFT;
+            if (ping >= 0)
+            {
+                row.ttStr = (row.ttStr ? row.ttStr + " " : "") + "Ping: " + ping + " ms.";
+            }
+        }
+
+        private static function unmark(row:*):void
+        {
+            var before:Object = marked[row];
+            if (before == null)
             {
                 return;
             }
-            var field:TextField = new TextField();
-            field.name = FIELD_NAME;
-            field.selectable = false;
-            field.mouseEnabled = false;
-            field.autoSize = TextFieldAutoSize.RIGHT;
-            field.defaultTextFormat = new TextFormat("Arial", 11, ping <= 100 ? FAST : (ping <= 200 ? FAIR : SLOW), true);
-            field.text = ping + " ms";
-            var pop:DisplayObject = row.mcPop as DisplayObject;
-            var right:Number = (pop != null) ? pop.x - 4 : row.width - 8;
-            field.x = right - field.width;
-            var name:DisplayObject = row.tName as DisplayObject;
-            field.y = (name != null) ? name.y + (name.height - field.height) / 2 : (row.height - field.height) / 2;
-            row.addChild(field);
+            var bullet:DisplayObject = row.getChildByName(BULLET_NAME);
+            if (bullet != null)
+            {
+                row.removeChild(bullet);
+            }
+            row.tName.x = before.nameX;
+            row.ttStr = before.tooltip;
+            delete marked[row];
         }
 
         // #endregion
