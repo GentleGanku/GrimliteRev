@@ -61,7 +61,7 @@
             Root.GameStage = this.stage;
 
             InitSuperObjects();
-
+            
             addEventListener(Event.ADDED_TO_STAGE, this.onAddedToStage);
         }
 
@@ -344,10 +344,11 @@
 
             ShouldBeAnonymous = DebugMode ? falseString : String(ExternalInterface.call("getAnonymousMode"));
 
-            BackgroundIndex = DebugMode ? 0 : Number(ExternalInterface.call("getBackgroundIndex"));
+            BackgroundIndex = DebugMode ? 1 : Number(ExternalInterface.call("getBackgroundIndex"));
             Backgrounds =
             [
-                FableForest
+                FabledForest,
+                MountainsInTheNorth
             ];
 
             if (BackgroundIndex >= 0)
@@ -426,7 +427,7 @@
             loadFailed(e.text);
         }
 
-        // This function sends a load failure to C#, which shows it to the user, or traces it in debug mode.
+        // This function sends a load failure, which shows it to the user, or traces it in debug mode.
         private function loadFailed(message:String):void
         {
             if (DebugMode)
@@ -470,6 +471,10 @@
             gameDomain = LoaderInfo(e.target).applicationDomain;
             this.external = new Externalizer();
             this.external.init(this);
+            if (ShouldBeAnonymous == trueString)
+            {
+                Anonymous.setMode(true);
+            }
 
             if (BackgroundIndex >= 0)
             {
@@ -576,14 +581,11 @@
         private function onGameEnter(e:Event):void
         {
             Client.hookChat();
-            if (e.target.world && ShouldBeAnonymous == Root.trueString)
-            {
-                Client.setAnonymousMode(true);
-            }
         }
 
         private function onGameAdded(e:Event):void
         {
+            Anonymous.onAdded(e);
             switch (e.target.name)
             {
                 case "mcLogin":
