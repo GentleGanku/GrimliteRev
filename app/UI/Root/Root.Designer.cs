@@ -66,6 +66,7 @@ namespace Grimoire.UI
             this.pluginsStrip = new System.Windows.Forms.ToolStripMenuItem();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.camouflageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.privateModeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.anonymousModeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.backgroundToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.backgroundOfficialToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -492,6 +493,7 @@ namespace Grimoire.UI
             this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.camouflageToolStripMenuItem,
             this.anonymousModeToolStripMenuItem,
+            this.privateModeToolStripMenuItem,
             this.backgroundToolStripMenuItem,
             this.pingMonitorToolStripMenuItem,
             this.loginToolStripMenuItem,
@@ -557,6 +559,14 @@ namespace Grimoire.UI
             this.anonymousModeToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.anonymousModeToolStripMenuItem.Text = "Anonymous Mode";
             this.anonymousModeToolStripMenuItem.Click += new System.EventHandler(this.anonymousModeToolStripMenuItem_Click);
+            // 
+            // privateModeToolStripMenuItem
+            // 
+            this.privateModeToolStripMenuItem.CheckOnClick = true;
+            this.privateModeToolStripMenuItem.Name = "privateModeToolStripMenuItem";
+            this.privateModeToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.privateModeToolStripMenuItem.Text = "Private Mode";
+            this.privateModeToolStripMenuItem.Click += new System.EventHandler(this.privateModeToolStripMenuItem_Click);
             //
             // camouflageToolStripMenuItem
             //
@@ -638,6 +648,7 @@ namespace Grimoire.UI
         public ToolStripMenuItem pluginsStrip;
         public ToolStripMenuItem settingsToolStripMenuItem;
         public ToolStripMenuItem camouflageToolStripMenuItem;
+        public ToolStripMenuItem privateModeToolStripMenuItem;
         public ToolStripMenuItem anonymousModeToolStripMenuItem;
         public ToolStripMenuItem backgroundToolStripMenuItem;
         public ToolStripMenuItem backgroundOfficialToolStripMenuItem;

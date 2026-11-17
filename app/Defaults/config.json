@@ -9,7 +9,8 @@
     "antiAfk": false,
     "deathAdsHider": true,
     "background": 1,
-    "anonymousMode": false
+    "anonymousMode": false,
+    "privateMode": false
   },
   "options": {
     "infiniteRange": false,

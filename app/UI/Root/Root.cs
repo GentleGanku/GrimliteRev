@@ -26,6 +26,10 @@ namespace Grimoire.UI
         public const int WM_NCLBUTTONDOWN = 0xA1;
         public const int HT_CAPTION = 0x2;
 
+        // SetWindowDisplayAffinity values: WDA_MONITOR shows the window as black in screen captures, WDA_NONE as it is.
+        private const uint WDA_NONE = 0x0;
+        private const uint WDA_MONITOR = 0x1;
+
         public static List<Form> MainForms = new List<Form>()
         {
             Root.Instance,
@@ -65,6 +69,8 @@ namespace Grimoire.UI
         private bool menuVisible = true;
         // Set by Ctrl+F12 while Camouflage is on, to show the menu and title until it's pressed again.
         private bool _camouflageRevealed;
+        // Whether the bridge last said the Log-in or Server Selection screen is up.
+        private bool _loginScreenShown;
         // The last state that wasn't minimized, to tell when the window goes into or out of maximized.
         private FormWindowState _lastWindowState = FormWindowState.Normal;
         // Set while serverCatch selects the saved server, so that selection doesn't log in.
@@ -210,6 +216,16 @@ namespace Grimoire.UI
 
         [DllImportAttribute("user32.dll")]
         public static extern bool ReleaseCapture();
+
+        /// <summary>
+        /// Private Mode needs to know when the Log-in or Server Selection screen comes up or goes; the bridge tells it
+        /// through its loginScreen call.
+        /// </summary>
+        public void SetLoginScreenShown(bool shown)
+        {
+            _loginScreenShown = shown;
+            UpdateCaptureAffinity();
+        }
 
         public void ShowForm(Form form)
         {
@@ -490,7 +506,7 @@ namespace Grimoire.UI
 
         /// <summary>
         /// Reads the Settings menu's saved choices: the Manipulation Options, FPS Limiter, automatic Quick Login,
-        /// Anti-AFK, Death Ads Hider, Game Background and Anonymous Mode.
+        /// Anti-AFK, Death Ads Hider, Game Background, Anonymous Mode and Private Mode.
         /// Each option item's handler runs as it is checked, which hands it to <see cref="OptionsManager"/>.
         /// </summary>
         private void LoadSettings()
@@ -509,6 +525,7 @@ namespace Grimoire.UI
             deathAdsHiderToolStripMenuItem.Checked = AppConfig.GetBool("settings", "deathAdsHider");
             CheckBackground(ChosenBackground);
             anonymousModeToolStripMenuItem.Checked = AppConfig.GetBool("settings", "anonymousMode");
+            privateModeToolStripMenuItem.Checked = AppConfig.GetBool("settings", "privateMode");
         }
 
         /// <summary>
@@ -763,6 +780,33 @@ namespace Grimoire.UI
             SaveSetting("anonymousMode", anonymousModeToolStripMenuItem.Checked);
             Flash.Call("setAnonymousMode", anonymousModeToolStripMenuItem.Checked);
         }
+
+        private void privateModeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveSetting("privateMode", privateModeToolStripMenuItem.Checked);
+            UpdateCaptureAffinity();
+        }
+
+        /// <summary>
+        /// Private Mode: while the Log-in or Server Selection screen is up, screen captures (streams, screen shares,
+        /// screenshots) show the window as black, and only the person at the PC sees those screens. Captures go back to
+        /// normal once those screens are gone.
+        /// </summary>
+        private void UpdateCaptureAffinity()
+        {
+            if (!IsHandleCreated)
+            {
+                return;
+            }
+            bool hidden = privateModeToolStripMenuItem.Checked && _loginScreenShown;
+            if (!SetWindowDisplayAffinity(Handle, hidden ? WDA_MONITOR : WDA_NONE))
+            {
+                ErrorReporter.Log("changing Private Mode's screen capture setting", new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error()));
+            }
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool SetWindowDisplayAffinity(IntPtr hWnd, uint dwAffinity);
 
         /// <summary>
         /// Saves the Game Background picked in Settings and shows it at once. While Camouflage is on, the game's own
