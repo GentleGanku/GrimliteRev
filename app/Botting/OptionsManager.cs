@@ -20,7 +20,6 @@ namespace Grimoire.Botting
         private static bool _botActive;
         private static bool _lagKiller;
         private static bool _infRange;
-        private static bool _hideRoom;
         private static bool _afk;
         private static int _loopGeneration;
         private static readonly Stopwatch _packetSpamTimer = new Stopwatch();
@@ -31,7 +30,6 @@ namespace Grimoire.Botting
 
         static OptionsManager()
         {
-            HandlerHideRoom = new HandlerMapJoin();
             WalkSpeed = 8;
         }
 
@@ -154,12 +152,6 @@ namespace Grimoire.Botting
             set;
         }
 
-        public static int RoomNumber
-        {
-            get;
-            set;
-        }
-
         public static bool AFK
         {
             get
@@ -174,28 +166,6 @@ namespace Grimoire.Botting
                 else
                     Proxy.Instance.UnregisterHandler(HandlerAFK1);
             }
-        }
-
-        public static bool HideRoom
-        {
-            get
-            {
-                return _hideRoom;
-            }
-            set
-            {
-                _hideRoom = value;
-                if (value)
-                    Proxy.Instance.RegisterHandler(HandlerHideRoom);
-                else
-                    Proxy.Instance.UnregisterHandler(HandlerHideRoom);
-            }
-        }
-
-        public static bool ChangeChat
-        {
-            get;
-            set;
         }
 
         public static bool WarningMsgFilter
@@ -220,11 +190,6 @@ namespace Grimoire.Botting
             {
                 return _botActive || PacketSpam || EnemyMagnet || SkipCutscenes || ProvokeMonsters || WalkSpeed != 8;
             }
-        }
-
-        private static IJsonMessageHandler HandlerHideRoom
-        {
-            get;
         }
 
         private static IXtMessageHandler HandlerAFK1

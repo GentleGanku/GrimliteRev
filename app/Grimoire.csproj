@@ -323,7 +323,6 @@
     <Compile Include="Networking\Handlers\HandlerGetQuests.cs" />
     <Compile Include="Networking\Handlers\HandlerLoadShop.cs" />
     <Compile Include="Networking\Handlers\HandlerBuyItem.cs" />
-    <Compile Include="Networking\Handlers\HandlerMapJoin.cs" />
     <Compile Include="Networking\Handlers\HandlerAura.cs" />
     <Compile Include="Networking\Handlers\HandlerBotSkills.cs" />
     <Compile Include="Networking\Handlers\HandlerInfo.cs" />

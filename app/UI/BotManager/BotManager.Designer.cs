@@ -308,12 +308,10 @@ namespace Grimoire.UI
             this.btnAddInfoMsg = new ThemeButton();
             this.btnAddWarnMsg = new ThemeButton();
             this.inputMsgClient = new ThemeTextBox();
-            this.chkChangeRoomTag = new ThemeCheckBox();
             this.grpAccessLevel = new ThemeGroupBox();
             this.btnSetMem = new ThemeButton();
             this.btnSetModerator = new ThemeButton();
             this.btnSetNonMem = new ThemeButton();
-            this.chkChangeChat = new ThemeCheckBox();
             this.grpAlignment = new ThemeGroupBox();
             this.btnSetChaos = new ThemeButton();
             this.btnSetUndecided = new ThemeButton();
@@ -3873,9 +3871,7 @@ namespace Grimoire.UI
             this.tabOptions2.Controls.Add(this.chkToggleMute);
             this.tabOptions2.Controls.Add(this.darkGroupBox15);
             this.tabOptions2.Controls.Add(this.groupBox1);
-            this.tabOptions2.Controls.Add(this.chkChangeRoomTag);
             this.tabOptions2.Controls.Add(this.grpAccessLevel);
-            this.tabOptions2.Controls.Add(this.chkChangeChat);
             this.tabOptions2.Controls.Add(this.grpAlignment);
             this.tabOptions2.Location = new System.Drawing.Point(4, 20);
             this.tabOptions2.Margin = new System.Windows.Forms.Padding(0);
@@ -3889,7 +3885,7 @@ namespace Grimoire.UI
             // 
             this.chkExitCombatUponStop.Checked = true;
             this.chkExitCombatUponStop.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkExitCombatUponStop.Location = new System.Drawing.Point(168, 284);
+            this.chkExitCombatUponStop.Location = new System.Drawing.Point(168, 238);
             this.chkExitCombatUponStop.Name = "chkExitCombatUponStop";
             this.chkExitCombatUponStop.Size = new System.Drawing.Size(157, 17);
             this.chkExitCombatUponStop.TabIndex = 154;
@@ -4174,16 +4170,6 @@ namespace Grimoire.UI
             this.inputMsgClient.Click += new System.EventHandler(this.TextboxEnter);
             this.inputMsgClient.Leave += new System.EventHandler(this.TextboxLeave);
             // 
-            // chkChangeRoomTag
-            // 
-            this.chkChangeRoomTag.AutoSize = true;
-            this.chkChangeRoomTag.Location = new System.Drawing.Point(168, 238);
-            this.chkChangeRoomTag.Name = "chkChangeRoomTag";
-            this.chkChangeRoomTag.Size = new System.Drawing.Size(140, 21);
-            this.chkChangeRoomTag.TabIndex = 144;
-            this.chkChangeRoomTag.Text = "Anonymous room";
-            this.chkChangeRoomTag.CheckedChanged += new System.EventHandler(this.chkChangeRoomTag_CheckedChanged);
-            // 
             // grpAccessLevel
             // 
             this.grpAccessLevel.Controls.Add(this.btnSetMem);
@@ -4228,16 +4214,6 @@ namespace Grimoire.UI
             this.btnSetNonMem.TabIndex = 4;
             this.btnSetNonMem.Text = "Non-member";
             this.btnSetNonMem.Click += new System.EventHandler(this.btnSetHero_Click);
-            // 
-            // chkChangeChat
-            // 
-            this.chkChangeChat.AutoSize = true;
-            this.chkChangeChat.Location = new System.Drawing.Point(168, 261);
-            this.chkChangeChat.Name = "chkChangeChat";
-            this.chkChangeChat.Size = new System.Drawing.Size(136, 21);
-            this.chkChangeChat.TabIndex = 144;
-            this.chkChangeChat.Text = "Anonymous user";
-            this.chkChangeChat.CheckedChanged += new System.EventHandler(this.chkChangeChat_CheckedChanged);
             // 
             // grpAlignment
             // 
@@ -5084,8 +5060,6 @@ namespace Grimoire.UI
         public ThemeComboBox cbServers;
         public ThemeCheckBox chkRelog;
         public ThemeCheckBox chkGender;
-        public ThemeCheckBox chkChangeRoomTag;
-        public ThemeCheckBox chkChangeChat;
         public ThemeTextBox txtSearchCmd;
         public ThemeCheckBox chkPickup;
         public ThemeCheckBox chkPickupAcTag;

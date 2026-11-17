@@ -24,8 +24,6 @@ namespace Grimoire.Networking.Handlers
         {
             if (!message.RawContent.Contains("You joined "))
                 return;
-            if (OptionsManager.ChangeChat)
-                Flash.Call("ChangeName", "You");
             if (BotManager.Instance.CustomName != null)
                 BotManager.Instance.CustomName = BotManager.Instance.CustomName;
             if (BotManager.Instance.CustomGuild != null)

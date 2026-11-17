@@ -334,8 +334,6 @@ namespace Grimoire.UI
 
         public void triggerToggle()
         {
-            BotManager.Instance.chkChangeRoomTag.Checked = AppConfig.GetBool("botManager", "anonymousRoom");
-            BotManager.Instance.chkChangeChat.Checked = AppConfig.GetBool("botManager", "anonymousUser");
             BotManager.Instance.chkExitCombatUponStop.Checked = AppConfig.GetBool("botManager", "exitCombatUponStop");
             Travel.Instance.chkCustomHotkeys.Checked = AppConfig.GetBool("fastTravels", "hotkeys");
             Travel.Instance.chkCustomChatTrigger.Checked = AppConfig.GetBool("fastTravels", "chatTrigger");

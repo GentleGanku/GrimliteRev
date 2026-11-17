@@ -37,6 +37,10 @@ namespace Grimoire.Utils
                 foreach (KeyValuePair<string, string> pair in ReadPairs(path))
                 {
                     var place = ConfigKeyMap.Client(pair.Key);
+                    if (place.Section == null)
+                    {
+                        continue;
+                    }
                     AppConfig.Put(place.Section, place.Key, pair.Key == ConfigKeyMap.TravelsKey ? FastTravelList.FromText(pair.Value) : (object)pair.Value);
                 }
             });

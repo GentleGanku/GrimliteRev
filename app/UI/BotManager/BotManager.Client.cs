@@ -86,35 +86,6 @@ namespace Grimoire.UI
             AddCommand(cmd, (ModifierKeys & Keys.Control) == Keys.Control);
         }
 
-        private void chkChangeRoomTag_CheckedChanged(object sender, EventArgs e)
-        {
-            AppConfig.Set("botManager", "anonymousRoom", chkChangeRoomTag.Checked);
-            OptionsManager.HideRoom = chkChangeRoomTag.Checked;
-            if (OptionsManager.HideRoom)
-            {
-                OptionsManager.RoomNumber = World.RoomNumber;
-                Flash.Call("ChangeAreaName", AppConfig.GetString("botManager", "areaName") ?? "discord.io/aqwbots");
-            }
-            else
-            {
-                Flash.Call("ChangeAreaName", $"{Player.Map}-{OptionsManager.RoomNumber}");
-            }
-        }
-
-        private void chkChangeChat_CheckedChanged(object sender, EventArgs e)
-        {
-            AppConfig.Set("botManager", "anonymousUser", chkChangeChat.Checked);
-            OptionsManager.ChangeChat = chkChangeChat.Checked;
-            if (OptionsManager.ChangeChat)
-            {
-                Flash.Call("ChangeName", "You");
-            }
-            else
-            {
-                Flash.Call("ChangeName", Player.Username);
-            }
-        }
-
         private void btnSetJoinLevel_Click(object sender, EventArgs e)
         {
             OptionsManager.SetClientLevel();

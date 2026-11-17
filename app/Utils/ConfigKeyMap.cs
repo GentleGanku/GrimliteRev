@@ -34,9 +34,9 @@ namespace Grimoire.Utils
             { "customTravelTrigger", ("fastTravels", "chatTrigger") },
             { TravelsKey, (FastTravelList.Section, FastTravelList.Key) },
             { "exitCombatUponStop", ("botManager", "exitCombatUponStop") },
-            { "anonymousRoom", ("botManager", "anonymousRoom") },
-            { "anonymousUser", ("botManager", "anonymousUser") },
-            { "areaName", ("botManager", "areaName") },
+            { "anonymousRoom", (null, null) },
+            { "anonymousUser", (null, null) },
+            { "areaName", (null, null) },
             { "customCommandToggle", ("commandList", "customColours") }
         };
 
@@ -55,7 +55,8 @@ namespace Grimoire.Utils
         #region Methods
 
         /// <summary>
-        /// Where a BotClientConfig.cfg key goes in config.json.
+        /// Where a BotClientConfig.cfg key goes in config.json. Keys of removed options have no place (a null section)
+        /// and are skipped.
         /// </summary>
         public static (string Section, string Key) Client(string key)
         {
