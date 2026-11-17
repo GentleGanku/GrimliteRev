@@ -44,6 +44,16 @@ namespace Grimoire.Tools
 
         #region Properties
 
+        /// <summary>
+        /// Whether the bot's chat commands work. Camouflage turns them off, so every / line reaches the game as it
+        /// would in the official client.
+        /// </summary>
+        public static bool Enabled
+        {
+            get;
+            set;
+        } = true;
+
         private static IBotEngine Engine
         {
             get
@@ -64,6 +74,10 @@ namespace Grimoire.Tools
 
         public static async void ExecuteCommand(string text)
         {
+            if (!Enabled)
+            {
+                return;
+            }
             try
             {
                 string command = text.Contains(" ") ? text.Split(' ')[0] : text;
@@ -154,9 +168,14 @@ namespace Grimoire.Tools
         /// <summary>
         /// Whether <paramref name="text"/> (a chat line without its leading "/") starts with one of the bot's chat
         /// commands. The bridge stops such a line from also reaching the game, which would answer an unknown command.
+        /// While <see cref="Enabled"/> is off, no line is one.
         /// </summary>
         public static bool IsCommand(string text)
         {
+            if (!Enabled)
+            {
+                return false;
+            }
             string command = text.Split(' ')[0];
             return ChatCommands.Keys.Any(k => k.Equals(command, StringComparison.OrdinalIgnoreCase));
         }

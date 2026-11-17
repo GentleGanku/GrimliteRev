@@ -329,6 +329,7 @@ namespace Grimoire.UI
             nTray.Icon = enabled ? Resources.aeIcon : defaultTrayIcon;
             nTray.Text = enabled ? "" : "Grimlite Rev";
             Flash.Call("setBackgroundIndex", enabled ? -1 : 0);
+            ChatCommand.Enabled = !enabled;
             SetMenuVisible(!enabled);
         }
 
