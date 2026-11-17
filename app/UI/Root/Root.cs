@@ -63,6 +63,8 @@ namespace Grimoire.UI
 
         // Tracked separately because panel1.Visible reads false until the window is shown, and the constructor applies Camouflage before that.
         private bool menuVisible = true;
+        // Set by Ctrl+F12 while Camouflage is on, to show the menu and title until it's pressed again.
+        private bool _camouflageRevealed;
         // Set while serverCatch selects the saved server, so that selection doesn't log in.
         private bool _selectingServer;
 
@@ -320,17 +322,28 @@ namespace Grimoire.UI
         }
 
         // Camouflage makes the client look like the official Artix Games Launcher: no title, the launcher icon on the window
-        // and tray, the game's own backgrounds (-1 in the bridge's getBackgroundIndex and setBackgroundIndex), and no main menu.
-        // The menu holds Camouflage's own toggle, so Ctrl+F12 (OnAnyKeyDown) shows and hides it while Camouflage is on.
+        // and tray, the game's own backgrounds (-1 in the bridge's getBackgroundIndex and setBackgroundIndex), no bot chat
+        // commands and no main menu. The menu holds Camouflage's own toggle, so Ctrl+F12 (OnAnyKeyDown) shows and hides the
+        // menu and title together while Camouflage is on.
         public void ApplyCamouflage(bool enabled)
         {
-            this.Text = enabled ? "" : "Grimlite Rev";
             this.Icon = enabled ? Resources.aeIcon : defaultIcon;
             nTray.Icon = enabled ? Resources.aeIcon : defaultTrayIcon;
             nTray.Text = enabled ? "" : "Grimlite Rev";
             Flash.Call("setBackgroundIndex", enabled ? -1 : 0);
             ChatCommand.Enabled = !enabled;
-            SetMenuVisible(!enabled);
+            _camouflageRevealed = false;
+            UpdateCamouflageChrome();
+        }
+
+        /// <summary>
+        /// Shows the main menu and the window title unless Camouflage hides them; Ctrl+F12 shows them while it's on.
+        /// </summary>
+        private void UpdateCamouflageChrome()
+        {
+            bool shown = !camouflageToolStripMenuItem.Checked || _camouflageRevealed;
+            this.Text = shown ? "Grimlite Rev" : "";
+            SetMenuVisible(shown);
         }
 
         public void triggerToggle()
@@ -346,7 +359,7 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Ctrl+F12 shows and hides the menu while Camouflage is on. It comes through the app's keyboard hook, so it
+        /// Ctrl+F12 shows and hides the menu and the window title while Camouflage is on. It comes through the app's keyboard hook, so it
         /// works while the game screen has focus, and it avoids Ctrl+Shift, which Windows uses to switch keyboard
         /// layouts on many PCs.
         /// </summary>
@@ -354,7 +367,11 @@ namespace Grimoire.UI
         {
             if (key == Keys.F12 && (ModifierKeys & Keys.Control) == Keys.Control && camouflageToolStripMenuItem.Checked && Hotkeys.Instance.ApplicationContainsFocus())
             {
-                BeginInvoke((Action)(() => SetMenuVisible(!menuVisible)));
+                BeginInvoke((Action)(() =>
+                {
+                    _camouflageRevealed = !_camouflageRevealed;
+                    UpdateCamouflageChrome();
+                }));
             }
         }
 
