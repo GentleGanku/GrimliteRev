@@ -104,7 +104,7 @@ namespace Grimoire.UI
             ApplyCamouflage(camouflageToolStripMenuItem.Checked);
             triggerToggle();
             LoadSettings();
-            NewBadge.Attach(grimliteToolStripMenuItem, botToolStripMenuItem, managerToolStripMenuItem, settingsToolStripMenuItem, camouflageToolStripMenuItem, discordToolStripMenuItem, supportMeToolStripMenuItem);
+            NewBadge.Attach(grimliteToolStripMenuItem, botToolStripMenuItem, managerToolStripMenuItem, settingsToolStripMenuItem, camouflageToolStripMenuItem, moreToolStripMenuItem, discordToolStripMenuItem, supportMeToolStripMenuItem);
         }
 
         #endregion
@@ -343,9 +343,11 @@ namespace Grimoire.UI
         /// </summary>
         public void pingMonitorToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            rtbPing.Visible = !rtbPing.Visible;
-            SaveSetting("pingMonitor", rtbPing.Visible);
-            if (!rtbPing.Visible)
+            bool on = !pingMonitorToolStripMenuItem.Checked;
+            pingMonitorToolStripMenuItem.Checked = on;
+            rtbPing.Visible = on;
+            SaveSetting("pingMonitor", on);
+            if (!on)
             {
                 PingMonitor.Clear();
             }
@@ -353,7 +355,9 @@ namespace Grimoire.UI
 
         public void pingMonitorToggle()
         {
-            rtbPing.Visible = AppConfig.GetBool("settings", "pingMonitor");
+            bool on = AppConfig.GetBool("settings", "pingMonitor");
+            rtbPing.Visible = on;
+            pingMonitorToolStripMenuItem.Checked = on;
         }
 
         public void Root_MenuChanged()
@@ -525,8 +529,8 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Reads the Settings menu's saved choices: the Manipulation Options, FPS Limiter, automatic Quick Login,
-        /// Anti-AFK, Death Ads Hider, Game Background, Anonymous Mode and Private Mode.
+        /// Reads the Settings menu's saved choices: the Game Options, FPS Limiter, automatic Quick Login,
+        /// Anti-AFK, Hide Death Ads, Game Background, Anonymous Mode and Private Mode.
         /// Each option item's handler runs as it is checked, which hands it to <see cref="OptionsManager"/>.
         /// </summary>
         private void LoadSettings()
@@ -551,7 +555,7 @@ namespace Grimoire.UI
         /// <summary>
         /// Runs the Settings menu's startup choices once, when the game first reaches its login screen: FPS Limiter,
         /// then Quick Login to the saved server, picked from the server list loaded when the app opened
-        /// (<see cref="ServerDirectory"/>). The Manipulation Options are applied on every login instead
+        /// (<see cref="ServerDirectory"/>). The Game Options are applied on every login instead
         /// (<see cref="OptionsManager.ApplyOnLogin"/>).
         /// </summary>
         private async Task RunStartupSettings()
@@ -577,7 +581,7 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Saves a Manipulation Option to config.json's options section.
+        /// Saves a Game Option to config.json's options section.
         /// </summary>
         private static void SaveOption(string key, bool value)
         {
@@ -782,7 +786,7 @@ namespace Grimoire.UI
             OptionsManager.AntiAfk();
         }
 
-        // Death Ads Hider is applied on every login (HandlerLogin). Turning it on while logged in applies it at once; turning
+        // Hide Death Ads is applied on every login (HandlerLogin). Turning it on while logged in applies it at once; turning
         // it off leaves the game's own death ad setting to come back on the next login.
         private void deathAdsHiderToolStripMenuItem_Click(object sender, EventArgs e)
         {

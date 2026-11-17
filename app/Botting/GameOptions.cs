@@ -1,10 +1,10 @@
 namespace Grimoire.Botting
 {
     /// <summary>
-    /// One set of client options: the main menu's Settings > Manipulation Options, or a bot's options in Bot Manager.
+    /// One set of client options: the main menu's Settings > Game Options, or a bot's options in Bot Manager.
     /// <see cref="OptionsManager.Refresh"/> combines the two into what the client uses.
     /// </summary>
-    public class ManipulationOptions
+    public class GameOptions
     {
         #region Properties
 

@@ -57,20 +57,20 @@ namespace Grimoire.Botting
         }
 
         /// <summary>
-        /// The options set in the main menu's Settings > Manipulation Options. They apply while no bot runs.
+        /// The options set in the main menu's Settings > Game Options. They apply while no bot runs.
         /// </summary>
-        public static ManipulationOptions MenuOptions
+        public static GameOptions MenuOptions
         {
             get;
-        } = new ManipulationOptions();
+        } = new GameOptions();
 
         /// <summary>
         /// The options set in Bot Manager. They apply only while a bot runs.
         /// </summary>
-        public static ManipulationOptions BotOptions
+        public static GameOptions BotOptions
         {
             get;
-        } = new ManipulationOptions();
+        } = new GameOptions();
 
         public static bool ProvokeMonsters
         {
@@ -240,13 +240,13 @@ namespace Grimoire.Botting
         }
 
         /// <summary>
-        /// Sets the options the client uses: Bot Manager's while a bot runs, the main menu's Manipulation Options
+        /// Sets the options the client uses: Bot Manager's while a bot runs, the main menu's Game Options
         /// otherwise. Starting a bot switches from the menu's set to the bot's, and stopping it switches back. Only a
         /// value that changes is sent to the game, and the options loop starts when something needs it.
         /// </summary>
         public static void Refresh()
         {
-            ManipulationOptions active = _botActive ? BotOptions : MenuOptions;
+            GameOptions active = _botActive ? BotOptions : MenuOptions;
             if (active.InfiniteRange != InfiniteRange)
             {
                 InfiniteRange = active.InfiniteRange;

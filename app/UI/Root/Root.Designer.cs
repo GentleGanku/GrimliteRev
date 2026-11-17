@@ -74,6 +74,7 @@ namespace Grimoire.UI
             this.backgroundMountainsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.deathAdsHiderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.antiAfkToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.moreToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.discordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.supportMeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.GamePanel = new ThemePanel();
@@ -203,10 +204,9 @@ namespace Grimoire.UI
             this.toolsToolStripMenuItem,
             this.packetsToolStripMenuItem,
             this.bankToolStripMenuItem,
-            this.pluginsStrip,
             this.settingsToolStripMenuItem,
-            this.discordToolStripMenuItem,
-            this.supportMeToolStripMenuItem});
+            this.pluginsStrip,
+            this.moreToolStripMenuItem});
             this.MenuStrip1.Location = new System.Drawing.Point(0, 0);
             this.MenuStrip1.Name = "MenuStrip1";
             this.MenuStrip1.Padding = new System.Windows.Forms.Padding(2, 2, 0, 2);
@@ -411,10 +411,13 @@ namespace Grimoire.UI
             this.enemyMagnetToolStripMenuItem,
             this.lagKillerToolStripMenuItem,
             this.skipCutscenesToolStripMenuItem,
-            this.walkSpeedToolStripMenuItem});
+            this.walkSpeedToolStripMenuItem,
+            this.antiAfkToolStripMenuItem,
+            this.deathAdsHiderToolStripMenuItem,
+            this.anonymousModeToolStripMenuItem});
             this.optionsToolStripMenuItem.Name = "optionsToolStripMenuItem";
             this.optionsToolStripMenuItem.Size = new System.Drawing.Size(187, 22);
-            this.optionsToolStripMenuItem.Text = "Manipulation Options";
+            this.optionsToolStripMenuItem.Text = "Game Options";
             // 
             // infRangeToolStripMenuItem
             // 
@@ -491,15 +494,12 @@ namespace Grimoire.UI
             // settingsToolStripMenuItem
             //
             this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.camouflageToolStripMenuItem,
-            this.anonymousModeToolStripMenuItem,
-            this.privateModeToolStripMenuItem,
             this.backgroundToolStripMenuItem,
+            this.camouflageToolStripMenuItem,
+            this.privateModeToolStripMenuItem,
             this.pingMonitorToolStripMenuItem,
             this.loginToolStripMenuItem,
             this.FPSToolStripMenuItem,
-            this.antiAfkToolStripMenuItem,
-            this.deathAdsHiderToolStripMenuItem,
             this.optionsToolStripMenuItem});
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             this.settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
@@ -518,7 +518,7 @@ namespace Grimoire.UI
             this.deathAdsHiderToolStripMenuItem.CheckOnClick = true;
             this.deathAdsHiderToolStripMenuItem.Name = "deathAdsHiderToolStripMenuItem";
             this.deathAdsHiderToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.deathAdsHiderToolStripMenuItem.Text = "Death Ads Hider";
+            this.deathAdsHiderToolStripMenuItem.Text = "Hide Death Ads";
             this.deathAdsHiderToolStripMenuItem.Click += new System.EventHandler(this.deathAdsHiderToolStripMenuItem_Click);
             // 
             // backgroundToolStripMenuItem
@@ -575,19 +575,28 @@ namespace Grimoire.UI
             this.camouflageToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.camouflageToolStripMenuItem.Text = "Camouflage";
             this.camouflageToolStripMenuItem.Click += new System.EventHandler(this.camouflageToolStripMenuItem_Click);
+            // 
+            // moreToolStripMenuItem
+            // 
+            this.moreToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.discordToolStripMenuItem,
+            this.supportMeToolStripMenuItem});
+            this.moreToolStripMenuItem.Name = "moreToolStripMenuItem";
+            this.moreToolStripMenuItem.Size = new System.Drawing.Size(47, 20);
+            this.moreToolStripMenuItem.Text = "More";
             //
             // discordToolStripMenuItem
             //
             this.discordToolStripMenuItem.Name = "discordToolStripMenuItem";
-            this.discordToolStripMenuItem.Size = new System.Drawing.Size(59, 20);
-            this.discordToolStripMenuItem.Text = "Discord";
+            this.discordToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.discordToolStripMenuItem.Text = "Discord Community";
             this.discordToolStripMenuItem.Click += new System.EventHandler(this.discordToolStripMenuItem_Click);
             //
             // supportMeToolStripMenuItem
             //
             this.supportMeToolStripMenuItem.Name = "supportMeToolStripMenuItem";
-            this.supportMeToolStripMenuItem.Size = new System.Drawing.Size(80, 20);
-            this.supportMeToolStripMenuItem.Text = "Support Me!";
+            this.supportMeToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.supportMeToolStripMenuItem.Text = "Support with Ko-fi";
             this.supportMeToolStripMenuItem.Click += new System.EventHandler(this.supportMeToolStripMenuItem_Click);
             // 
             // GamePanel
@@ -681,6 +690,7 @@ namespace Grimoire.UI
         private ToolStripMenuItem snifferToolStripMenuItem;
         private ToolStripMenuItem spammerToolStripMenuItem;
         private ToolStripMenuItem tampererToolStripMenuItem;
+        public ToolStripMenuItem moreToolStripMenuItem;
         private ToolStripMenuItem discordToolStripMenuItem;
         private ToolStripMenuItem supportMeToolStripMenuItem;
         private ToolStripMenuItem walkSpeedToolStripMenuItem;
