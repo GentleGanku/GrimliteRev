@@ -583,6 +583,7 @@
             Client.hookChat();
             Client.reportLoginScreen();
             ServerPings.update();
+            AntiAfk.update();
         }
 
         private function onGameAdded(e:Event):void

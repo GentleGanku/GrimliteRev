@@ -2,6 +2,7 @@
 {
     import flash.external.ExternalInterface;
     import grimoire.game.Anonymous;
+    import grimoire.game.AntiAfk;
     import grimoire.game.Aura;
     import grimoire.game.Bank;
     import grimoire.game.Client;
@@ -202,6 +203,7 @@
             this.addCallback("shiftBackgrounds", Client.shiftBackgrounds);
             this.addCallback("setBackgroundIndex", Client.setBackgroundIndex);
             this.addCallback("setAnonymousMode", Anonymous.setMode);
+            this.addCallback("setAntiAfk", AntiAfk.setEnabled);
 
             // Bank
             this.addCallback("UsedBankSlots", Bank.usedBankSlots);
