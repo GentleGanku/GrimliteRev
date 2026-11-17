@@ -66,6 +66,10 @@ namespace Grimoire.UI
             this.pluginsStrip = new System.Windows.Forms.ToolStripMenuItem();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.camouflageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.backgroundToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.backgroundOfficialToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.backgroundFabledForestToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.backgroundMountainsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.deathAdsHiderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.antiAfkToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.discordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -486,6 +490,7 @@ namespace Grimoire.UI
             //
             this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.camouflageToolStripMenuItem,
+            this.backgroundToolStripMenuItem,
             this.pingMonitorToolStripMenuItem,
             this.loginToolStripMenuItem,
             this.FPSToolStripMenuItem,
@@ -511,6 +516,37 @@ namespace Grimoire.UI
             this.deathAdsHiderToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.deathAdsHiderToolStripMenuItem.Text = "Death Ads Hider";
             this.deathAdsHiderToolStripMenuItem.Click += new System.EventHandler(this.deathAdsHiderToolStripMenuItem_Click);
+            // 
+            // backgroundToolStripMenuItem
+            // 
+            this.backgroundToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.backgroundOfficialToolStripMenuItem,
+            this.backgroundFabledForestToolStripMenuItem,
+            this.backgroundMountainsToolStripMenuItem});
+            this.backgroundToolStripMenuItem.Name = "backgroundToolStripMenuItem";
+            this.backgroundToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.backgroundToolStripMenuItem.Text = "Game Background";
+            // 
+            // backgroundOfficialToolStripMenuItem
+            // 
+            this.backgroundOfficialToolStripMenuItem.Name = "backgroundOfficialToolStripMenuItem";
+            this.backgroundOfficialToolStripMenuItem.Size = new System.Drawing.Size(200, 22);
+            this.backgroundOfficialToolStripMenuItem.Text = "Official Default";
+            this.backgroundOfficialToolStripMenuItem.Click += new System.EventHandler(this.backgroundToolStripMenuItem_Click);
+            // 
+            // backgroundFabledForestToolStripMenuItem
+            // 
+            this.backgroundFabledForestToolStripMenuItem.Name = "backgroundFabledForestToolStripMenuItem";
+            this.backgroundFabledForestToolStripMenuItem.Size = new System.Drawing.Size(200, 22);
+            this.backgroundFabledForestToolStripMenuItem.Text = "Fabled Forest";
+            this.backgroundFabledForestToolStripMenuItem.Click += new System.EventHandler(this.backgroundToolStripMenuItem_Click);
+            // 
+            // backgroundMountainsToolStripMenuItem
+            // 
+            this.backgroundMountainsToolStripMenuItem.Name = "backgroundMountainsToolStripMenuItem";
+            this.backgroundMountainsToolStripMenuItem.Size = new System.Drawing.Size(200, 22);
+            this.backgroundMountainsToolStripMenuItem.Text = "Mountains in the North";
+            this.backgroundMountainsToolStripMenuItem.Click += new System.EventHandler(this.backgroundToolStripMenuItem_Click);
             //
             // camouflageToolStripMenuItem
             //
@@ -592,6 +628,10 @@ namespace Grimoire.UI
         public ToolStripMenuItem pluginsStrip;
         public ToolStripMenuItem settingsToolStripMenuItem;
         public ToolStripMenuItem camouflageToolStripMenuItem;
+        public ToolStripMenuItem backgroundToolStripMenuItem;
+        public ToolStripMenuItem backgroundOfficialToolStripMenuItem;
+        public ToolStripMenuItem backgroundFabledForestToolStripMenuItem;
+        public ToolStripMenuItem backgroundMountainsToolStripMenuItem;
         public ToolStripMenuItem deathAdsHiderToolStripMenuItem;
         public ToolStripMenuItem antiAfkToolStripMenuItem;
         private NotifyIcon nTray;

@@ -143,6 +143,37 @@ namespace Grimoire.UI
         }
 
         /// <summary>
+        /// The background the bridge shows on the Log-in, Server Selection and Loading screens: -1 is the game's own
+        /// (Official Default), 0 Fabled Forest and 1 Mountains in the North. Camouflage always uses the game's own.
+        /// </summary>
+        public int BackgroundIndex
+        {
+            get
+            {
+                return camouflageToolStripMenuItem.Checked ? -1 : ChosenBackground;
+            }
+        }
+
+        // The Game Background choice saved in Settings, kept to the backgrounds the bridge has.
+        private int ChosenBackground
+        {
+            get
+            {
+                int index = AppConfig.GetInt("settings", "background", 1);
+                return index >= -1 && index < BackgroundItems.Length - 1 ? index : 1;
+            }
+        }
+
+        // The Game Background items in index order, starting at -1 (Official Default).
+        private ToolStripMenuItem[] BackgroundItems
+        {
+            get
+            {
+                return new[] { backgroundOfficialToolStripMenuItem, backgroundFabledForestToolStripMenuItem, backgroundMountainsToolStripMenuItem };
+            }
+        }
+
+        /// <summary>
         /// Adds the minimize box, system menu and sizing border to the window style (WS_MINIMIZEBOX 0x20000, WS_SYSMENU
         /// 0x80000, WS_SIZEBOX 0x40000).
         /// </summary>
@@ -333,7 +364,7 @@ namespace Grimoire.UI
             this.Icon = enabled ? Resources.aeIcon : defaultIcon;
             nTray.Icon = enabled ? Resources.aeIcon : defaultTrayIcon;
             nTray.Text = enabled ? "" : "Grimlite Rev";
-            Flash.Call("setBackgroundIndex", enabled ? -1 : 0);
+            Flash.Call("setBackgroundIndex", BackgroundIndex);
             ChatCommand.Enabled = !enabled;
             _camouflageRevealed = false;
             UpdateCamouflageChrome();
@@ -459,7 +490,7 @@ namespace Grimoire.UI
 
         /// <summary>
         /// Reads the Settings menu's saved choices: the Manipulation Options, FPS Limiter, automatic Quick Login,
-        /// Anti-AFK and Death Ads Hider.
+        /// Anti-AFK, Death Ads Hider and Game Background.
         /// Each option item's handler runs as it is checked, which hands it to <see cref="OptionsManager"/>.
         /// </summary>
         private void LoadSettings()
@@ -476,6 +507,7 @@ namespace Grimoire.UI
             antiAfkToolStripMenuItem.Checked = AppConfig.GetBool("settings", "antiAfk");
             OptionsManager._antiAfk = antiAfkToolStripMenuItem.Checked;
             deathAdsHiderToolStripMenuItem.Checked = AppConfig.GetBool("settings", "deathAdsHider");
+            CheckBackground(ChosenBackground);
         }
 
         /// <summary>
@@ -718,6 +750,26 @@ namespace Grimoire.UI
             if (deathAdsHiderToolStripMenuItem.Checked && Player.IsLoggedIn)
             {
                 OptionsManager.DisableDeathAds();
+            }
+        }
+
+        /// <summary>
+        /// Saves the Game Background picked in Settings and shows it at once. While Camouflage is on, the game's own
+        /// background stays until Camouflage is turned off.
+        /// </summary>
+        private void backgroundToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int index = Array.IndexOf(BackgroundItems, sender) - 1;
+            SaveSetting("background", index);
+            CheckBackground(index);
+            Flash.Call("setBackgroundIndex", BackgroundIndex);
+        }
+
+        private void CheckBackground(int index)
+        {
+            for (int i = 0; i < BackgroundItems.Length; i++)
+            {
+                BackgroundItems[i].Checked = i - 1 == index;
             }
         }
 
