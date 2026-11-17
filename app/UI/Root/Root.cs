@@ -472,6 +472,7 @@ namespace Grimoire.UI
             KeyboardHook.Instance.AnyKeyDown += OnAnyKeyDown;
             Directory.CreateDirectory(PluginsPath);
             PreloadedPlugins.LoadRange(Directory.GetFiles(PluginsPath));
+            LauncherIdentity.Apply();
             InitializeGame();
             Proxy.InitializeProxyHandlers();
             Task.Factory.StartNew(Proxy.Instance.ClientExecute, TaskCreationOptions.LongRunning);
