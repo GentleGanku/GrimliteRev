@@ -25,6 +25,40 @@ namespace Grimoire.UI
         }
 
         /// <summary>
+        /// A message box that answers itself with <paramref name="timeoutResult"/> after <paramref name="seconds"/>.
+        /// The seconds left count down in its title, as "Caption (10)".
+        /// </summary>
+        public static DialogResult ShowTimed(string message, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, int seconds, DialogResult timeoutResult)
+        {
+            using (Form owner = NewOwner())
+            using (ThemeDialogMessageBox box = new ThemeDialogMessageBox
+            {
+                Message = message,
+                Text = $"{caption} ({seconds})",
+                DialogButtons = buttons,
+                Icon = icon,
+                ClientSize = new System.Drawing.Size(357, 127)
+            })
+            using (Timer countdown = new Timer { Interval = 1000 })
+            {
+                int left = seconds;
+                countdown.Tick += (sender, e) =>
+                {
+                    left--;
+                    if (left > 0)
+                    {
+                        box.Text = $"{caption} ({left})";
+                        return;
+                    }
+                    countdown.Stop();
+                    box.DialogResult = timeoutResult;
+                };
+                box.Shown += (sender, e) => countdown.Start();
+                return box.ShowDialog(owner);
+            }
+        }
+
+        /// <summary>
         /// A plain Windows message box, for the few places that have always used one.
         /// </summary>
         public static DialogResult ShowSystem(string message)

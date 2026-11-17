@@ -65,6 +65,8 @@ namespace Grimoire.UI
         private bool menuVisible = true;
         // Set by Ctrl+F12 while Camouflage is on, to show the menu and title until it's pressed again.
         private bool _camouflageRevealed;
+        // The last state that wasn't minimized, to tell when the window goes into or out of maximized.
+        private FormWindowState _lastWindowState = FormWindowState.Normal;
         // Set while serverCatch selects the saved server, so that selection doesn't log in.
         private bool _selectingServer;
 
@@ -91,6 +93,7 @@ namespace Grimoire.UI
             defaultIcon = Icon;
             defaultTrayIcon = nTray.Icon;
             camouflageToolStripMenuItem.Checked = AppConfig.GetBool("settings", "camouflage");
+            Resize += Root_Resize;
             ApplyCamouflage(camouflageToolStripMenuItem.Checked);
             triggerToggle();
             LoadSettings();
@@ -297,9 +300,9 @@ namespace Grimoire.UI
 
         /// <summary>
         /// Shows or hides the menu bar. A normal window grows or shrinks by the menu's height so the game keeps its
-        /// size; a maximized one keeps its size.
+        /// size; a maximized one keeps its size, and so does any window when <paramref name="keepWindowSize"/> is set.
         /// </summary>
-        public void SetMenuVisible(bool visible)
+        public void SetMenuVisible(bool visible, bool keepWindowSize = false)
         {
             if (menuVisible == visible)
             {
@@ -309,7 +312,7 @@ namespace Grimoire.UI
             int menuHeight = panel1.Height;
             panel1.Visible = visible;
             GamePanel.Dock = visible ? DockStyle.None : DockStyle.Fill;
-            if (WindowState == FormWindowState.Normal)
+            if (WindowState == FormWindowState.Normal && !keepWindowSize)
             {
                 ClientSize = new Size(ClientSize.Width, ClientSize.Height + (visible ? menuHeight : -menuHeight));
             }
@@ -337,13 +340,32 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Shows the main menu and the window title unless Camouflage hides them; Ctrl+F12 shows them while it's on.
+        /// Shows the main menu and the window title unless Camouflage hides them. While it's on, Ctrl+F12 shows them,
+        /// and so does a maximized window until it's restored.
         /// </summary>
-        private void UpdateCamouflageChrome()
+        private void UpdateCamouflageChrome(bool keepWindowSize = false)
         {
-            bool shown = !camouflageToolStripMenuItem.Checked || _camouflageRevealed;
+            bool shown = !camouflageToolStripMenuItem.Checked || _camouflageRevealed || WindowState == FormWindowState.Maximized;
             this.Text = shown ? "Grimlite Rev" : "";
-            SetMenuVisible(shown);
+            SetMenuVisible(shown, keepWindowSize);
+        }
+
+        /// <summary>
+        /// Going into or out of maximized shows or hides Camouflage's menu and title. The window keeps its size: a
+        /// restored window gets back the size it had before, which already left out the menu.
+        /// </summary>
+        private void Root_Resize(object sender, EventArgs e)
+        {
+            if (WindowState == FormWindowState.Minimized)
+            {
+                return;
+            }
+            bool wasMaximized = _lastWindowState == FormWindowState.Maximized;
+            _lastWindowState = WindowState;
+            if (wasMaximized != (WindowState == FormWindowState.Maximized) && camouflageToolStripMenuItem.Checked)
+            {
+                UpdateCamouflageChrome(keepWindowSize: true);
+            }
         }
 
         public void triggerToggle()
@@ -897,13 +919,28 @@ namespace Grimoire.UI
             QuickLogin().Forget("logging in with Quick Login");
         }
 
+        /// <summary>
+        /// Turning Camouflage on hides the menu straight away and asks whether to keep it, so a menu you can't find
+        /// again never sticks: without a Yes within 10 seconds it turns back off. It is saved only once kept.
+        /// </summary>
         private void camouflageToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            AppConfig.Set("settings", "camouflage", camouflageToolStripMenuItem.Checked);
-            ApplyCamouflage(camouflageToolStripMenuItem.Checked);
-            if (camouflageToolStripMenuItem.Checked)
+            bool enabled = camouflageToolStripMenuItem.Checked;
+            ApplyCamouflage(enabled);
+            if (enabled)
             {
-                Dialogs.Show("The main menu is now hidden. Press Ctrl+F12 to show or hide it while Camouflage is on. To turn Camouflage off, show the menu and uncheck Settings > Camouflage.", "Camouflage", MessageBoxIcon.Information);
+                DialogResult keep = Dialogs.ShowTimed("Keep Camouflage on? It hides Grimlite Rev's main menu and window title. Without a Yes, it turns back off when the countdown ends.", "Keep Camouflage?", MessageBoxButtons.YesNo, MessageBoxIcon.Question, 10, DialogResult.No);
+                if (keep != DialogResult.Yes)
+                {
+                    camouflageToolStripMenuItem.Checked = false;
+                    ApplyCamouflage(false);
+                    return;
+                }
+            }
+            AppConfig.Set("settings", "camouflage", enabled);
+            if (enabled)
+            {
+                Dialogs.Show("Camouflage is on. Press Ctrl+F12 to show or hide the main menu and window title. To turn Camouflage off, show the menu and uncheck Settings > Camouflage.", "Camouflage", MessageBoxIcon.Information);
             }
         }
 
