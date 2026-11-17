@@ -75,7 +75,7 @@ namespace Grimoire.Networking.Handlers
             }
             if (Travel.Instance.chkCustomChatTrigger.Checked)
             {
-                Flash.Call("LoadTravelTriggers", BotClientConfig.Instance.GetValue<string>("customTravels"));
+                Flash.Call("LoadTravelTriggers", FastTravelList.Read());
             }
         }
 

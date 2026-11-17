@@ -213,8 +213,8 @@ namespace Grimoire.UI
             cbLists.SelectedIndex = 0;
             _statementCommands = JsonConvert.DeserializeObject<List<StatementCommand>>(Resources.statementcmds, _serializerSettings);
             _defaultControlText = JsonConvert.DeserializeObject<Dictionary<string, string>>(Resources.defaulttext, _serializerSettings);
-            string font = Config.Instance.GetValue<string>("font");
-            lstCommands.ItemHeight = int.Parse(Config.Instance.GetValue<string>("CommandsSize") ?? "60");
+            string font = AppConfig.GetString("appearance", "font");
+            lstCommands.ItemHeight = AppConfig.GetInt("commandList", "rowHeight", 60);
             lstCommands.Font = new Font(font, lstCommands.ItemHeight / 4 - (float)6.5, FontStyle.Regular, GraphicsUnit.Point, 0);
             lstCommands.ItemHeight = lstCommands.ItemHeight / 4;
             if (font != null)
@@ -467,7 +467,7 @@ namespace Grimoire.UI
         {
             if (e.TabPage == tabBots)
             {
-                this.txtSaved.Text = Config.Instance.GetValue<string>("botsDirectory") ?? Path.Combine(Application.StartupPath, "Bots");
+                this.txtSaved.Text = AppConfig.GetString("botManager", "botsDirectory") ?? Path.Combine(Application.StartupPath, "Bots");
                 UpdateTree();
             }
             else if (e.TabPage == tabMisc)

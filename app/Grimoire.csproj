@@ -267,9 +267,7 @@
     <Compile Include="Botting\Commands\ItemType.cs" />
     <Compile Include="Botting\Bot.cs" />
     <Compile Include="Botting\BotUtilities.cs" />
-    <Compile Include="Botting\BotClientConfig.cs" />
     <Compile Include="Botting\BotFileBinder.cs" />
-    <Compile Include="Botting\Config.cs" />
     <Compile Include="Botting\Configuration.cs" />
     <Compile Include="Botting\CosmeticEquipment.cs" />
     <Compile Include="Botting\EquipType.cs" />
@@ -539,7 +537,9 @@
     <Compile Include="Utils\TextUtils.cs" />
     <Compile Include="Utils\AppConfig.cs" />
     <Compile Include="Utils\ConfigKeyMap.cs" />
-    <Compile Include="Utils\ConfigValue.cs" />
+    <Compile Include="Utils\FastTravelList.cs" />
+    <Compile Include="Utils\JsonFile.cs" />
+    <Compile Include="Utils\ShortcutStore.cs" />
     <Compile Include="Utils\LegacyConfigImport.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

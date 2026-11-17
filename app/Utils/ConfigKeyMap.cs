@@ -1,15 +1,13 @@
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Grimoire.Utils
 {
     /// <summary>
-    /// Maps the key names the code and older .cfg files use to their place in config.json. BotClientConfig's keys
-    /// were the client's settings, options and fast travels; Config's were the command list's colours and the fonts.
-    /// A key with no entry goes to the store's fallback section under its own name, so plugins that keep their own
-    /// keys still work.
+    /// Maps the keys of the older .cfg files to their place in config.json, for the one-time import.
+    /// BotClientConfig.cfg held the client's settings, options and fast travels; config.cfg held the command list's
+    /// colours, the fonts and the bots folder. A key with no entry goes to the file's fallback section under its own
+    /// name, so values plugins kept there survive.
     /// </summary>
     public static class ConfigKeyMap
     {
@@ -34,7 +32,7 @@ namespace Grimoire.Utils
             { "optFastWalk", ("options", "fastWalk") },
             { "customTravelHotkeys", ("fastTravels", "hotkeys") },
             { "customTravelTrigger", ("fastTravels", "chatTrigger") },
-            { TravelsKey, ("fastTravels", "travels") },
+            { TravelsKey, (FastTravelList.Section, FastTravelList.Key) },
             { "exitCombatUponStop", ("botManager", "exitCombatUponStop") },
             { "anonymousRoom", ("botManager", "anonymousRoom") },
             { "anonymousUser", ("botManager", "anonymousUser") },
@@ -52,14 +50,12 @@ namespace Grimoire.Utils
             { "lstCommandsFontSize", ("commandList", "rowHeight") }
         };
 
-        private static readonly string[] TravelFields = { "name", "map", "cell", "pad" };
-
         #endregion
 
         #region Methods
 
         /// <summary>
-        /// Where a BotClientConfig key lives in config.json.
+        /// Where a BotClientConfig.cfg key goes in config.json.
         /// </summary>
         public static (string Section, string Key) Client(string key)
         {
@@ -67,7 +63,7 @@ namespace Grimoire.Utils
         }
 
         /// <summary>
-        /// Where a Config key lives: command colours ("VariableColor") and centring ("LabelCentered") go in
+        /// Where a config.cfg key goes: command colours ("VariableColor") and centring ("LabelCentered") go in
         /// commandList's colours and centred objects, named by command.
         /// </summary>
         public static (string Section, string Key) Display(string key)
@@ -85,39 +81,6 @@ namespace Grimoire.Utils
                 return ("commandList.centred", key.Substring(0, key.Length - "Centered".Length));
             }
             return ("commandList", key);
-        }
-
-        /// <summary>
-        /// Turns the stored travels list into the old "name`map`cell`pad|..." text that Fast Travels and the bridge's
-        /// LoadTravelTriggers read.
-        /// </summary>
-        public static string TravelsToText(JToken token)
-        {
-            if (token is JArray travels)
-            {
-                return string.Join("|", travels.OfType<JObject>().Select(travel => string.Join("`", TravelFields.Select(field => (string)travel[field] ?? ""))));
-            }
-            return token?.Type == JTokenType.String ? (string)token : null;
-        }
-
-        public static JArray TravelsFromText(string text)
-        {
-            JArray travels = new JArray();
-            if (string.IsNullOrEmpty(text))
-            {
-                return travels;
-            }
-            foreach (string entry in text.Split('|'))
-            {
-                string[] parts = entry.Split('`');
-                JObject travel = new JObject();
-                for (int i = 0; i < TravelFields.Length; i++)
-                {
-                    travel[TravelFields[i]] = i < parts.Length ? parts[i] : "";
-                }
-                travels.Add(travel);
-            }
-            return travels;
         }
 
         #endregion

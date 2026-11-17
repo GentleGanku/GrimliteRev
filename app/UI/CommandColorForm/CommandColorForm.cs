@@ -25,8 +25,9 @@ namespace Grimoire.UI
         {
             if (colorDialog1.ShowDialog() == DialogResult.OK)
             {
-                string x = comboBox1.SelectedItem.ToString().Replace("Cmd", "") + "Color";
-                Config.Instance.SetValue(x, colorDialog1.Color.ToArgb().ToString("X"));
+                string command = comboBox1.SelectedItem.ToString().Replace("Cmd", "");
+                string x = command + "Color";
+                AppConfig.Set("commandList.colours", command, colorDialog1.Color.ToArgb().ToString("X"));
                 Dictionary<string, Color> allColors = BotManager.Instance.CurrentColors;
                 if (allColors.ContainsKey(x))
                 {
@@ -52,59 +53,18 @@ namespace Grimoire.UI
                 var i = t.ToString().Split('.');
                 comboBox1.Items.Add(i[i.Count() - 1]);
             }
-            string font = Config.Instance.GetValue<string>("font");
+            string font = AppConfig.GetString("appearance", "font");
             if (font != null)
             {
                 this.Font = new Font(font, 8.25f, FontStyle.Regular, GraphicsUnit.Point, 0);
             }
-            trackBar1.Value = int.Parse(Config.Instance.GetValue<string>("lstCommandsFontSize") ?? "60");
+            trackBar1.Value = AppConfig.GetInt("commandList", "rowHeight", 60);
 
-        }
-
-        /// <summary>
-        /// Returns the saved color for <paramref name="ctr"/>, or the window text color when there is no valid saved
-        /// one.
-        /// </summary>
-        private int GetColor(Control ctr)
-        {
-            string ctrName = ctr.Name.ToString().Remove(0, 3);
-            string WindowText = SystemColors.WindowText.ToArgb().ToString("X");
-            try
-            {
-                return int.Parse(Config.Instance.GetValue<string>(ctrName) ?? WindowText, System.Globalization.NumberStyles.HexNumber);
-            }
-            catch
-            {
-            }
-            return int.Parse(SystemColors.WindowText.ToString());
-        }
-
-        /// <summary>
-        /// Returns the saved color for <paramref name="ctr"/>, or the window text color when there is no valid saved
-        /// one.
-        /// </summary>
-        private int GetColor(string ctr)
-        {
-            string WindowText = SystemColors.WindowText.ToArgb().ToString("X");
-            try
-            {
-                return int.Parse(Config.Instance.GetValue<string>(ctr) ?? WindowText, System.Globalization.NumberStyles.HexNumber);
-            }
-            catch
-            {
-            }
-            return int.Parse(SystemColors.WindowText.ToString());
-        }
-
-        private bool GetChecked(CheckBox ctr)
-        {
-            string ctrName = ctr.Name.ToString().Remove(0, 3);
-            return bool.Parse(Config.Instance.GetValue<string>(ctrName + "Centered") ?? "false");
         }
 
         private bool GetChecked(string ctr)
         {
-            return bool.Parse(Config.Instance.GetValue<string>(ctr + "Centered") ?? "false");
+            return AppConfig.GetBool("commandList.centred", ctr);
         }
 
         private void CommandColorForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -122,16 +82,16 @@ namespace Grimoire.UI
             switch (((CheckBox)sender).Name.Replace("chk", ""))
             {
                 case "Label":
-                    x = "LabelCentered";
+                    x = "Label";
                     break;
                 case "Kill":
-                    x = "KillCentered";
+                    x = "Kill";
                     break;
                 case "Index":
-                    x = "IndexCentered";
+                    x = "Index";
                     break;
             }
-            Config.Instance.SetValue(x, ((CheckBox)sender).Checked.ToString());
+            AppConfig.Set("commandList.centred", x, ((CheckBox)sender).Checked);
         }
 
         /// <summary>
@@ -168,8 +128,9 @@ namespace Grimoire.UI
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
-            string x = comboBox1.SelectedItem.ToString().Replace("Cmd", "") + "Centered";
-            Config.Instance.SetValue(x, ((CheckBox)sender).Checked.ToString());
+            string command = comboBox1.SelectedItem.ToString().Replace("Cmd", "");
+            string x = command + "Centered";
+            AppConfig.Set("commandList.centred", command, ((CheckBox)sender).Checked);
             Dictionary<string, bool> allCentered = BotManager.Instance.CurrentCentered;
             if (allCentered.ContainsKey(x))
             {
@@ -192,7 +153,7 @@ namespace Grimoire.UI
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            Config.Instance.SetValue("CommandsSize", trackBar1.Value.ToString());
+            AppConfig.Set("commandList", "rowHeight", trackBar1.Value);
         }
 
         /// <summary>
@@ -245,8 +206,7 @@ namespace Grimoire.UI
             {
                 var i = t.ToString().Split('.');
                 var item = i[i.Count() - 1];
-                string x = item.Replace("Cmd", "") + "Color";
-                Config.Instance.SetValue(x, Extensions.generatePastelHex(random, mixR, mixG, mixB));
+                AppConfig.Put("commandList.colours", item.Replace("Cmd", ""), Extensions.generatePastelHex(random, mixR, mixG, mixB));
             }
         }
 

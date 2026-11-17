@@ -48,14 +48,14 @@ namespace Grimoire.UI
 
         public Color GetColor(string name)
         {
-            return Color.FromArgb(int.Parse(Config.Instance.GetValue<string>(name + "Color") ?? "FFDCDCDC", System.Globalization.NumberStyles.HexNumber));
+            return Color.FromArgb(int.Parse(AppConfig.GetString("commandList.colours", name) ?? "FFDCDCDC", System.Globalization.NumberStyles.HexNumber));
         }
 
         public async void CustomCommandToggle(bool Type)
         {
             try
             {
-                if (BotClientConfig.Instance.GetValue<bool>("customCommandToggle"))
+                if (AppConfig.GetBool("commandList", "customColours"))
                 {
                     CustomCommandsEnabled = Type;
                 }
@@ -79,8 +79,8 @@ namespace Grimoire.UI
                 var selectedOption = Dialogs.Show("Would you like to save style and have it load on the next startup?", "Save?", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (selectedOption == DialogResult.Yes)
                 {
-                    Config.Instance.SetValue("font", fdlg.Font.FontFamily.Name.ToString());
-                    Config.Instance.SetValue("fontSize", fdlg.Font.Size.ToString());
+                    AppConfig.Set("appearance", "font", fdlg.Font.FontFamily.Name);
+                    AppConfig.Set("appearance", "fontSize", fdlg.Font.Size);
                 }
             }
         }
@@ -96,7 +96,7 @@ namespace Grimoire.UI
 
         private bool GetBoolCentered(string name)
         {
-            return bool.Parse(Config.Instance.GetValue<string>(name + "Centered") ?? "false");
+            return AppConfig.GetBool("commandList.centred", name);
         }
 
         private void lstCommands_DrawItem(object sender, DrawItemEventArgs e)

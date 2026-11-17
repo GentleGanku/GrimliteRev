@@ -20,8 +20,8 @@ namespace Grimoire.UI
         private const string XmlNodeTextAtt = "t";
         private const string XmlNodeTagAtt = "tg";
         private const string XmlNodeImageIndexAtt = "imageindex";
-        private readonly string font = Config.Instance.GetValue<string>("font");
-        private readonly float? fontSize = float.Parse(Config.Instance.GetValue<string>("fontSize") ?? "8.25", System.Globalization.CultureInfo.InvariantCulture.NumberFormat);
+        private readonly string font = AppConfig.GetString("appearance", "font");
+        private readonly float? fontSize = float.Parse(AppConfig.GetString("appearance", "fontSize") ?? "8.25", System.Globalization.CultureInfo.InvariantCulture.NumberFormat);
 
         #endregion
 

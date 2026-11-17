@@ -2,6 +2,7 @@ using Grimoire.Botting;
 using Grimoire.Botting.Commands.Item;
 using Grimoire.Botting.Commands.Misc;
 using Grimoire.Botting.Commands.Misc.Statements;
+using Grimoire.Utils;
 using System;
 using System.IO;
 using System.Linq;
@@ -68,7 +69,7 @@ namespace Grimoire.UI
             {
                 openFileDialog.Title = "Select bot to load";
                 openFileDialog.Filter = "Grimoire bots|*.gbot";
-                openFileDialog.InitialDirectory = Config.Instance.GetValue<string>("botsDirectory") ?? Path.Combine(Application.StartupPath, "Bots");
+                openFileDialog.InitialDirectory = AppConfig.GetString("botManager", "botsDirectory") ?? Path.Combine(Application.StartupPath, "Bots");
                 if (openFileDialog.ShowDialog() == DialogResult.OK)
                 {
                     AddCommand(new CmdLoadBot

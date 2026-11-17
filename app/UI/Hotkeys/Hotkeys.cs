@@ -4,7 +4,6 @@ using Grimoire.Game;
 using Grimoire.Game.Data;
 using Grimoire.Tools;
 using Grimoire.Utils;
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -198,7 +197,7 @@ namespace Grimoire.UI
 
         public void LoadHotkeys()
         {
-            Hotkey[] array = ReadShortcuts();
+            Hotkey[] array = ShortcutStore.Load();
             InstalledHotkeys.AddRange(array.Where(ResolveAction));
             foreach (Hotkey installedHotkey in InstalledHotkeys)
             {
@@ -305,8 +304,8 @@ namespace Grimoire.UI
 
         private void Hotkeys_Load(object sender, EventArgs e)
         {
-            string font = Config.Instance.GetValue<string>("font");
-            float? fontSize = float.Parse(Config.Instance.GetValue<string>("fontSize") ?? "8.25", System.Globalization.CultureInfo.InvariantCulture.NumberFormat);
+            string font = AppConfig.GetString("appearance", "font");
+            float? fontSize = float.Parse(AppConfig.GetString("appearance", "fontSize") ?? "8.25", System.Globalization.CultureInfo.InvariantCulture.NumberFormat);
             lstKeys.DisplayMember = "Text";
             cbActions.SelectedIndex = 0;
             cbKeys.SelectedIndex = 0;
@@ -382,7 +381,7 @@ namespace Grimoire.UI
                         if (result == DialogResult.OK)
                         {
                             int index = Root.Instance.toolStripComboBoxLoginServer.Items.Cast<object>().ToList().FindIndex(s => string.Equals((s as Server)?.Name, input.Trim(), StringComparison.OrdinalIgnoreCase));
-                            BotClientConfig.Instance.SetValue("serverIndex", ((index > -1) ? index.ToString() : "0"));
+                            AppConfig.Set("settings", "quickLoginServer", Math.Max(0, index));
                         }
                         else
                         {
@@ -404,30 +403,7 @@ namespace Grimoire.UI
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            AppConfig.SetEntry(LegacyConfigImport.ShortcutsEntry, JArray.FromObject(InstalledHotkeys, AppConfig.Serializer));
-        }
-
-        // The shortcuts are config.json's keyboardShortcuts list. One that can't be read is skipped rather than losing the rest.
-        private static Hotkey[] ReadShortcuts()
-        {
-            JArray stored = AppConfig.GetEntry(LegacyConfigImport.ShortcutsEntry) as JArray;
-            if (stored == null)
-            {
-                return new Hotkey[0];
-            }
-            List<Hotkey> shortcuts = new List<Hotkey>();
-            foreach (JToken item in stored)
-            {
-                try
-                {
-                    shortcuts.Add(item.ToObject<Hotkey>(AppConfig.Serializer));
-                }
-                catch (Exception ex)
-                {
-                    ErrorReporter.Log("reading a keyboard shortcut from config.json", ex);
-                }
-            }
-            return shortcuts.ToArray();
+            ShortcutStore.Save(InstalledHotkeys);
         }
 
         private void Hotkeys_FormClosing(object sender, FormClosingEventArgs e)

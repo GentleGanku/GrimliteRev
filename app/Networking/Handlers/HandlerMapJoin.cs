@@ -37,7 +37,7 @@ namespace Grimoire.Networking.Handlers
             try
             {
                 await Task.Delay(10);
-                Flash.Call("ChangeAreaName", BotClientConfig.Instance.GetValue<string>("areaName") ?? "discord.io/aqwbots");
+                Flash.Call("ChangeAreaName", AppConfig.GetString("botManager", "areaName") ?? "discord.io/aqwbots");
             }
             catch (Exception ex)
             {

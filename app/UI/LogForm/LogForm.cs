@@ -114,8 +114,8 @@ namespace Grimoire.UI
         private void LogForm_Load(object sender, EventArgs e)
         {
             FormClosing += LogForm_FormClosing;
-            string font = Config.Instance.GetValue<string>("font");
-            float? fontSize = float.Parse(Config.Instance.GetValue<string>("fontSize") ?? "8.25", System.Globalization.CultureInfo.InvariantCulture.NumberFormat);
+            string font = AppConfig.GetString("appearance", "font");
+            float? fontSize = float.Parse(AppConfig.GetString("appearance", "fontSize") ?? "8.25", System.Globalization.CultureInfo.InvariantCulture.NumberFormat);
             if (font != null && fontSize != null)
             {
                 this.Font = new Font(font, (float)fontSize, FontStyle.Regular, GraphicsUnit.Point, 0);

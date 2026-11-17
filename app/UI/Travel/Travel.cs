@@ -76,7 +76,7 @@ namespace Grimoire.UI
             {
                 travelNames.Clear();
             }
-            string tempTravels = BotClientConfig.Instance.GetValue<string>("customTravels");
+            string tempTravels = FastTravelList.Read();
             if (!string.IsNullOrEmpty(tempTravels))
             {
                 travels.AddRange(tempTravels.Split('|'));
@@ -444,10 +444,10 @@ namespace Grimoire.UI
             }
             else if (rBtnAdd.Checked)
             {
-                string loadedTravels = BotClientConfig.Instance.GetValue<string>("customTravels");
+                string loadedTravels = FastTravelList.Read();
                 string[] tempTravels = string.IsNullOrEmpty(loadedTravels) ? new string[0] : loadedTravels.Split('`');
                 string newTravels = loadedTravels + (tempTravels.Length > 1 ? "|" : "") + $"{txtCustomTravelName.Text}`{txtCustomMap.Text}`{txtCustomCell.Text}`{txtCustomPad.Text}";
-                BotClientConfig.Instance.SetValue("customTravels", newTravels);
+                FastTravelList.Write(newTravels);
                 scanCustomTravel();
                 cbCustomTravels.SelectedIndex = 0;
             }
@@ -458,7 +458,7 @@ namespace Grimoire.UI
                 {
                     travels.RemoveAt(targetedIndex);
                     string newTravels = string.Join("|", travels.ToArray());
-                    BotClientConfig.Instance.SetValue("customTravels", newTravels);
+                    FastTravelList.Write(newTravels);
                     scanCustomTravel();
                     cbCustomTravels.SelectedIndex = -1;
                 }
@@ -581,15 +581,15 @@ namespace Grimoire.UI
 
         private void chkCustomHotkeys_CheckedChanged(object sender, EventArgs e)
         {
-            BotClientConfig.Instance.SetValue("customTravelHotkeys", chkCustomHotkeys.Checked.ToString());
+            AppConfig.Set("fastTravels", "hotkeys", chkCustomHotkeys.Checked);
         }
 
         private void chkCustomChatTrigger_CheckedChanged(object sender, EventArgs e)
         {
-            BotClientConfig.Instance.SetValue("customTravelTrigger", chkCustomChatTrigger.Checked.ToString());
+            AppConfig.Set("fastTravels", "chatTrigger", chkCustomChatTrigger.Checked);
             if (chkCustomChatTrigger.Checked)
             {
-                Flash.Call("LoadTravelTriggers", BotClientConfig.Instance.GetValue<string>("customTravels"));
+                Flash.Call("LoadTravelTriggers", FastTravelList.Read());
             }
         }
 

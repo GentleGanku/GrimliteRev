@@ -80,7 +80,7 @@ namespace Grimoire.UI
                 using (OpenFileDialog openFileDialog = new OpenFileDialog())
                 {
                     openFileDialog.Title = "Load bot";
-                    openFileDialog.InitialDirectory = Config.Instance.GetValue<string>("botsDirectory") ?? Path.Combine(Application.StartupPath, "Bots");
+                    openFileDialog.InitialDirectory = AppConfig.GetString("botManager", "botsDirectory") ?? Path.Combine(Application.StartupPath, "Bots");
                     openFileDialog.Filter = "Grimoire bots|*.gbot";
                     openFileDialog.DefaultExt = ".gbot";
                     if (openFileDialog.ShowDialog() == DialogResult.OK && TryDeserializeLoadBot(File.ReadAllText(openFileDialog.FileName), out Configuration config))
@@ -327,7 +327,7 @@ namespace Grimoire.UI
                 using (SaveFileDialog saveFileDialog = new SaveFileDialog())
                 {
                     saveFileDialog.Title = "Save bot";
-                    saveFileDialog.InitialDirectory = Config.Instance.GetValue<string>("botsDirectory") ?? Path.Combine(Application.StartupPath, "Bots");
+                    saveFileDialog.InitialDirectory = AppConfig.GetString("botManager", "botsDirectory") ?? Path.Combine(Application.StartupPath, "Bots");
                     saveFileDialog.DefaultExt = ".gbot";
                     saveFileDialog.Filter = "Grimoire bots|*.gbot";
                     saveFileDialog.CheckFileExists = false;

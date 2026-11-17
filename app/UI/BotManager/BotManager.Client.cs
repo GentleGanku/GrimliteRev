@@ -3,6 +3,7 @@ using Grimoire.Botting.Commands.Misc;
 using Grimoire.Game;
 using Grimoire.Networking;
 using Grimoire.Tools;
+using Grimoire.Utils;
 using System;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -15,7 +16,7 @@ namespace Grimoire.UI
 
         public void chkExitCombatUponStop_Click(object sender, EventArgs e)
         {
-            BotClientConfig.Instance.SetValue("exitCombatUponStop", chkExitCombatUponStop.Checked.ToString());
+            AppConfig.Set("botManager", "exitCombatUponStop", chkExitCombatUponStop.Checked);
         }
 
         private void btnchangeName_Click(object sender, EventArgs e)
@@ -87,19 +88,19 @@ namespace Grimoire.UI
 
         private void chkAntiAfk_CheckedChanged(object sender, EventArgs e)
         {
-            BotClientConfig.Instance.SetValue("antiAFK", chkAntiAfk.Checked.ToString());
+            AppConfig.Set("settings", "antiAfk", chkAntiAfk.Checked);
             OptionsManager._antiAfk = chkAntiAfk.Checked;
             OptionsManager.AntiAfk();
         }
 
         private void chkChangeRoomTag_CheckedChanged(object sender, EventArgs e)
         {
-            BotClientConfig.Instance.SetValue("anonymousRoom", chkChangeRoomTag.Checked.ToString());
+            AppConfig.Set("botManager", "anonymousRoom", chkChangeRoomTag.Checked);
             OptionsManager.HideRoom = chkChangeRoomTag.Checked;
             if (OptionsManager.HideRoom)
             {
                 OptionsManager.RoomNumber = World.RoomNumber;
-                Flash.Call("ChangeAreaName", BotClientConfig.Instance.GetValue<string>("areaName") ?? "discord.io/aqwbots");
+                Flash.Call("ChangeAreaName", AppConfig.GetString("botManager", "areaName") ?? "discord.io/aqwbots");
             }
             else
             {
@@ -109,7 +110,7 @@ namespace Grimoire.UI
 
         private void chkChangeChat_CheckedChanged(object sender, EventArgs e)
         {
-            BotClientConfig.Instance.SetValue("anonymousUser", chkChangeChat.Checked.ToString());
+            AppConfig.Set("botManager", "anonymousUser", chkChangeChat.Checked);
             OptionsManager.ChangeChat = chkChangeChat.Checked;
             if (OptionsManager.ChangeChat)
             {

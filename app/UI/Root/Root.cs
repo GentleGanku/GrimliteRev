@@ -88,7 +88,7 @@ namespace Grimoire.UI
             pingMonitorToggle();
             defaultIcon = Icon;
             defaultTrayIcon = nTray.Icon;
-            camouflageToolStripMenuItem.Checked = BotClientConfig.Instance.GetValue<bool>("clientHeaderToggle");
+            camouflageToolStripMenuItem.Checked = AppConfig.GetBool("settings", "camouflage");
             ApplyCamouflage(camouflageToolStripMenuItem.Checked);
             triggerToggle();
             LoadSettings();
@@ -223,7 +223,7 @@ namespace Grimoire.UI
         /// </summary>
         public void serverCatch()
         {
-            int index = Math.Max(0, BotClientConfig.Instance.GetValue<int>("serverIndex"));
+            int index = Math.Max(0, AppConfig.GetInt("settings", "quickLoginServer", 0));
             if (index < toolStripComboBoxLoginServer.Items.Count)
             {
                 _selectingServer = true;
@@ -278,14 +278,14 @@ namespace Grimoire.UI
                 DialogResult result = Dialogs.Show("Do you wish to save this setting?", "Save Config", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.Yes)
                 {
-                    BotClientConfig.Instance.SetValue("pingMonitor", rtbPing.Visible.ToString());
+                    AppConfig.Set("settings", "pingMonitor", rtbPing.Visible);
                 }
             }
         }
 
         public void pingMonitorToggle()
         {
-            rtbPing.Visible = BotClientConfig.Instance.GetValue<bool>("pingMonitor");
+            rtbPing.Visible = AppConfig.GetBool("settings", "pingMonitor");
         }
 
         public void Root_MenuChanged()
@@ -334,12 +334,12 @@ namespace Grimoire.UI
 
         public void triggerToggle()
         {
-            BotManager.Instance.chkAntiAfk.Checked = BotClientConfig.Instance.GetValue<bool>("antiAFK");
-            BotManager.Instance.chkChangeRoomTag.Checked = BotClientConfig.Instance.GetValue<bool>("anonymousRoom");
-            BotManager.Instance.chkChangeChat.Checked = BotClientConfig.Instance.GetValue<bool>("anonymousUser");
-            BotManager.Instance.chkExitCombatUponStop.Checked = BotClientConfig.Instance.GetValue<bool>("exitCombatUponStop");
-            Travel.Instance.chkCustomHotkeys.Checked = BotClientConfig.Instance.GetValue<bool>("customTravelHotkeys");
-            Travel.Instance.chkCustomChatTrigger.Checked = BotClientConfig.Instance.GetValue<bool>("customTravelTrigger");
+            BotManager.Instance.chkAntiAfk.Checked = AppConfig.GetBool("settings", "antiAfk");
+            BotManager.Instance.chkChangeRoomTag.Checked = AppConfig.GetBool("botManager", "anonymousRoom");
+            BotManager.Instance.chkChangeChat.Checked = AppConfig.GetBool("botManager", "anonymousUser");
+            BotManager.Instance.chkExitCombatUponStop.Checked = AppConfig.GetBool("botManager", "exitCombatUponStop");
+            Travel.Instance.chkCustomHotkeys.Checked = AppConfig.GetBool("fastTravels", "hotkeys");
+            Travel.Instance.chkCustomChatTrigger.Checked = AppConfig.GetBool("fastTravels", "chatTrigger");
             Travel.Instance.scanCustomTravel();
             if (Travel.Instance.travels.Count > 0)
             {
@@ -426,16 +426,15 @@ namespace Grimoire.UI
         /// </summary>
         private void LoadSettings()
         {
-            BotClientConfig config = BotClientConfig.Instance;
-            infRangeToolStripMenuItem.Checked = config.GetValue<bool>("optInfiniteRange");
-            provokeToolStripMenuItem1.Checked = config.GetValue<bool>("optProvokeMonsters");
-            enemyMagnetToolStripMenuItem.Checked = config.GetValue<bool>("optEnemyMagnet");
-            lagKillerToolStripMenuItem.Checked = config.GetValue<bool>("optLagKiller");
-            skipCutscenesToolStripMenuItem.Checked = config.GetValue<bool>("optSkipCutscenes");
-            walkSpeedToolStripMenuItem.Checked = config.GetValue<bool>("optFastWalk");
-            toolStripTextBox2.Text = config.GetValue<string>("fpsLimit") ?? toolStripTextBox2.Text;
-            FPSToolStripMenuItem.Checked = config.GetValue<bool>("fpsLimiter");
-            quickLoginStartupToolStripMenuItem.Checked = config.GetValue<bool>("quickLoginOnStartup");
+            infRangeToolStripMenuItem.Checked = AppConfig.GetBool("options", "infiniteRange");
+            provokeToolStripMenuItem1.Checked = AppConfig.GetBool("options", "provokeMonsters");
+            enemyMagnetToolStripMenuItem.Checked = AppConfig.GetBool("options", "enemyMagnet");
+            lagKillerToolStripMenuItem.Checked = AppConfig.GetBool("options", "lagKiller");
+            skipCutscenesToolStripMenuItem.Checked = AppConfig.GetBool("options", "skipCutscenes");
+            walkSpeedToolStripMenuItem.Checked = AppConfig.GetBool("options", "fastWalk");
+            toolStripTextBox2.Text = AppConfig.GetString("settings", "fpsLimit") ?? toolStripTextBox2.Text;
+            FPSToolStripMenuItem.Checked = AppConfig.GetBool("settings", "fpsLimiter");
+            quickLoginStartupToolStripMenuItem.Checked = AppConfig.GetBool("settings", "quickLoginOnStartup");
         }
 
         /// <summary>
@@ -457,11 +456,19 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Saves a Settings menu choice to config.json, so it is restored at the next start.
+        /// Saves a Settings menu choice to config.json's settings section, so it is restored at the next start.
         /// </summary>
         private static void SaveSetting(string key, object value)
         {
-            BotClientConfig.Instance.SetValue(key, value.ToString());
+            AppConfig.Set("settings", key, value);
+        }
+
+        /// <summary>
+        /// Saves a Manipulation Option to config.json's options section.
+        /// </summary>
+        private static void SaveOption(string key, bool value)
+        {
+            AppConfig.Set("options", key, value);
         }
 
         /// <summary>
@@ -675,14 +682,14 @@ namespace Grimoire.UI
         private void infRangeToolStripMenuItem_Click(object sender, EventArgs e)
         {
             OptionsManager.MenuOptions.InfiniteRange = infRangeToolStripMenuItem.Checked;
-            SaveSetting("optInfiniteRange", infRangeToolStripMenuItem.Checked);
+            SaveOption("infiniteRange", infRangeToolStripMenuItem.Checked);
             OptionsManager.Refresh();
         }
 
         private async void provokeToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             OptionsManager.MenuOptions.ProvokeMonsters = provokeToolStripMenuItem1.Checked;
-            SaveSetting("optProvokeMonsters", provokeToolStripMenuItem1.Checked);
+            SaveOption("provokeMonsters", provokeToolStripMenuItem1.Checked);
             OptionsManager.Refresh();
         }
 
@@ -697,28 +704,28 @@ namespace Grimoire.UI
         private async void enemyMagnetToolStripMenuItem_Click(object sender, EventArgs e)
         {
             OptionsManager.MenuOptions.EnemyMagnet = enemyMagnetToolStripMenuItem.Checked;
-            SaveSetting("optEnemyMagnet", enemyMagnetToolStripMenuItem.Checked);
+            SaveOption("enemyMagnet", enemyMagnetToolStripMenuItem.Checked);
             OptionsManager.Refresh();
         }
 
         private void lagKillerToolStripMenuItem_Click(object sender, EventArgs e)
         {
             OptionsManager.MenuOptions.LagKiller = lagKillerToolStripMenuItem.Checked;
-            SaveSetting("optLagKiller", lagKillerToolStripMenuItem.Checked);
+            SaveOption("lagKiller", lagKillerToolStripMenuItem.Checked);
             OptionsManager.Refresh();
         }
 
         private async void skipCutscenesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             OptionsManager.MenuOptions.SkipCutscenes = skipCutscenesToolStripMenuItem.Checked;
-            SaveSetting("optSkipCutscenes", skipCutscenesToolStripMenuItem.Checked);
+            SaveOption("skipCutscenes", skipCutscenesToolStripMenuItem.Checked);
             OptionsManager.Refresh();
         }
 
         private void walkSpeedToolStripMenuItem_Click(object sender, EventArgs e)
         {
             OptionsManager.MenuOptions.WalkSpeed = walkSpeedToolStripMenuItem.Checked ? 40 : 8;
-            SaveSetting("optFastWalk", walkSpeedToolStripMenuItem.Checked);
+            SaveOption("fastWalk", walkSpeedToolStripMenuItem.Checked);
             OptionsManager.Refresh();
         }
 
@@ -848,13 +855,13 @@ namespace Grimoire.UI
             {
                 return;
             }
-            SaveSetting("serverIndex", toolStripComboBoxLoginServer.SelectedIndex);
+            SaveSetting("quickLoginServer", toolStripComboBoxLoginServer.SelectedIndex);
             QuickLogin().Forget("logging in with Quick Login");
         }
 
         private void camouflageToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            BotClientConfig.Instance.SetValue("clientHeaderToggle", camouflageToolStripMenuItem.Checked.ToString());
+            AppConfig.Set("settings", "camouflage", camouflageToolStripMenuItem.Checked);
             ApplyCamouflage(camouflageToolStripMenuItem.Checked);
             if (camouflageToolStripMenuItem.Checked)
             {

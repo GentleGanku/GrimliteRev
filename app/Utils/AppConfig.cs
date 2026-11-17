@@ -4,6 +4,7 @@ using Newtonsoft.Json.Linq;
 using Newtonsoft.Json.Serialization;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -12,11 +13,11 @@ using System.Windows.Forms;
 namespace Grimoire.Utils
 {
     /// <summary>
-    /// The app's one configuration file, config.json beside Grimoire.exe. It holds named sections (settings, options,
-    /// fastTravels, botManager, commandList, appearance, keyboardShortcuts). The defaults are built into the exe
-    /// (Defaults\config.json); a file without some keys gets them from there, so new versions can add keys. When
-    /// config.json doesn't exist yet, the values of the older BotClientConfig.cfg, config.cfg and hotkeys.json are
-    /// imported once; those files are left in place.
+    /// The app's configuration file, config.json beside Grimoire.exe. It holds named sections (settings, options,
+    /// fastTravels, botManager, commandList, appearance); keyboard shortcuts have their own file (<see cref="ShortcutStore"/>).
+    /// The defaults are built into the exe (Defaults\config.json); a file without some keys gets them from there, so new
+    /// versions can add keys. When config.json doesn't exist yet, the values of the older BotClientConfig.cfg and
+    /// config.cfg are imported once; those files are left in place.
     /// </summary>
     public static class AppConfig
     {
@@ -33,7 +34,7 @@ namespace Grimoire.Utils
         #region Properties
 
         /// <summary>
-        /// The folder config.json and the older files are in. Set before the first read to use another one.
+        /// The folder config.json, shortcuts.json and the older files are in. Set before the first read to use another one.
         /// </summary>
         public static string Folder
         {
@@ -104,6 +105,42 @@ namespace Grimoire.Utils
         }
 
         /// <summary>
+        /// Returns a value as text: booleans as "True"/"False", numbers in the invariant culture, null when missing.
+        /// </summary>
+        public static string GetString(string section, string key)
+        {
+            JToken token = Get(section, key);
+            switch (token?.Type)
+            {
+                case null:
+                case JTokenType.Null:
+                case JTokenType.Undefined:
+                    return null;
+                case JTokenType.Object:
+                case JTokenType.Array:
+                    return token.ToString(Formatting.None);
+                default:
+                    return Convert.ToString(((JValue)token).Value, CultureInfo.InvariantCulture);
+            }
+        }
+
+        /// <summary>
+        /// Returns a value as a boolean; a missing or unreadable one is false.
+        /// </summary>
+        public static bool GetBool(string section, string key)
+        {
+            return bool.TryParse(GetString(section, key), out bool flag) && flag;
+        }
+
+        /// <summary>
+        /// Returns a value as a whole number, or <paramref name="fallback"/> when it is missing or isn't one.
+        /// </summary>
+        public static int GetInt(string section, string key, int fallback)
+        {
+            return int.TryParse(GetString(section, key), NumberStyles.Integer, CultureInfo.InvariantCulture, out int number) ? number : fallback;
+        }
+
+        /// <summary>
         /// Stores a value and saves the file. A string is converted to the type the default for that key has (a
         /// checkbox's "True" becomes true, "60" becomes 60), so the file keeps readable JSON types. A key with no
         /// default only turns "True" and "False" into booleans; other text stays text, so a colour such as "12345678"
@@ -129,55 +166,11 @@ namespace Grimoire.Utils
             }
         }
 
-        /// <summary>
-        /// Reads a top-level entry that isn't a section object, such as the keyboardShortcuts list.
-        /// </summary>
-        public static JToken GetEntry(string name)
-        {
-            lock (_sync)
-            {
-                return Root[name]?.DeepClone();
-            }
-        }
-
-        /// <summary>
-        /// Replaces a top-level entry and saves the file.
-        /// </summary>
-        public static void SetEntry(string name, JToken value)
-        {
-            lock (_sync)
-            {
-                PutEntry(name, value);
-                Save();
-            }
-        }
-
-        public static void PutEntry(string name, JToken value)
-        {
-            lock (_sync)
-            {
-                Root[name] = value;
-            }
-        }
-
-        /// <summary>
-        /// Writes the file through a temporary one that then replaces it, so a crash mid-write never leaves a broken
-        /// config.json.
-        /// </summary>
         public static void Save()
         {
             lock (_sync)
             {
-                string temp = FilePath + ".tmp";
-                File.WriteAllText(temp, Root.ToString(Formatting.Indented));
-                if (File.Exists(FilePath))
-                {
-                    File.Replace(temp, FilePath, null);
-                }
-                else
-                {
-                    File.Move(temp, FilePath);
-                }
+                JsonFile.Write(FilePath, Root);
             }
         }
 
@@ -300,7 +293,7 @@ namespace Grimoire.Utils
                 case JTokenType.Integer:
                     return long.TryParse(text, out long number) ? new JValue(number) : new JValue(text);
                 case JTokenType.Float:
-                    return double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double real) ? new JValue(real) : new JValue(text);
+                    return double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double real) ? new JValue(real) : new JValue(text);
                 case null:
                     return bool.TryParse(text, out bool unknownFlag) ? new JValue(unknownFlag) : new JValue(text);
                 default:
