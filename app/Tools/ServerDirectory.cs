@@ -13,7 +13,7 @@ namespace Grimoire.Tools
 {
     /// <summary>
     /// The online server list, loaded once when the app opens, before anyone logs in. It fetches the game's public
-    /// list (api/data/servers), measures each online server's latency at the same time, and keeps the result in
+    /// list (api/data/servers), measures each online server's latency at the same time (<see cref="Ping"/>), and keeps the result in
     /// cached-metadata.json beside the app. Quick Login, Bot Manager's server list, Auto Relogin and the Server
     /// Selection screen's Ping Indicator read it.
     /// </summary>
@@ -25,6 +25,9 @@ namespace Grimoire.Tools
         public const string ListUrl = "https://game.aq.com/game/api/data/servers";
 
         private const int PingTimeout = 2000;
+
+        // SmartFox's version check as the game sends it (SmartFoxClient.handleSocketConnection), ending in a zero byte.
+        private static readonly byte[] VersionCheck = System.Text.Encoding.UTF8.GetBytes("<msg t='sys'><body action='verChk' r='0'><ver v='157' /></body></msg>\0");
 
         private static Task _loading;
 
@@ -61,8 +64,10 @@ namespace Grimoire.Tools
         }
 
         /// <summary>
-        /// Times a TCP connection to the server's game port, which is the route the game itself uses and answers where
-        /// ICMP pings are dropped. Returns -1 when it doesn't connect within the timeout.
+        /// Measures a server's latency the way the game first talks to it: on a connection to its game port, it sends
+        /// SmartFox's version check (the line the game sends before anything else, no login and no game data) and times
+        /// the server's answer (apiOK). Only the exchange is timed, not opening the connection. Returns -1 when the
+        /// server doesn't answer within the timeout.
         /// </summary>
         public static async Task<int> Ping(string ip, int port, int timeout = PingTimeout)
         {
@@ -70,9 +75,8 @@ namespace Grimoire.Tools
             {
                 return -1;
             }
-            using (TcpClient client = new TcpClient())
+            using (TcpClient client = new TcpClient { NoDelay = true })
             {
-                Stopwatch watch = Stopwatch.StartNew();
                 try
                 {
                     Task connect = client.ConnectAsync(ip, port);
@@ -80,9 +84,25 @@ namespace Grimoire.Tools
                     {
                         return -1;
                     }
-                    return (int)watch.ElapsedMilliseconds;
+                    NetworkStream stream = client.GetStream();
+                    byte[] buffer = new byte[1024];
+                    Stopwatch watch = Stopwatch.StartNew();
+                    await stream.WriteAsync(VersionCheck, 0, VersionCheck.Length).ConfigureAwait(false);
+                    while (watch.ElapsedMilliseconds < timeout)
+                    {
+                        Task<int> read = stream.ReadAsync(buffer, 0, buffer.Length);
+                        if (await Task.WhenAny(read, Task.Delay(timeout - (int)watch.ElapsedMilliseconds)).ConfigureAwait(false) != read || read.IsFaulted || read.Result == 0)
+                        {
+                            return -1;
+                        }
+                        if (Array.IndexOf(buffer, (byte)0, 0, read.Result) >= 0)
+                        {
+                            return (int)watch.ElapsedMilliseconds;
+                        }
+                    }
+                    return -1;
                 }
-                catch (SocketException)
+                catch (Exception ex) when (ex is SocketException || ex is System.IO.IOException || ex is ObjectDisposedException)
                 {
                     return -1;
                 }
