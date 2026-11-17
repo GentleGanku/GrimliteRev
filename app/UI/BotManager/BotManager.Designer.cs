@@ -3413,7 +3413,6 @@ namespace Grimoire.UI
             // darkGroupBox19
             // 
             this.darkGroupBox19.Controls.Add(this.chkProvoke);
-            this.darkGroupBox19.Controls.Add(this.chkGender);
             this.darkGroupBox19.Controls.Add(this.label6);
             this.darkGroupBox19.Controls.Add(this.chkInfiniteRange);
             this.darkGroupBox19.Controls.Add(this.numOptionsTimer);
@@ -3443,7 +3442,7 @@ namespace Grimoire.UI
             // chkGender
             // 
             this.chkGender.AutoSize = true;
-            this.chkGender.Location = new System.Drawing.Point(5, 101);
+            this.chkGender.Location = new System.Drawing.Point(6, 261);
             this.chkGender.Name = "chkGender";
             this.chkGender.Size = new System.Drawing.Size(114, 21);
             this.chkGender.TabIndex = 137;
@@ -3869,6 +3868,7 @@ namespace Grimoire.UI
             this.tabOptions2.Controls.Add(this.darkGroupBox17);
             this.tabOptions2.Controls.Add(this.darkGroupBox16);
             this.tabOptions2.Controls.Add(this.chkToggleMute);
+            this.tabOptions2.Controls.Add(this.chkGender);
             this.tabOptions2.Controls.Add(this.darkGroupBox15);
             this.tabOptions2.Controls.Add(this.groupBox1);
             this.tabOptions2.Controls.Add(this.grpAccessLevel);
