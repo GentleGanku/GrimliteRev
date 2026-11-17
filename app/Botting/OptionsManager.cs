@@ -16,7 +16,6 @@ namespace Grimoire.Botting
         #region Fields
 
         private static readonly string[] empty = new string[0];
-        private static readonly ManipulationOptions Off = new ManipulationOptions();
         private static bool _isRunning;
         private static bool _botActive;
         private static bool _lagKiller;
@@ -60,7 +59,7 @@ namespace Grimoire.Botting
         }
 
         /// <summary>
-        /// The options set in the main menu's Settings > Manipulation Options. They apply whenever you're in game.
+        /// The options set in the main menu's Settings > Manipulation Options. They apply while no bot runs.
         /// </summary>
         public static ManipulationOptions MenuOptions
         {
@@ -259,7 +258,7 @@ namespace Grimoire.Botting
         }
 
         /// <summary>
-        /// Takes the bot's options back off when the bot stops, leaving the menu's. Packet spam is set by a bot
+        /// Switches back from the bot's options to the menu's when the bot stops. Packet spam is set by a bot
         /// command, so it ends with the bot. When provoke turns off, the player moves to a cell of their own so the
         /// provoked monsters stop following.
         /// </summary>
@@ -276,27 +275,25 @@ namespace Grimoire.Botting
         }
 
         /// <summary>
-        /// Sets the options the client uses from the two sets: an option is on when the menu has it on, or, while a bot
-        /// runs, when Bot Manager has it on. Walk speed takes the faster of the two. Only a value that changes is sent
-        /// to the game, and the options loop starts when something needs it.
+        /// Sets the options the client uses: Bot Manager's while a bot runs, the main menu's Manipulation Options
+        /// otherwise. Starting a bot switches from the menu's set to the bot's, and stopping it switches back. Only a
+        /// value that changes is sent to the game, and the options loop starts when something needs it.
         /// </summary>
         public static void Refresh()
         {
-            ManipulationOptions bot = _botActive ? BotOptions : Off;
-            bool infiniteRange = MenuOptions.InfiniteRange || bot.InfiniteRange;
-            if (infiniteRange != InfiniteRange)
+            ManipulationOptions active = _botActive ? BotOptions : MenuOptions;
+            if (active.InfiniteRange != InfiniteRange)
             {
-                InfiniteRange = infiniteRange;
+                InfiniteRange = active.InfiniteRange;
             }
-            bool lagKiller = MenuOptions.LagKiller || bot.LagKiller;
-            if (lagKiller != LagKiller)
+            if (active.LagKiller != LagKiller)
             {
-                LagKiller = lagKiller;
+                LagKiller = active.LagKiller;
             }
-            ProvokeMonsters = MenuOptions.ProvokeMonsters || bot.ProvokeMonsters;
-            EnemyMagnet = MenuOptions.EnemyMagnet || bot.EnemyMagnet;
-            SkipCutscenes = MenuOptions.SkipCutscenes || bot.SkipCutscenes;
-            int walkSpeed = Math.Max(MenuOptions.WalkSpeed, bot.WalkSpeed);
+            ProvokeMonsters = active.ProvokeMonsters;
+            EnemyMagnet = active.EnemyMagnet;
+            SkipCutscenes = active.SkipCutscenes;
+            int walkSpeed = active.WalkSpeed;
             if (walkSpeed != WalkSpeed)
             {
                 WalkSpeed = walkSpeed;
