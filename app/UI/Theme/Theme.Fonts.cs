@@ -22,7 +22,7 @@ namespace Grimoire.UI
             #region Properties
 
             /// <summary>
-            /// Default text, for controls that shouldn't follow the font picked in config.cfg.
+            /// Default text, for controls that shouldn't follow the font picked in config.json.
             /// </summary>
             public static Font Body
             {

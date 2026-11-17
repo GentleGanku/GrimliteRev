@@ -537,6 +537,10 @@
     <Compile Include="Utils\DefaultTypedValueProvider.cs" />
     <Compile Include="Utils\EmptyListProvider.cs" />
     <Compile Include="Utils\TextUtils.cs" />
+    <Compile Include="Utils\AppConfig.cs" />
+    <Compile Include="Utils\ConfigKeyMap.cs" />
+    <Compile Include="Utils\ConfigValue.cs" />
+    <Compile Include="Utils\LegacyConfigImport.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
@@ -604,8 +608,9 @@
   <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />
-    <None Include="Defaults\BotClientConfig.cfg" />
-    <None Include="Defaults\config.cfg" />
+    <EmbeddedResource Include="Defaults\config.json">
+      <LogicalName>Grimoire.Defaults.config.json</LogicalName>
+    </EmbeddedResource>
     <None Include="Defaults\*.dll" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -625,7 +630,7 @@
     <None Include="Resources\big.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- Output layout: Grimoire.exe, its config, the SWF and the .cfg files (copied from Defaults only when missing, so user settings survive rebuilds) at the top; every referenced DLL in Libs\ (found through <probing> in app.config); the bundled plugins (Defaults\*.dll) in Plugins\. -->
+  <!-- Output layout: Grimoire.exe, its config, the SWF and config.json (written by the app from the defaults built into it, so rebuilds never touch user settings) at the top; every referenced DLL in Libs\ (found through <probing> in app.config); the bundled plugins (Defaults\*.dll) in Plugins\. -->
   <ItemGroup>
     <DefaultPlugin Include="Defaults\*.dll" />
   </ItemGroup>
@@ -643,11 +648,9 @@
   </Target>
   <Target Name="CreateRuntimeLayout" AfterTargets="Build">
     <MakeDir Directories="$(OutDir)Bots;$(OutDir)Plugins" />
-    <Copy SourceFiles="Defaults\config.cfg" DestinationFolder="$(OutDir)" Condition="!Exists('$(OutDir)config.cfg')" />
-    <Copy SourceFiles="Defaults\BotClientConfig.cfg" DestinationFolder="$(OutDir)" Condition="!Exists('$(OutDir)BotClientConfig.cfg')" />
     <Copy SourceFiles="@(DefaultPlugin)" DestinationFolder="$(OutDir)Plugins" SkipUnchangedFiles="true" />
   </Target>
-  <!-- Release builds produce bin\Packages\Grimlite.Rev-v<version>-<platform>.zip. It is staged from an explicit file list, with the .cfg presets and bundled plugins from Defaults\, so settings, bots and plugins from local testing never ship. -->
+  <!-- Release builds produce bin\Packages\Grimlite.Rev-v<version>-<platform>.zip. It is staged from an explicit file list, with the bundled plugins from Defaults\ and no config.json, so settings, bots and plugins from local testing never ship. -->
   <Target Name="PackageRelease" AfterTargets="CreateRuntimeLayout" Condition="'$(Configuration)' == 'Release'">
     <GetAssemblyIdentity AssemblyFiles="$(TargetPath)">
       <Output TaskParameter="Assemblies" ItemName="_GrimoireIdentity" />
@@ -661,7 +664,7 @@
       <_PackageFile>$(_PackageDir)Grimlite.Rev-v$(_PackageVersion)-$(Platform).zip</_PackageFile>
     </PropertyGroup>
     <ItemGroup>
-      <_PackageFiles Include="$(OutDir)Grimoire.exe;$(OutDir)Grimoire.exe.config;$(OutDir)grimlite-rev.swf;Defaults\config.cfg;Defaults\BotClientConfig.cfg" />
+      <_PackageFiles Include="$(OutDir)Grimoire.exe;$(OutDir)Grimoire.exe.config;$(OutDir)grimlite-rev.swf" />
       <_PackageLibs Include="$(OutDir)Libs\*.dll" />
     </ItemGroup>
     <RemoveDir Directories="$(_PackageStage)" />

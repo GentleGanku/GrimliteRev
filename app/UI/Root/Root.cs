@@ -457,7 +457,7 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Saves a Settings menu choice to BotClientConfig.cfg, so it is restored at the next start.
+        /// Saves a Settings menu choice to config.json, so it is restored at the next start.
         /// </summary>
         private static void SaveSetting(string key, object value)
         {

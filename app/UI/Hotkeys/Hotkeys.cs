@@ -4,7 +4,7 @@ using Grimoire.Game;
 using Grimoire.Game.Data;
 using Grimoire.Tools;
 using Grimoire.Utils;
-using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -171,14 +171,6 @@ namespace Grimoire.UI
             get;
         } = new Hotkeys();
 
-        private string configPath
-        {
-            get
-            {
-                return Path.Combine(Application.StartupPath, "hotkeys.json");
-            }
-        }
-
         #endregion
 
         #region Methods
@@ -206,18 +198,12 @@ namespace Grimoire.UI
 
         public void LoadHotkeys()
         {
-            if (File.Exists(configPath))
+            Hotkey[] array = ReadShortcuts();
+            InstalledHotkeys.AddRange(array.Where(ResolveAction));
+            foreach (Hotkey installedHotkey in InstalledHotkeys)
             {
-                Hotkey[] array = JsonConvert.DeserializeObject<Hotkey[]>(File.ReadAllText(configPath));
-                if (array != null)
-                {
-                    InstalledHotkeys.AddRange(array.Where(ResolveAction));
-                    foreach (Hotkey installedHotkey in InstalledHotkeys)
-                    {
-                        lstKeys.Items.Add(installedHotkey.Text);
-                        installedHotkey.Install();
-                    }
-                }
+                lstKeys.Items.Add(installedHotkey.Text);
+                installedHotkey.Install();
             }
             KeyboardHook.Instance.KeyDown += OnKeyDown;
             _processId = Process.GetCurrentProcess().Id;
@@ -418,7 +404,30 @@ namespace Grimoire.UI
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            File.WriteAllText(configPath, JsonConvert.SerializeObject(InstalledHotkeys));
+            AppConfig.SetEntry(LegacyConfigImport.ShortcutsEntry, JArray.FromObject(InstalledHotkeys, AppConfig.Serializer));
+        }
+
+        // The shortcuts are config.json's keyboardShortcuts list. One that can't be read is skipped rather than losing the rest.
+        private static Hotkey[] ReadShortcuts()
+        {
+            JArray stored = AppConfig.GetEntry(LegacyConfigImport.ShortcutsEntry) as JArray;
+            if (stored == null)
+            {
+                return new Hotkey[0];
+            }
+            List<Hotkey> shortcuts = new List<Hotkey>();
+            foreach (JToken item in stored)
+            {
+                try
+                {
+                    shortcuts.Add(item.ToObject<Hotkey>(AppConfig.Serializer));
+                }
+                catch (Exception ex)
+                {
+                    ErrorReporter.Log("reading a keyboard shortcut from config.json", ex);
+                }
+            }
+            return shortcuts.ToArray();
         }
 
         private void Hotkeys_FormClosing(object sender, FormClosingEventArgs e)
