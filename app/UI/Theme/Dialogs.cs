@@ -1,3 +1,4 @@
+using System;
 using System.Windows.Forms;
 
 namespace Grimoire.UI
@@ -26,7 +27,9 @@ namespace Grimoire.UI
 
         /// <summary>
         /// A message box that answers itself with <paramref name="timeoutResult"/> after <paramref name="seconds"/>.
-        /// The seconds left count down in its title, as "Caption (10)".
+        /// The seconds left count down in its title, as "Caption (10)". The countdown runs from a clock started when the
+        /// box appears, checked five times a second, so a busy UI thread (the game drawing) can delay a redraw but never
+        /// stretch or skip a second.
         /// </summary>
         public static DialogResult ShowTimed(string message, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, int seconds, DialogResult timeoutResult)
         {
@@ -39,21 +42,31 @@ namespace Grimoire.UI
                 Icon = icon,
                 ClientSize = new System.Drawing.Size(357, 127)
             })
-            using (Timer countdown = new Timer { Interval = 1000 })
+            using (Timer countdown = new Timer { Interval = 200 })
             {
-                int left = seconds;
+                System.Diagnostics.Stopwatch clock = new System.Diagnostics.Stopwatch();
+                int shown = seconds;
                 countdown.Tick += (sender, e) =>
                 {
-                    left--;
-                    if (left > 0)
+                    double remaining = seconds - clock.Elapsed.TotalSeconds;
+                    if (remaining <= 0)
                     {
-                        box.Text = $"{caption} ({left})";
+                        countdown.Stop();
+                        box.DialogResult = timeoutResult;
                         return;
                     }
-                    countdown.Stop();
-                    box.DialogResult = timeoutResult;
+                    int left = (int)Math.Ceiling(remaining);
+                    if (left != shown)
+                    {
+                        shown = left;
+                        box.Text = $"{caption} ({left})";
+                    }
                 };
-                box.Shown += (sender, e) => countdown.Start();
+                box.Shown += (sender, e) =>
+                {
+                    clock.Start();
+                    countdown.Start();
+                };
                 return box.ShowDialog(owner);
             }
         }
