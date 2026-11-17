@@ -380,8 +380,8 @@ namespace Grimoire.UI
                             "Quick Login", 250, 100, 40, 40);
                         if (result == DialogResult.OK)
                         {
-                            int index = Root.Instance.toolStripComboBoxLoginServer.Items.Cast<object>().ToList().FindIndex(s => string.Equals((s as Server)?.Name, input.Trim(), StringComparison.OrdinalIgnoreCase));
-                            AppConfig.Set("settings", "quickLoginServer", Math.Max(0, index));
+                            Server server = Root.Instance.toolStripComboBoxLoginServer.Items.OfType<Server>().FirstOrDefault(s => string.Equals(s.Name, input.Trim(), StringComparison.OrdinalIgnoreCase));
+                            AppConfig.Set("settings", "quickLoginServer", server?.Name ?? input.Trim());
                         }
                         else
                         {

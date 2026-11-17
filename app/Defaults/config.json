@@ -2,7 +2,7 @@
   "settings": {
     "camouflage": false,
     "pingMonitor": true,
-    "quickLoginServer": 0,
+    "quickLoginServer": "",
     "quickLoginOnStartup": false,
     "fpsLimiter": false,
     "fpsLimit": 60,

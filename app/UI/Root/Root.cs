@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -275,13 +276,28 @@ namespace Grimoire.UI
         /// </summary>
         public void serverCatch()
         {
-            int index = Math.Max(0, AppConfig.GetInt("settings", "quickLoginServer", 0));
+            int index = SavedServerIndex();
             if (index < toolStripComboBoxLoginServer.Items.Count)
             {
                 _selectingServer = true;
                 toolStripComboBoxLoginServer.SelectedIndex = index;
                 _selectingServer = false;
             }
+        }
+
+        /// <summary>
+        /// Where Quick Login's saved server is in its list. It is saved by name; older files saved the list position,
+        /// which is still read. A name no longer listed falls back to the first server.
+        /// </summary>
+        private int SavedServerIndex()
+        {
+            string saved = AppConfig.GetString("settings", "quickLoginServer");
+            int byName = toolStripComboBoxLoginServer.Items.Cast<object>().ToList().FindIndex(s => string.Equals((s as Server)?.Name, saved, StringComparison.OrdinalIgnoreCase));
+            if (byName >= 0)
+            {
+                return byName;
+            }
+            return int.TryParse(saved, out int position) && position >= 0 ? position : 0;
         }
 
         /// <summary>
@@ -532,7 +548,8 @@ namespace Grimoire.UI
 
         /// <summary>
         /// Runs the Settings menu's startup choices once, when the game first reaches its login screen: FPS Limiter,
-        /// then Quick Login to the saved server. The Manipulation Options are applied on every login instead
+        /// then Quick Login to the saved server, picked from the server list loaded when the app opened
+        /// (<see cref="ServerDirectory"/>). The Manipulation Options are applied on every login instead
         /// (<see cref="OptionsManager.ApplyOnLogin"/>).
         /// </summary>
         private async Task RunStartupSettings()
@@ -544,6 +561,7 @@ namespace Grimoire.UI
             }
             if (quickLoginStartupToolStripMenuItem.Checked && !Player.IsLoggedIn)
             {
+                await ServerDirectory.Load();
                 await QuickLogin();
             }
         }
@@ -1024,7 +1042,7 @@ namespace Grimoire.UI
             {
                 return;
             }
-            SaveSetting("quickLoginServer", toolStripComboBoxLoginServer.SelectedIndex);
+            SaveSetting("quickLoginServer", (toolStripComboBoxLoginServer.SelectedItem as Server)?.Name ?? "");
             QuickLogin().Forget("logging in with Quick Login");
         }
 
