@@ -54,6 +54,21 @@
             manualAt = getTimer();
         }
 
+        // Root calls this every frame, for an AFK status that arrives some other way than a uotls packet. It only schedules
+        // when no cancel is pending, so it never pushes a waiting cancel back; while Anti-AFK is off it costs one check.
+        public static function update():void
+        {
+            if (!enabled || pending != 0)
+            {
+                return;
+            }
+            var leaf:* = ownLeaf();
+            if (leaf != null && leaf.afk == true)
+            {
+                schedule((getTimer() - manualAt) <= MANUAL_WINDOW_MS ? MANUAL_DELAY_MS : SETTLE_MS);
+            }
+        }
+
         // Root calls this for every uotls packet (name, then "key:value,..."). When it sets the player AFK, the cancel is
         // scheduled.
         public static function onUserUpdate(name:String, props:String):void

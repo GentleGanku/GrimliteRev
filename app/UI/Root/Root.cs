@@ -617,17 +617,18 @@ namespace Grimoire.UI
         }
 
         /// <summary>
-        /// Sends FPS Limiter's frame rate to the game while it is checked, and the game's default of 24 when it isn't.
+        /// Sends FPS Limiter's frame rate to the game while it is checked, and the game's default of 24 when it isn't,
+        /// without the in-game notice that /fps and the bot's Set FPS command show.
         /// </summary>
         private void ApplyFpsLimiter()
         {
             if (FPSToolStripMenuItem.Checked)
             {
-                Flash.Call("SetFPS", FPSToolStripMenuItem.DropDownItems[0].Text);
+                Flash.Call("SetFPS", FPSToolStripMenuItem.DropDownItems[0].Text, false);
             }
             else
             {
-                Flash.Call("SetFPS", 24);
+                Flash.Call("SetFPS", 24, false);
             }
         }
 

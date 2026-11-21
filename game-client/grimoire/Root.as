@@ -116,13 +116,14 @@
             return (name == null) ? null : name.toLowerCase().replace(/[‘’‚‛ʼ′´]/g, "'").replace(/[“”„‟″]/g, "\"");
         }
 
-        // This function sets the game's FPS to a corresponding number. The frame rate is set first: the in-game notice
-        // needs the game's interface, which doesn't exist on the login screen.
-        public static function setFPS(rate:int):void
+        // This function sets the game's FPS to a corresponding number, with an in-game notice unless notify is false (the
+        // app's FPS Limiter changes it silently). The frame rate is set first: the notice needs the game's interface,
+        // which doesn't exist on the login screen.
+        public static function setFPS(rate:int, notify:Boolean = true):void
         {
             var previous:Number = GameStage.frameRate;
             GameStage.frameRate = rate;
-            if ((Game != null) && (Game.ui != null))
+            if (notify && (Game != null) && (Game.ui != null))
             {
                 try
                 {
@@ -602,6 +603,7 @@
         private function onGameEnter(e:Event):void
         {
             Client.hookChat();
+            AntiAfk.update();
         }
 
         private function onGameAdded(e:Event):void

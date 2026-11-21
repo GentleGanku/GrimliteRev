@@ -1,15 +1,16 @@
 ﻿package grimoire.game
 {
-    import flash.display.DisplayObject;
-    import flash.display.Shape;
     import flash.events.Event;
     import flash.external.ExternalInterface;
+    import flash.text.Font;
+    import flash.text.TextField;
     import flash.utils.Dictionary;
     import grimoire.Root;
 
-    // The Ping Indicator: on the Server Selection screen, each server's row shows a coloured bullet between its server-type
-    // icon and its name, from the latency C# measured when the app opened (ServerDirectory). The name moves right to
-    // make room, and the row's tooltip gains the value in milliseconds. Camouflage turns the indicator off.
+    // The Ping Indicator: on the Server Selection screen, each server's name starts with a bullet in its ping colour,
+    // from the latency C# measured when the app opened (ServerDirectory). The bullet is part of the name's own text, so
+    // the name keeps the game's font and colour, and the row's tooltip gains the value in milliseconds. Camouflage turns
+    // the indicator off.
     public class ServerPings
     {
         // #region Fields
@@ -19,15 +20,14 @@
         private static const FAIR:uint = 0xFFA500;
         private static const SLOW:uint = 0xFF4040;
         private static const UNKNOWN:uint = 0x8C8C8C;
-        private static const RADIUS:Number = 4;
-        private static const SHIFT:Number = 12;
-        private static const BULLET_NAME:String = "grimPing";
 
         private static var game:* = Root.Game;
         // Whether a pass over the list is waiting for the next frame.
         private static var pending:Boolean = false;
-        // Each marked row's name position and tooltip before the bullet, weakly keyed so a closed list can be collected.
+        // Each marked row's name text and tooltip before the bullet, weakly keyed so a closed list can be collected.
         private static var marked:Dictionary = new Dictionary(true);
+        // The bullet character, chosen once for the font the server names use.
+        private static var bullet:String;
 
         // #endregion
 
@@ -120,21 +120,30 @@
             return {enabled: false, pings: {}};
         }
 
-        // This function draws the bullet where the name started and moves the name right by the bullet's room. The bullet
-        // is centred on the name's line.
+        // This function puts the bullet in front of the name inside the field's own HTML, so the name keeps the font and
+        // colour the game gave it (gold for member servers). If the name isn't found there, the field is rewritten with
+        // the bullet and the name in the field's colour.
         private static function mark(row:*, ping:int):void
         {
-            var name:DisplayObject = row.tName as DisplayObject;
-            marked[row] = {nameX: name.x, tooltip: row.ttStr};
-            var bullet:Shape = new Shape();
-            bullet.name = BULLET_NAME;
-            bullet.graphics.beginFill(ping < 0 ? UNKNOWN : (ping <= 100 ? FAST : (ping <= 200 ? FAIR : SLOW)));
-            bullet.graphics.drawCircle(0, 0, RADIUS);
-            bullet.graphics.endFill();
-            bullet.x = name.x + RADIUS;
-            bullet.y = name.y + name.height / 2;
-            row.addChild(bullet);
-            name.x += SHIFT;
+            var field:TextField = row.tName.ti as TextField;
+            if (field == null)
+            {
+                return;
+            }
+            marked[row] = {html: field.htmlText, tooltip: row.ttStr};
+            var colour:uint = ping < 0 ? UNKNOWN : (ping <= 100 ? FAST : (ping <= 200 ? FAIR : SLOW));
+            var dot:String = "<font color=\"#" + hex(colour) + "\">" + bulletFor(field) + "</font> ";
+            var name:String = escape(field.text);
+            var html:String = field.htmlText;
+            var at:int = (name.length > 0) ? html.indexOf(name) : -1;
+            if (at > -1)
+            {
+                field.htmlText = html.substr(0, at) + dot + html.substr(at);
+            }
+            else
+            {
+                field.htmlText = dot + "<font color=\"#" + hex(field.textColor) + "\">" + name + "</font>";
+            }
             if (ping >= 0)
             {
                 row.ttStr = (row.ttStr ? row.ttStr + " " : "") + "Ping: " + ping + " ms.";
@@ -148,14 +157,41 @@
             {
                 return;
             }
-            var bullet:DisplayObject = row.getChildByName(BULLET_NAME);
-            if (bullet != null)
-            {
-                row.removeChild(bullet);
-            }
-            row.tName.x = before.nameX;
+            row.tName.ti.htmlText = before.html;
             row.ttStr = before.tooltip;
             delete marked[row];
+        }
+
+        // This function picks "●", or "•" when the names use an embedded font that lacks it.
+        private static function bulletFor(field:TextField):String
+        {
+            if (bullet == null)
+            {
+                bullet = "●";
+                if (field.embedFonts)
+                {
+                    var fontName:String = field.getTextFormat().font;
+                    for each (var font:Font in Font.enumerateFonts(false))
+                    {
+                        if (font.fontName == fontName)
+                        {
+                            bullet = font.hasGlyphs("●") ? "●" : "•";
+                            break;
+                        }
+                    }
+                }
+            }
+            return bullet;
+        }
+
+        private static function hex(colour:uint):String
+        {
+            return ("000000" + colour.toString(16).toUpperCase()).substr(-6);
+        }
+
+        private static function escape(text:String):String
+        {
+            return (text == null) ? "" : text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
 
         // #endregion
