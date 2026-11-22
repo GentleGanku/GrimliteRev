@@ -276,8 +276,8 @@
             return "true";
         }
 
-        // This function forwards each SmartFox debug message to C# once: extension messages (%xt%zm%, except the %hi% pings)
-        // as "xtPacket" first, then every message as "packet", after keeping the bridge's ping and login state. It replaces
+        // This function forwards each SmartFox debug message to C# once: extension messages as "xtPacket" first, 
+        // then every message as "packet", after keeping the bridge's ping and login state. It replaces
         // two listeners that each searched and filtered the same message. The player's own AFK request (/afk or the AFK
         // toggle) is noted for Anti-AFK.
         public function onDebugMessage(e:*):void
@@ -288,19 +288,6 @@
             {
                 AntiAfk.onManualAfk();
             }
-            if ((message.indexOf("%xt%zm%") > -1) && (message.indexOf("%hi%") < 0))
-            {
-                this.forward("xtPacket", packet);
-            }
-            if (message.indexOf("%xt%zm%hi%") > -1)
-            {
-                return;
-            }
-            if ((message.indexOf("%xt%hi%") > -1) || (message.indexOf("Please slow down. Last action was too soon!") > -1))
-            {
-                grimoire.game.Client.shouldPing = true;
-                return;
-            }
             else if (message.indexOf("%xt%loginResponse%") > -1)
             {
                 grimoire.game.Bank.loaded = false;
@@ -308,14 +295,13 @@
             else if (message.indexOf('"cmd":"loadInventoryBig"') > -1)
             {
                 isLoggedIn = true;
-                grimoire.game.Client.shouldPing = true;
             }
             else if (message.indexOf("<msg t='sys'><body action='logout' r='0'></body></msg>") > -1)
             {
                 isLoggedIn = false;
-                grimoire.game.Client.shouldPing = false;
             }
-            this.forward("packet", packet);
+
+            this.forward((message.indexOf("%xt%zm%") > -1) ? "xtPacket" : "packet", packet);
         }
 
         public function onExtensionResponse(packet:*):void
@@ -325,26 +311,6 @@
                 if (packet.params.dataObj[0] == "uotls")
                 {
                     AntiAfk.onUserUpdate(packet.params.dataObj[2], packet.params.dataObj[3]);
-                }
-                else if (packet.params.dataObj[0] == "hi")
-                {
-                    Client.latency = Client.latency - new Date().getTime();
-                    Client.latency = Math.abs(Client.latency);
-
-                    if (DebugMode)
-                    {
-                        trace("DEBUG: " + Client.latency + " ms");
-                    }
-                    else
-                    {
-                        ExternalInterface.call("ping", Client.latency);
-                    }
-
-                    if (Game.ui.mcPopup.getChildByName("mcO") != null)
-                    {
-                        Game.ui.mcPopup.getChildByName("mcO").latency = Client.latency;
-                        Game.ui.mcPopup.getChildByName("mcO").updateLatency();
-                    }
                 }
             }
 

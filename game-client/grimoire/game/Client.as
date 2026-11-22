@@ -16,8 +16,6 @@
         // #region Fields
 
         public static var cTravelTriggers:String = "";
-        public static var timer:Timer = new Timer(10000);
-        public static var shouldPing:Boolean;
         public static var funcYes:Function;
         public static var funcNo:Function;
         public static var latency:Number;
@@ -141,25 +139,26 @@
             cTravelTriggers = triggers;
         }
 
-        // This function executes by starting a timer for the Latency packet.
+        // This function executes by starting the latency timer to determine the starting point for server response's latency.
         public static function startLatencyTimer():void
         {
-            if (!timer.running)
+            latency = new Date().getTime();
+        }
+
+        // This function executes by stopping the latency timer to determine the ending point for server response's latency 
+        // and calculate the difference. It sends the result back to the external interface afterhand.
+        public static function stopLatencyTimer():void
+        {
+            latency = latency - new Date().getTime();
+            latency = Math.abs(latency);
+
+            if (Root.DebugMode)
             {
-                latency = new Date().getTime();
-                game.sfc.sendXtMessage("zm", "hi", [], "str", 1);
-                shouldPing = false;
-                var f:Function;
-                timer.addEventListener(TimerEvent.TIMER, f = function():void
-                {
-                    if (Root.isLoggedIn && shouldPing && !game.world.myAvatar.dataLeaf.afk)
-                    {
-                        latency = new Date().getTime();
-                        game.sfc.sendXtMessage("zm", "hi", [], "str", 1);
-                        shouldPing = false;
-                    }
-                });
-                timer.start();
+                trace("DEBUG: " + latency + " ms");
+            }
+            else
+            {
+                ExternalInterface.call("ping", latency);
             }
         }
 
