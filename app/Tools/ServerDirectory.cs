@@ -12,22 +12,25 @@ using System.Threading.Tasks;
 namespace Grimoire.Tools
 {
     /// <summary>
-    /// The online server list, loaded once when the app opens, before anyone logs in. It fetches the game's public
-    /// list (api/data/servers), measures each online server's latency at the same time (<see cref="Ping"/>), and keeps the result in
-    /// cached-metadata.json beside the app. Quick Login, Bot Manager's server list, Auto Relogin and the Server
+    /// The online server list, loaded once when the app opens, before anyone logs in. The last run's list and pings come
+    /// first from Cache\servers.json (<see cref="Cache"/>), so they're there at once; then the game's public list
+    /// (api/data/servers) is fetched, each online server's latency measured (<see cref="Ping"/>), and the result
+    /// replaces it and is cached for the next start. Quick Login, Bot Manager's server list, Auto Relogin and the Server
     /// Selection screen's Ping Indicator read it.
     /// </summary>
     public static class ServerDirectory
     {
         #region Fields
 
-        public const string FileName = "cached-metadata.json";
+        public const string CacheName = "servers";
         public const string ListUrl = "https://game.aq.com/game/api/data/servers";
 
         private const int PingTimeout = 2000;
 
         // SmartFox's version check as the game sends it (SmartFoxClient.handleSocketConnection), ending in a zero byte.
         private static readonly byte[] VersionCheck = System.Text.Encoding.UTF8.GetBytes("<msg t='sys'><body action='verChk' r='0'><ver v='157' /></body></msg>\0");
+
+        private static readonly TaskCompletionSource<bool> _firstList = new TaskCompletionSource<bool>();
 
         private static Task _loading;
 
@@ -36,7 +39,8 @@ namespace Grimoire.Tools
         #region Events
 
         /// <summary>
-        /// Raised once, on the thread that started <see cref="Load"/>, when the list and its pings are in.
+        /// Raised on the thread that started <see cref="Load"/> each time a list is in: once for the cached list (if there
+        /// is one), and once for the live list with its fresh pings.
         /// </summary>
         public static event Action<Server[]> Loaded;
 
@@ -55,12 +59,18 @@ namespace Grimoire.Tools
         #region Methods
 
         /// <summary>
-        /// Starts the one-time load. Calling it again returns the same task. A failure (no internet, the game's site
-        /// down) is logged and leaves the list empty, so the login response fills it as before.
+        /// Starts the one-time load, and returns a task that completes as soon as a list is available: the cached one at
+        /// once, otherwise the live one (or nothing, if the fetch fails with no cache). The live fetch carries on after
+        /// that. A failed fetch (no internet, the game's site down) is logged and keeps the cached list, or leaves the
+        /// list empty so the login response fills it as before.
         /// </summary>
         public static Task Load()
         {
-            return _loading ?? (_loading = LoadOnce());
+            if (_loading == null)
+            {
+                _loading = LoadOnce();
+            }
+            return _firstList.Task;
         }
 
         /// <summary>
@@ -133,20 +143,58 @@ namespace Grimoire.Tools
             }
         }
 
+        // The cache keeps the game's own server objects, each with the ping measured for it, so the cached list reads back
+        // exactly like a fetched one.
         private static async Task LoadOnce()
         {
+            LoadCached();
             try
             {
-                Server[] servers = await Fetch();
+                JObject[] fetched = await Fetch();
+                Server[] servers = fetched.Select(Server.FromJson).ToArray();
                 await Task.WhenAll(servers.Where(s => s.IsOnline).Select(async s => s.Ping = await Ping(s.Ip, s.Port)));
-                Servers = servers;
-                WriteCache(servers);
-                Loaded?.Invoke(servers);
+                for (int i = 0; i < fetched.Length; i++)
+                {
+                    fetched[i]["ping"] = servers[i].Ping;
+                }
+                Publish(servers);
+                Cache.Write(CacheName, ListUrl, new JArray(fetched));
             }
             catch (Exception ex)
             {
                 ErrorReporter.Log("loading the server list at startup", ex);
             }
+            finally
+            {
+                _firstList.TrySetResult(true);
+            }
+        }
+
+        private static void LoadCached()
+        {
+            if (!Cache.TryRead(CacheName, out JToken data, out _))
+            {
+                return;
+            }
+            Server[] servers = data.OfType<JObject>().Select(FromCache).Where(s => s.Name != null).ToArray();
+            if (servers.Length > 0)
+            {
+                Publish(servers);
+            }
+        }
+
+        private static Server FromCache(JObject cached)
+        {
+            Server server = Server.FromJson(cached);
+            server.Ping = cached.Value<int?>("ping") ?? -1;
+            return server;
+        }
+
+        private static void Publish(Server[] servers)
+        {
+            Servers = servers;
+            _firstList.TrySetResult(true);
+            Loaded?.Invoke(servers);
         }
 
         // Sends the version check and returns the milliseconds until the answer's closing zero byte, or -1.
@@ -176,37 +224,14 @@ namespace Grimoire.Tools
 
         // The game's site refuses requests that carry no User-Agent (403). The list is fetched with the Launcher User
         // Agent, the same one the game's own requests carry.
-        private static async Task<Server[]> Fetch()
+        private static async Task<JObject[]> Fetch()
         {
             using (HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) })
             {
                 client.DefaultRequestHeaders.UserAgent.ParseAdd(LauncherIdentity.UserAgent);
                 string json = await client.GetStringAsync(ListUrl + "?v=" + DateTime.UtcNow.Ticks);
-                return JArray.Parse(json).OfType<JObject>().Select(Server.FromJson).Where(s => s.Name != null).ToArray();
+                return JArray.Parse(json).OfType<JObject>().Where(o => o.Value<string>("sName") != null).ToArray();
             }
-        }
-
-        private static void WriteCache(Server[] servers)
-        {
-            JObject cache = new JObject
-            {
-                ["loadedAt"] = DateTime.UtcNow.ToString("o"),
-                ["source"] = ListUrl,
-                ["servers"] = new JArray(servers.Select(s => new JObject
-                {
-                    ["name"] = s.Name,
-                    ["ip"] = s.Ip,
-                    ["port"] = s.Port,
-                    ["online"] = s.IsOnline,
-                    ["players"] = s.PlayerCount,
-                    ["maxPlayers"] = s.MaxCount,
-                    ["memberOnly"] = s.IsMemberOnly,
-                    ["chatRestricted"] = s.IsChatRestricted,
-                    ["language"] = s.Language,
-                    ["pingMs"] = s.Ping
-                }))
-            };
-            JsonFile.Write(System.IO.Path.Combine(AppConfig.Folder, FileName), cache);
         }
 
         #endregion

@@ -541,6 +541,7 @@
     <Compile Include="Utils\ConfigKeyMap.cs" />
     <Compile Include="Utils\FastTravelList.cs" />
     <Compile Include="Utils\JsonFile.cs" />
+    <Compile Include="Utils\Cache.cs" />
     <Compile Include="Utils\ShortcutStore.cs" />
     <Compile Include="Utils\LegacyConfigImport.cs" />
     <Compile Include="Program.cs" />
