@@ -576,7 +576,6 @@
         {
             Anonymous.onAdded(e);
             HiddenChatLines.onAdded(e.target);
-            ServerPings.onAdded(e.target);
             switch (e.target.name)
             {
                 case "mcLogin":
@@ -600,6 +599,9 @@
                     }
 
                     Client.shiftBackgrounds(BackgroundIndex, BackgroundIndex, BackgroundIndex);
+                    return;
+                case "ServerList":
+                    ServerPings.onListAdded(e.target);
                     return;
             }
         }
