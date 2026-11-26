@@ -113,13 +113,14 @@ package grimoire.game
         // This function returns the bank item with the given name, or null.
         public static function getItem(itemName:String):Object
         {
+            var key:String = Root.nameKey(itemName);
             var item:Object;
             var bankItems:* = (game.world.bankinfo == null) ? null : game.world.bankinfo.items;
             if ((bankItems != null) && (bankItems.length > 0))
             {
                 for each (item in bankItems)
                 {
-                    if (Root.nameKey(item.sName) == Root.nameKey(itemName))
+                    if (Root.nameKey(item.sName) == key)
                     {
                         return item;
                     }

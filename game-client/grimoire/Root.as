@@ -29,6 +29,8 @@ package grimoire
         public static var ShouldBeAnonymous:String;
         public static var funcYes:Function;
         public static var funcNo:Function;
+        // The curly and look-alike quotes nameKey makes straight; names without them skip the replaces.
+        private static const QUOTES:RegExp = /[‘’‚‛ʼ′´“”„‟″]/;
         private const sURL:String = "https://game.aq.com/game/";
         private const versionURL:String = (sURL + "api/data/gameversion");
         private static var objLogin:Object = new Object();
@@ -90,7 +92,12 @@ package grimoire
         // names copied from the Wiki carry curly ones.
         public static function nameKey(name:String):String
         {
-            return (name == null) ? null : name.toLowerCase().replace(/[‘’‚‛ʼ′´]/g, "'").replace(/[“”„‟″]/g, "\"");
+            if (name == null)
+            {
+                return null;
+            }
+            var lower:String = name.toLowerCase();
+            return QUOTES.test(lower) ? lower.replace(/[‘’‚‛ʼ′´]/g, "'").replace(/[“”„‟″]/g, "\"") : lower;
         }
 
         // This function sets the frame rate, with an in-game notice unless notify is false (the FPS Limiter's changes

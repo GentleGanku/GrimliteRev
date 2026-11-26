@@ -110,6 +110,7 @@ package grimoire.game
         {
             var mon:Object;
             var monName:String;
+            var key:String = Root.nameKey(name);
             var monster:Object = game.world.getMonstersByCell(game.world.strFrame);
             for each (mon in monster)
             {
@@ -118,7 +119,7 @@ package grimoire.game
                     if (name)
                     {
                         monName = Root.nameKey(mon.pMC.pname.ti.text);
-                        if (((monName.indexOf(Root.nameKey(name)) > -1) || (name == "*")) && (mon.dataLeaf.intState > 0))
+                        if (((monName.indexOf(key) > -1) || (name == "*")) && (mon.dataLeaf.intState > 0))
                         {
                             return mon;
                         }
@@ -138,12 +139,13 @@ package grimoire.game
         // This function returns the first living monster in the cell whose name contains name, or null.
         public static function getMonsterByName(name:String):Object
         {
+            var key:String = Root.nameKey(name);
             var monster:Object;
             var monName:String;
             for each (monster in game.world.getMonstersByCell(game.world.strFrame))
             {
                 monName = Root.nameKey(monster.pMC.pname.ti.text);
-                if ((((monName.indexOf(Root.nameKey(name)) > -1) || (name == "*")) && (monster.dataLeaf.intState > 0)))
+                if ((((monName.indexOf(key) > -1) || (name == "*")) && (monster.dataLeaf.intState > 0)))
                 {
                     return monster;
                 }
@@ -168,11 +170,14 @@ package grimoire.game
         {
             var pads:Array = [];
             var i:int = 0;
-            while (i < game.world.map.numChildren)
+            var map:* = game.world.map;
+            var child:*;
+            while (i < map.numChildren)
             {
-                if (game.world.map.getChildAt(i).toString().split(" ")[1].toLowerCase().indexOf("pad") > -1)
+                child = map.getChildAt(i);
+                if (child.toString().split(" ")[1].toLowerCase().indexOf("pad") > -1)
                 {
-                    pads.push(game.world.map.getChildAt(i).name);
+                    pads.push(child.name);
                 }
                 i++;
             }
@@ -190,27 +195,30 @@ package grimoire.game
             var mapItems:Array = [];
             var ID:int = 0;
             var i:int = 0;
-            while (i < game.world.map.numChildren)
+            var map:* = game.world.map;
+            var child:*;
+            while (i < map.numChildren)
             {
+                child = map.getChildAt(i);
                 try
                 {
-                    game.world.map.getChildAt(i)["componentInspectorSetting"] = true;
+                    child["componentInspectorSetting"] = true;
                 }
                 catch(err:Error){}
-                if ("mapItem" in game.world.map.getChildAt(i) && ID != game.world.map.getChildAt(i).mapItem)
+                if ("mapItem" in child && ID != child.mapItem)
                 {
                     mapItem = new Object();
-                    mapItem.ID = game.world.map.getChildAt(i).mapItem;
-                    mapItem.name = game.world.map.getChildAt(i).strName.replace(/(^[a-z]|\s[a-z])/g, function():String{ return arguments[1].toUpperCase(); });
-                    mapItem.qID = game.world.map.getChildAt(i).intQuest;
-                    mapItem.itemName = game.world.map.getChildAt(i).strItemName;
-                    mapItem.collectMsg = game.world.map.getChildAt(i).strCollectMsg;
+                    mapItem.ID = child.mapItem;
+                    mapItem.name = child.strName.replace(/(^[a-z]|\s[a-z])/g, function():String{ return arguments[1].toUpperCase(); });
+                    mapItem.qID = child.intQuest;
+                    mapItem.itemName = child.strItemName;
+                    mapItem.collectMsg = child.strCollectMsg;
                     mapItems.push(mapItem);
-                    ID = game.world.map.getChildAt(i).mapItem;
+                    ID = child.mapItem;
                 }
                 try
                 {
-                    game.world.map.getChildAt(i)["componentInspectorSetting"] = false;
+                    child["componentInspectorSetting"] = false;
                 }
                 catch(err:Error){}
                 i++;

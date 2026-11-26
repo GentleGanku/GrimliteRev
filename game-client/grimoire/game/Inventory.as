@@ -22,10 +22,11 @@ package grimoire.game
         // This function returns the inventory item with the given name, or null.
         public static function getItem(itemName:String):Object
         {
+            var key:String = Root.nameKey(itemName);
             var item:Object;
             for each (item in game.world.myAvatar.items)
             {
-                if (Root.nameKey(item.sName) == Root.nameKey(itemName))
+                if (Root.nameKey(item.sName) == key)
                 {
                     return item;
                 }
@@ -74,10 +75,11 @@ package grimoire.game
         // This function returns the temporary item with the given name, or null.
         public static function getTempItem(itemName:String):Object
         {
+            var key:String = Root.nameKey(itemName);
             var item:Object;
             for each (item in game.world.myAvatar.tempitems)
             {
-                if (Root.nameKey(item.sName) == Root.nameKey(itemName))
+                if (Root.nameKey(item.sName) == key)
                 {
                     return item;
                 }

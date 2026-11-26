@@ -23,6 +23,7 @@ package grimoire.game
             var children:int;
             var dItemName:String;
             var bool:String = Root.falseString;
+            var key:String = Root.nameKey(itemName);
             if (game.litePreference.data.bCustomDrops)
             {
                 source = customDropList();
@@ -33,7 +34,7 @@ package grimoire.game
                     if (child.itemObj)
                     {
                         dItemName = Root.nameKey(child.itemObj.sName);
-                        if (dItemName == Root.nameKey(itemName))
+                        if (dItemName == key)
                         {
                             bool = Root.trueString;
                             break;
@@ -48,7 +49,7 @@ package grimoire.game
                 while (i < children)
                 {
                     child = game.ui.dropStack.getChildAt(i);
-                    if (Root.nameKey(child.cnt.strName.text) == Root.nameKey(itemName))
+                    if (Root.nameKey(child.cnt.strName.text) == key)
                     {
                         bool = Root.trueString;
                         break;
