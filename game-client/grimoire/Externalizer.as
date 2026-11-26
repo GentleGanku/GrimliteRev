@@ -5,12 +5,10 @@ package grimoire
     import grimoire.network.Packets;
     import grimoire.game.Anonymous;
     import grimoire.game.AntiAfk;
-    import grimoire.game.Aura;
     import grimoire.game.Bank;
     import grimoire.game.Client;
     import grimoire.game.DropStack;
     import grimoire.game.HiddenChatLines;
-    import grimoire.game.House;
     import grimoire.game.Inventory;
     import grimoire.game.Player;
     import grimoire.game.Quest;
@@ -18,7 +16,6 @@ package grimoire
     import grimoire.game.Setting;
     import grimoire.game.Shop;
     import grimoire.game.Skill;
-    import grimoire.game.TempInventory;
     import grimoire.game.World;
 
     public class Externalizer
@@ -189,9 +186,9 @@ package grimoire
             this.addCallback("getRange", Skill.getRange);
 
             // Aura
-            this.addCallback("isAuraWithStrValActive", Aura.isAuraWithStrValActive);
-            this.addCallback("auraComparison", Aura.auraComparison);
-            this.addCallback("isAuraActive", Aura.isAuraActive);
+            this.addCallback("isAuraWithStrValActive", Skill.isAuraWithStrValActive);
+            this.addCallback("auraComparison", Skill.auraComparison);
+            this.addCallback("isAuraActive", Skill.isAuraActive);
 
             // Client
             this.addCallback("LoadTravelTriggers", Client.loadTravelTriggers);
@@ -232,12 +229,12 @@ package grimoire
             this.addCallback("UsedMiscSlots", Inventory.usedMiscSlots);
 
             // TempInventory
-            this.addCallback("ItemIsInTemp", TempInventory.isItemInTemp);
-            this.addCallback("GetTempItems", TempInventory.tempItems);
+            this.addCallback("ItemIsInTemp", Inventory.isItemInTemp);
+            this.addCallback("GetTempItems", Inventory.tempItems);
 
             // House
-            this.addCallback("GetHouseItems", House.houseItems);
-            this.addCallback("HouseSlots", House.houseSlots);
+            this.addCallback("GetHouseItems", Inventory.houseItems);
+            this.addCallback("HouseSlots", Inventory.houseSlots);
 
             // Test
             this.addCallback("GetCellPlayers", World.GetCellPlayers);

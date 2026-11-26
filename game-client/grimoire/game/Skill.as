@@ -2,6 +2,7 @@
 {
     import grimoire.Root;
 
+    // The player's skills and the auras on the player or their target.
     public class Skill
     {
         // #region Fields
@@ -13,25 +14,26 @@
 
         // #region Methods
 
-        // This function returns a number for whether all of the player's skills are available or not.
+        // This function returns the milliseconds until all four attack skills are ready, 0 when they are.
         public static function allSkillsAvailable():int
         {
             return Math.max(skillReady(game.world.actions.active[1]), skillReady(game.world.actions.active[2]), skillReady(game.world.actions.active[3]), skillReady(game.world.actions.active[4]));
         }
 
-        // This function returns a number for whether the player's corresponding skill is available or not.
+        // This function returns the milliseconds until the skill at index is ready, 0 when it is.
         public static function isSkillReady(index:String):int
         {
             return skillReady(game.world.actions.active[parseInt(index)]);
         }
 
-        // This function returns a boolean whether the player's corresponding skill is available or not.
+        // This function returns whether the skill at index is off cooldown.
         public static function isSkillAvailable(index:String):String
         {
             return (skillAvailability(game.world.actions.active[parseInt(index)])) ? Root.trueString : Root.falseString;
         }
 
-        // This function executes the corresponding skill.
+        // This function uses the skill at index on the target, or on the player for self and friendly skills, when it
+        // is ready, affordable and unlocked.
         public static function skillAction(index:String):void
         {
             var skill:Object = game.world.actions.active[parseInt(index)];
@@ -61,7 +63,7 @@
             }
         }
 
-        // This function fills the skillRange string with the skills' original range.
+        // This function keeps the six skills' original ranges in skillRange, separated by semicolons.
         public static function getRange():void
         {
             var i:int = 0;
@@ -73,7 +75,84 @@
             }
         }
 
-        // This function returns a boolean whether the corresponding skill is available or not.
+        // This function returns whether the named aura is on the player ("Self") or on their target.
+        public static function isAuraActive(target:String, auraName:String):String
+        {
+            var aLeaf:Object = getAuras(target);
+            var aura:Object;
+            var bool:String = Root.falseString;
+            for each (aura in aLeaf)
+            {
+                if (aura.nam.toLowerCase() == auraName.toLowerCase())
+                {
+                    bool = Root.trueString;
+                    break;
+                }
+            }
+            return bool;
+        }
+
+        // This function returns whether the named aura is active with the given text value.
+        public static function isAuraWithStrValActive(target:String, auraName:String, auraValue:String):String
+        {
+            var aLeaf:Object = getAuras(target);
+            var aura:Object;
+            var bool:String = Root.falseString;
+            for each (aura in aLeaf)
+            {
+                if ((aura.nam.toLowerCase() == auraName.toLowerCase()) && ((aura.val == null) || (aura.val == "undefined") || (aura.val == "")))
+                {
+                    bool = Root.falseString;
+                    break;
+                }
+                if ((aura.nam.toLowerCase() == auraName.toLowerCase()) && (aura.val.toLowerCase() == auraValue.toLowerCase()))
+                {
+                    bool = Root.trueString;
+                    break;
+                }
+            }
+            return bool;
+        }
+
+        // This function returns whether the named aura's value is Greater, Less or Equal to auraValue. Both are compared
+        // as numbers, since comparing toFixed strings made 9 greater than 10.
+        public static function auraComparison(target:String, comp:String, auraName:String, auraValue:int):String
+        {
+            var aLeaf:Object = getAuras(target);
+            var aura:Object;
+            var value:Number;
+            var bool:String = Root.falseString;
+            for each (aura in aLeaf)
+            {
+                if (aura.nam.toLowerCase() == auraName.toLowerCase())
+                {
+                    if ((aura.val == null) || (aura.val == "undefined") || (aura.val == ""))
+                    {
+                        bool = Root.falseString;
+                        break;
+                    }
+                    value = Number(Number(aura.val).toFixed(0));
+                    if ((comp == "Greater") && (value > auraValue))
+                    {
+                        bool = Root.trueString;
+                        break;
+                    }
+                    else if ((comp == "Less") && (value < auraValue))
+                    {
+                        bool = Root.trueString;
+                        break;
+                    }
+                    else if ((comp == "Equal") && (value == auraValue))
+                    {
+                        bool = Root.trueString;
+                        break;
+                    }
+                }
+            }
+            return bool;
+        }
+
+        // This function returns whether a skill is off its cooldown (haste included) and the global cooldown.
         private static function skillAvailability(skill:*):Boolean
         {
             var cooldown:int;
@@ -107,7 +186,7 @@
             return false;
         }
 
-        // This function returns a number for whether the skill is ready or not.
+        // This function returns the milliseconds until a skill is ready, the longer of its cooldown and the global one.
         private static function skillReady(skill:*):int
         {
             var cooldown:Number = NaN;
@@ -133,6 +212,14 @@
                 skillLeft = 0;
             }
             return Math.max(globalLeft, skillLeft);
+        }
+
+        // This function returns the auras on the player ("Self") or on their target, or null when there is none.
+        private static function getAuras(target:String):Object
+        {
+            var avatar:* = game.world.myAvatar;
+            var owner:* = (avatar == null) ? null : ((target == "Self") ? avatar : avatar.target);
+            return (owner == null) ? null : owner.dataLeaf.auras;
         }
 
         // #endregion
