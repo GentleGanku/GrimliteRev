@@ -1,4 +1,4 @@
-﻿package grimoire.tools
+package grimoire.network
 {
     import flash.events.Event;
 

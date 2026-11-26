@@ -1,6 +1,8 @@
-﻿package grimoire
+package grimoire
 {
     import flash.external.ExternalInterface;
+    import grimoire.network.Network;
+    import grimoire.network.Packets;
     import grimoire.game.Anonymous;
     import grimoire.game.AntiAfk;
     import grimoire.game.Aura;
@@ -10,7 +12,6 @@
     import grimoire.game.HiddenChatLines;
     import grimoire.game.House;
     import grimoire.game.Inventory;
-    import grimoire.game.Network;
     import grimoire.game.Player;
     import grimoire.game.Quest;
     import grimoire.game.ServerPings;
@@ -28,20 +29,20 @@
         public function init(root:Root):void
         {
             // Root
-            this.addCallback("selectArrayObjects", Root.selectArrayObjects);
-            this.addCallback("callGameFunction", Root.callGameFunction);
-            this.addCallback("callGameFunction0", Root.callGameFunction);
-            this.addCallback("sendClientPacket", Root.sendClientPacket);
-            this.addCallback("setGameObject", Root.setGameObject);
-            this.addCallback("getGameObject", Root.getGameObject);
-            this.addCallback("getGameObjectS", Root.getGameObjectS);
+            this.addCallback("selectArrayObjects", Packets.selectArrayObjects);
+            this.addCallback("callGameFunction", Packets.callGameFunction);
+            this.addCallback("callGameFunction0", Packets.callGameFunction);
+            this.addCallback("sendClientPacket", Packets.sendClientPacket);
+            this.addCallback("setGameObject", Packets.setGameObject);
+            this.addCallback("getGameObject", Packets.getGameObject);
+            this.addCallback("getGameObjectS", Packets.getGameObjectS);
             this.addCallback("GameMessage", Root.gameMessage);
             this.addCallback("GamePopup", Root.gamePopup);
             this.addCallback("setTitle", Root.setTitle);
-            this.addCallback("Username", Root.Username);
-            this.addCallback("Password", Root.Password);
+            this.addCallback("Username", Network.Username);
+            this.addCallback("Password", Network.Password);
             this.addCallback("SetFPS", Root.setFPS);
-            this.addCallback("isNull", Root.isNull);
+            this.addCallback("isNull", Packets.isNull);
 
             // Network
             this.addCallback("IsTemporarilyKicked", Network.isTemporarilyKicked);
@@ -194,14 +195,14 @@
 
             // Client
             this.addCallback("LoadTravelTriggers", Client.loadTravelTriggers);
-            this.addCallback("StartLatencyTimer", Client.startLatencyTimer);
-            this.addCallback("IsClientLoading", Client.isClientLoading);
+            this.addCallback("StartLatencyTimer", Network.startLatencyTimer);
+            this.addCallback("IsClientLoading", Network.isClientLoading);
             this.addCallback("DisplayCharPage", Client.displayCharPage);
-            this.addCallback("InConnStage", Client.inConnStage);
-            this.addCallback("ServerLabel", Client.serverLabel);
-            this.addCallback("LoginLabel", Client.loginLabel);
-            this.addCallback("GameLabel", Client.gameLabel);
-            this.addCallback("InGame", Client.inGame);
+            this.addCallback("InConnStage", Network.inConnStage);
+            this.addCallback("ServerLabel", Network.serverLabel);
+            this.addCallback("LoginLabel", Network.loginLabel);
+            this.addCallback("GameLabel", Network.gameLabel);
+            this.addCallback("InGame", Network.inGame);
             this.addCallback("shiftBackgrounds", Client.shiftBackgrounds);
             this.addCallback("setBackgroundIndex", Client.setBackgroundIndex);
             this.addCallback("setAnonymousMode", Anonymous.setMode);

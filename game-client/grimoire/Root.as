@@ -1,8 +1,8 @@
-﻿package grimoire
+package grimoire
 {
     import grimoire.backgrounds.*;
     import grimoire.game.*;
-    import grimoire.tools.*;
+    import grimoire.network.*;
 
     import flash.display.*;
     import flash.events.*;
@@ -18,8 +18,6 @@
 
         public static const trueString:String = '"True"';
         public static const falseString:String = '"False"';
-        public static var username:String;
-        public static var password:String;
         public static var Game:MovieClip;
         public static var instance:Root;
         public static var GameStage:Stage;
@@ -32,12 +30,8 @@
         public static var MainBackground:MovieClip;
         public static var StandbyBackground:MovieClip;
         public static var LoaderBackground:MovieClip;
-        private static const RECEIVED_PREFIX:String = "[ RECEIVED ]: ";
-        // Most traffic is received, so that prefix is tried first.
-        private static const DEBUG_PREFIXES:Array = [RECEIVED_PREFIX, "[Sending - STR]: ", "[Sending - JSON]: ", "[Sending]: "];
         private const sURL:String = "https://game.aq.com/game/";
         private const versionURL:String = (sURL + "api/data/gameversion");
-        private static var _handler:*;
         private static var objLogin:Object = new Object();
         private var loginURL:* = (sURL + "api/login/now");
         private var external:Externalizer;
@@ -86,18 +80,6 @@
                 }
             });
             timer.start();
-        }
-
-        // This function returns the username of the player.
-        public static function Username():String
-        {
-            return quote(username);
-        }
-
-        // This function returns the password of the player.
-        public static function Password():String
-        {
-            return quote(password);
         }
 
         // This function returns a value as a JSON string for the callbacks whose C# side decodes the result as JSON.
@@ -156,172 +138,6 @@
         public static function gamePopup(text:String, red:Boolean=false):void
         {
             Game.addUpdate(text, red);
-        }
-
-        // This function sends a packet to the game client.
-        public static function sendClientPacket(packet:String, type:String):void
-        {
-            var cls:Class;
-            if (_handler == null)
-            {
-                cls = Class(gameDomain.getDefinition("it.gotoandplay.smartfoxserver.handlers.ExtHandler"));
-                _handler = new cls(Game.sfc);
-            }
-            if (type == "xml")
-            {
-                xmlReceived(packet);
-            }
-            else if (type == "json")
-            {
-                jsonReceived(packet);
-            }
-            else if (type == "str")
-            {
-                strReceived(packet);
-            }
-        }
-
-        // This function sends a packet in XML-type.
-        public static function xmlReceived(packet:String):void
-        {
-            _handler.handleMessage(new XML(packet), "xml");
-        }
-
-        // This function sends a packet in JSON-type.
-        public static function jsonReceived(packet:String):void
-        {
-            _handler.handleMessage(JSON.parse(packet)["b"], "json");
-        }
-
-        // This function sends a packet in XT-type.
-        public static function strReceived(packet:String):void
-        {
-            var array:Array = packet.substr(1, (packet.length - 2)).split("%");
-            _handler.handleMessage(array.splice(1, (array.length - 1)), "str");
-        }
-
-        // This function calls a game function.
-        public static function callGameFunction(path:String, ... args):String
-        {
-            var parts:Array = path.split(".");
-            var funcName:String = parts.pop();
-            var obj:* = _getObjectA(Root.Game, parts);
-            var func:Function = (obj[funcName] as Function);
-            return JSON.stringify(func.apply(null, args));
-        }
-
-        public static function selectArrayObjects(path:String, selector:String):String
-        {
-            var obj:* = _getObjectS(Root.Game, path);
-            if ((!(obj is Array)))
-            {
-                return "";
-            }
-            var array:Array = (obj as Array);
-            var narray:Array = new Array();
-            var j:int;
-            while (j < array.length)
-            {
-                narray.push(_getObjectS(array[j], selector));
-                j++;
-            }
-            return JSON.stringify(narray);
-        }
-
-        public static function _getObjectA(root:*, parts:Array):*
-        {
-            var i:int;
-            var obj:* = root;
-            i = 0;
-            while (i < parts.length)
-            {
-                obj = obj[parts[i]];
-                i++;
-            }
-            return obj;
-        }
-
-        public static function _getObjectS(root:*, path:String):*
-        {
-            return _getObjectA(root, path.split("."));
-        }
-
-        public static function getGameObject(path:String):String
-        {
-            var obj:* = _getObjectS(Root.Game, path);
-            return JSON.stringify(obj);
-        }
-
-        // This function returns a static member of the game's document class, such as "loginInfo.strUsername".
-        public static function getGameObjectS(path:String):String
-        {
-            return JSON.stringify(_getObjectS(gameDomain.getDefinition("Game"), path));
-        }
-
-        public static function setGameObject(path:String, value:*):void
-        {
-            var parts:Array = path.split(".");
-            var varName:String = parts.pop();
-            var obj:* = _getObjectA(Root.Game, parts);
-            obj[varName] = value;
-        }
-
-        public static function isNull(path:String):String
-        {
-            try
-            {
-                return (_getObjectS(Root.Game, path) == null).toString();
-            }
-            catch (ex:Error) {}
-            return "true";
-        }
-
-        // This function forwards each SmartFox debug message to C# once: extension messages as "xtPacket" first, 
-        // then every message as "packet", after keeping the bridge's ping and login state. It replaces
-        // two listeners that each searched and filtered the same message. The player's own AFK request (/afk or the AFK
-        // toggle) is noted for Anti-AFK.
-        public function onDebugMessage(e:*):void
-        {
-            var message:String = e.params.message;
-            var packet:String = this.filter(message);
-            if ((message.indexOf("[Sending - STR]: %xt%zm%afk%") > -1) && (message.indexOf("%true%") > -1))
-            {
-                AntiAfk.onManualAfk();
-            }
-            else if (message.indexOf("%xt%loginResponse%") > -1)
-            {
-                grimoire.game.Bank.loaded = false;
-            }
-            else if (message.indexOf('"cmd":"loadInventoryBig"') > -1)
-            {
-                isLoggedIn = true;
-            }
-            else if (message.indexOf("<msg t='sys'><body action='logout' r='0'></body></msg>") > -1)
-            {
-                isLoggedIn = false;
-            }
-
-            this.forward((message.indexOf("%xt%zm%") > -1) ? "xtPacket" : "packet", packet);
-        }
-
-        public function onExtensionResponse(packet:*):void
-        {
-            if (packet.params.type == "str")
-            {
-                if (packet.params.dataObj[0] == "uotls")
-                {
-                    AntiAfk.onUserUpdate(packet.params.dataObj[2], packet.params.dataObj[3]);
-                }
-            }
-
-            if (DebugMode)
-            {
-                trace("DEBUG: " + JSON.stringify(packet));
-            }
-            else
-            {
-                ExternalInterface.call("pext", JSON.stringify(packet));
-            }
         }
 
         // This function initializes the super objects.
@@ -454,8 +270,8 @@
             Game.loginLoader.addEventListener(Event.COMPLETE, this.onLoginComplete);
             Game.sfc.debug = true;
             Game.sfc.addEventListener(SFSEvent.onConnectionLost, this.onDisconnect);
-            Game.sfc.addEventListener(SFSEvent.onExtensionResponse, this.onExtensionResponse);
-            Game.sfc.addEventListener(SFSEvent.onDebugMessage, this.onDebugMessage);
+            Game.sfc.addEventListener(SFSEvent.onExtensionResponse, Packets.onExtensionResponse);
+            Game.sfc.addEventListener(SFSEvent.onDebugMessage, Packets.onDebugMessage);
             gameDomain = LoaderInfo(e.target).applicationDomain;
             this.external = new Externalizer();
             this.external.init(this);
@@ -493,20 +309,19 @@
                 case "btnLogin":
                     if (!Game.mcCharSelect)
                     {
-                        username = Game.mcLogin.ni.text;
-                        password = Game.mcLogin.pi.text;
+                        Network.captureLogin();
                     }
                     else
                     {
                         Game.mcCharSelect.btnLogin.removeEventListener(MouseEvent.CLICK, Game.mcCharSelect.onBtnLogin);
-                        onCharBtnClick("Login");
+                        Network.onCharBtnClick("Login");
                     }
                     return;
                 case "btnServer":
                     if (Game.mcCharSelect)
                     {
                         Game.mcCharSelect.btnServer.removeEventListener(MouseEvent.CLICK, Game.mcCharSelect.onBtnServer);
-                        onCharBtnClick("Server");
+                        Network.onCharBtnClick("Server");
                     }
                     return;
                 case "charPage":
@@ -559,8 +374,7 @@
                 case "pi":
                     if (e.keyCode == Keyboard.ENTER)
                     {
-                        username = Game.mcLogin.ni.text;
-                        password = Game.mcLogin.pi.text;
+                        Network.captureLogin();
                     }
                     break;
             }
@@ -579,7 +393,7 @@
             switch (e.target.name)
             {
                 case "mcLogin":
-                    Client.setLoginScreenShown(true);
+                    Network.setLoginScreenShown(true);
                     if (BackgroundIndex < 0)
                     {
                         return;
@@ -610,75 +424,7 @@
         {
             if (e.target.name == "mcLogin")
             {
-                Client.setLoginScreenShown(false);
-            }
-        }
-
-        private function onCharBtnClick(btn:String):void
-        {
-            if (btn == "Login")
-            {
-                var server:String = Game.mcCharSelect.mngr.displayAvts[Game.mcCharSelect.pos].server;
-            }
-            username = Game.mcCharSelect.mngr.displayAvts[Game.mcCharSelect.pos].loginInfo.strUsername;
-            password = Game.mcCharSelect.mngr.displayAvts[Game.mcCharSelect.pos].loginInfo.strPassword;
-            var loginData:* = Game.mcCharSelect.mngr.displayAvts[Game.mcCharSelect.pos].loginInfo;
-            if (loginData.bAsk)
-            {
-                Game.mcCharSelect.utl.close(1);
-                Game.mcCharSelect.passwordui.pos = Game.mcCharSelect.pos;
-                Game.mcCharSelect.passwordui.bCharOpts = false;
-                Game.mcCharSelect.passwordui.visible = true;
-            }
-            else
-            {
-                Game.removeAllChildren();
-                Game.gotoAndPlay("Login");
-                Game.login(username, password);
-                if (btn == "Login")
-                {
-                    waitFor(Network.areServersLoaded, Network.connect, [server])
-                }
-            }
-        }
-
-        // This function strips the prefix that SmartFoxClient.debugMessage puts on a message ("[ RECEIVED ]: ",
-        // "[Sending - STR]: ", "[Sending - JSON]: " or "[Sending]: ") and the ", (len: n)" it adds after a received one.
-        // Only the start and the end are touched, so a packet whose text contains one of these markers, such as a chat
-        // line, arrives whole. lastIndexOf(prefix, 0) looks at position 0 only, where indexOf would scan the whole packet.
-        private function filter(message:String):String
-        {
-            var prefix:String;
-            var end:int;
-            for each (prefix in DEBUG_PREFIXES)
-            {
-                if (message.lastIndexOf(prefix, 0) == 0)
-                {
-                    message = message.substr(prefix.length);
-                    if (prefix == RECEIVED_PREFIX)
-                    {
-                        end = message.lastIndexOf(", (len: ");
-                        if (end > -1)
-                        {
-                            message = message.slice(0, end);
-                        }
-                    }
-                    return message;
-                }
-            }
-            return message;
-        }
-
-        // This function sends a packet to C# under the corresponding call name, or traces it in debug mode.
-        private function forward(name:String, packet:String):void
-        {
-            if (DebugMode)
-            {
-                trace("DEBUG: " + packet);
-            }
-            else
-            {
-                ExternalInterface.call(name, packet);
+                Network.setLoginScreenShown(false);
             }
         }
 

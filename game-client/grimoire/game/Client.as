@@ -1,4 +1,4 @@
-﻿package grimoire.game
+package grimoire.game
 {
     import flash.ui.Keyboard;
     import flash.display.MovieClip;
@@ -18,95 +18,15 @@
         public static var cTravelTriggers:String = "";
         public static var funcYes:Function;
         public static var funcNo:Function;
-        public static var latency:Number;
-        // The connection screen text that each isClientLoading type looks for.
-        private static const loadingTexts:Object = {
-            Account: "Authenticating Account Info...",
-            Client: "Initializing Client...",
-            Lobby: "Joining Lobby..",
-            Server: "Connecting to game server...",
-            Character: "Loading Character Data...",
-            Communication: "Communication with server has been lost. Please check your internet connection and try again.",
-            MapLoading: "Loading Map Files...",
-            MapLoadingStuck: "Loading Map... 100%",
-            MapLoadingError: "Loading Map Files... Failed!"
-        };
         private static var game:* = Root.Game;
         private static var charPage:*;
         private static var hookedInterface:*;
         private static var officialStandby:DisplayObject;
         private static var officialLoader:DisplayObject;
-        // Whether the Log-in or Server Selection screen was up when C# was last told.
-        private static var loginScreenShown:Boolean = false;
 
         // #endregion
 
         // #region Methods
-
-        // This function returns a boolean for whether the client is loading on the corresponding type. MapLoadingStuck also
-        // needs the back button, which the game shows 10 seconds after the last progress update (ConnDetailMC), so a map
-        // that stops at 100% counts as stuck only after that.
-        public static function isClientLoading(type:String):String
-        {
-            if (!loadingTexts.hasOwnProperty(type))
-            {
-                return Root.falseString;
-            }
-            var detail:* = game.mcConnDetail;
-            var loading:Boolean = ((detail.txtDetail.text == loadingTexts[type])
-                && ((type != "MapLoadingStuck") || detail.btnBack.visible)
-                && (detail.stage != null));
-            return loading ? Root.trueString : Root.falseString;
-        }
-
-        // This function returns a boolean for whether the client label is on the Login label or not.
-        public static function loginLabel():String
-        {
-            return (game.currentLabel == "Login" || game.currentLabel == "Select") ? Root.trueString : Root.falseString;
-        }
-
-        // This function returns a boolean for whether the client label is on the Server label or not.
-        public static function serverLabel():String
-        {
-            return (game.mcLogin.currentLabel == "Servers") ? Root.trueString : Root.falseString;
-        }
-
-        // This function returns a boolean for whether the client label is on the Game label or not.
-        public static function gameLabel():String
-        {
-            return (game.currentLabel == "Game") ? Root.trueString : Root.falseString;
-        }
-
-        // This function returns a boolean for whether the game has loaded or not.
-        public static function inGame():String
-        {
-            if (game.intChatMode)
-            {
-                return game.ui.mcInterface.ncText.visible ? Root.trueString : Root.falseString;
-            }
-            else
-            {
-                return game.ui.mcInterface.te.visible ? Root.trueString : Root.falseString;
-            }
-        }
-
-        // This function returns a boolean for whether the connection screen is visible or not.
-        public static function inConnStage():String
-        {
-            return (game.mcConnDetail.stage != null) ? Root.trueString : Root.falseString;
-        }
-
-        // This function tells C# when the Log-in or Server Selection screen (mcLogin, on the stage only during the Login frame)
-        // comes up or goes, so Private Mode can keep it out of screen captures. Root calls it when mcLogin is added to or
-        // removed from the game; it calls C# only on a change.
-        public static function setLoginScreenShown(shown:Boolean):void
-        {
-            if (shown != loginScreenShown)
-            {
-                loginScreenShown = shown;
-                ExternalInterface.call("loginScreen", shown ? "true" : "false");
-            }
-        }
 
         // This function puts the bridge's chat listeners on the game's chat input once per interface the game builds. They
         // run at a higher priority than the game's own listeners on the same fields, so they see each line first and stop
@@ -137,29 +57,6 @@
         public static function loadTravelTriggers(triggers:String):void
         {
             cTravelTriggers = triggers;
-        }
-
-        // This function executes by starting the latency timer to determine the starting point for server response's latency.
-        public static function startLatencyTimer():void
-        {
-            latency = new Date().getTime();
-        }
-
-        // This function executes by stopping the latency timer to determine the ending point for server response's latency 
-        // and calculate the difference. It sends the result back to the external interface afterhand.
-        public static function stopLatencyTimer():void
-        {
-            latency = latency - new Date().getTime();
-            latency = Math.abs(latency);
-
-            if (Root.DebugMode)
-            {
-                trace("DEBUG: " + latency + " ms");
-            }
-            else
-            {
-                ExternalInterface.call("ping", latency);
-            }
         }
 
         // This function executes by joining on a custom travel.
