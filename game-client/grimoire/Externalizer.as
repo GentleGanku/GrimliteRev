@@ -1,22 +1,22 @@
 package grimoire
 {
     import flash.external.ExternalInterface;
-    import grimoire.network.Network;
-    import grimoire.network.Packets;
-    import grimoire.game.Anonymous;
-    import grimoire.game.AntiAfk;
+    import grimoire.backgrounds.Background;
     import grimoire.game.Bank;
-    import grimoire.game.Client;
     import grimoire.game.DropStack;
-    import grimoire.game.HiddenChatLines;
     import grimoire.game.Inventory;
     import grimoire.game.Player;
     import grimoire.game.Quest;
-    import grimoire.game.ServerPings;
-    import grimoire.game.Setting;
     import grimoire.game.Shop;
     import grimoire.game.Skill;
     import grimoire.game.World;
+    import grimoire.modifiers.Anonymous;
+    import grimoire.modifiers.AntiAfk;
+    import grimoire.modifiers.Chat;
+    import grimoire.modifiers.Options;
+    import grimoire.modifiers.PingIndicator;
+    import grimoire.network.Network;
+    import grimoire.network.Packets;
 
     public class Externalizer
     {
@@ -57,17 +57,17 @@ package grimoire
             this.addCallback("Login", Network.login);
 
             // Setting
-            this.addCallback("SetInfiniteRange", Setting.toggleInfiniteRange);
-            this.addCallback("advancedOpt", Setting.toggleAdvancedOpt);
-            this.addCallback("DisableDeathAd", Setting.disableDeathAd);
-            this.addCallback("SetSkipCutscenes", Setting.skipCutscenes);
-            this.addCallback("SetEnemyMagnet", Setting.setEnemyMagnet);
-            this.addCallback("SetLagKiller", Setting.toggleLagKiller);
-            this.addCallback("dropUIOpt", Setting.toggleDropUIOpt);
-            this.addCallback("IsDropMenuOpen", Setting.isDropMenuOpen);
-            this.addCallback("DestroyPlayers", Setting.hidePlayers);
-            this.addCallback("SetWalkSpeed", Setting.setWalkSpeed);
-            this.addCallback("EnableChat", Setting.enableChat);
+            this.addCallback("SetInfiniteRange", Options.toggleInfiniteRange);
+            this.addCallback("advancedOpt", Options.toggleAdvancedOpt);
+            this.addCallback("DisableDeathAd", Options.disableDeathAd);
+            this.addCallback("SetSkipCutscenes", Options.skipCutscenes);
+            this.addCallback("SetEnemyMagnet", Options.setEnemyMagnet);
+            this.addCallback("SetLagKiller", Options.toggleLagKiller);
+            this.addCallback("dropUIOpt", Options.toggleDropUIOpt);
+            this.addCallback("IsDropMenuOpen", Options.isDropMenuOpen);
+            this.addCallback("DestroyPlayers", Options.hidePlayers);
+            this.addCallback("SetWalkSpeed", Options.setWalkSpeed);
+            this.addCallback("EnableChat", Options.enableChat);
 
             // World
             this.addCallback("GetVisibleMonstersInCell", World.getVisibleMonstersInCell);
@@ -191,22 +191,22 @@ package grimoire
             this.addCallback("isAuraActive", Skill.isAuraActive);
 
             // Client
-            this.addCallback("LoadTravelTriggers", Client.loadTravelTriggers);
+            this.addCallback("LoadTravelTriggers", Chat.loadTravelTriggers);
             this.addCallback("StartLatencyTimer", Network.startLatencyTimer);
             this.addCallback("IsClientLoading", Network.isClientLoading);
-            this.addCallback("DisplayCharPage", Client.displayCharPage);
+            this.addCallback("DisplayCharPage", World.displayCharPage);
             this.addCallback("InConnStage", Network.inConnStage);
             this.addCallback("ServerLabel", Network.serverLabel);
             this.addCallback("LoginLabel", Network.loginLabel);
             this.addCallback("GameLabel", Network.gameLabel);
             this.addCallback("InGame", Network.inGame);
-            this.addCallback("shiftBackgrounds", Client.shiftBackgrounds);
-            this.addCallback("setBackgroundIndex", Client.setBackgroundIndex);
+            this.addCallback("shiftBackgrounds", Background.shiftBackgrounds);
+            this.addCallback("setBackgroundIndex", Background.setBackgroundIndex);
             this.addCallback("setAnonymousMode", Anonymous.setMode);
             this.addCallback("setAntiAfk", AntiAfk.setEnabled);
-            this.addCallback("refreshServerPings", ServerPings.refresh);
-            this.addCallback("hideChatLines", HiddenChatLines.hide);
-            this.addCallback("stopHidingChatLines", HiddenChatLines.stop);
+            this.addCallback("refreshServerPings", PingIndicator.refresh);
+            this.addCallback("hideChatLines", Chat.hide);
+            this.addCallback("stopHidingChatLines", Chat.stop);
 
             // Bank
             this.addCallback("UsedBankSlots", Bank.usedBankSlots);

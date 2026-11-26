@@ -1,4 +1,4 @@
-package grimoire.game
+package grimoire.modifiers
 {
     import flash.display.DisplayObject;
     import flash.display.DisplayObjectContainer;

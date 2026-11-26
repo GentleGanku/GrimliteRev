@@ -2,8 +2,8 @@ package grimoire.network
 {
     import flash.external.ExternalInterface;
     import grimoire.Root;
-    import grimoire.game.AntiAfk;
     import grimoire.game.Bank;
+    import grimoire.modifiers.AntiAfk;
 
     // The traffic between C# and the game: SmartFox messages forwarded to C#, packets C# injects into the game, and
     // the dotted game-object paths C# reads, writes and calls.

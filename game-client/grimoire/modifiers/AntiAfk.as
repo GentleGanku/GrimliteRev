@@ -1,4 +1,4 @@
-﻿package grimoire.game
+package grimoire.modifiers
 {
     import flash.utils.clearTimeout;
     import flash.utils.getTimer;

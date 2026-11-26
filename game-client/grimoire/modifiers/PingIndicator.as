@@ -1,4 +1,4 @@
-﻿package grimoire.game
+package grimoire.modifiers
 {
     import flash.display.DisplayObject;
     import flash.display.Shape;
@@ -18,7 +18,7 @@
     // with no bullet glyph, and the tooltip is the bridge's own, since the game shows none on its server rows. The game
     // builds the rows in the ServerList's constructor, and the list reaches the game's ADDED listener with them filled in;
     // Refresh builds a new ServerList, which arrives the same way.
-    public class ServerPings
+    public class PingIndicator
     {
         // #region Fields
 

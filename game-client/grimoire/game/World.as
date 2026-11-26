@@ -1,6 +1,7 @@
-﻿package grimoire.game
+package grimoire.game
 {
     import grimoire.Root;
+    import grimoire.modifiers.Options;
 
     public class World
     {
@@ -9,6 +10,7 @@
         public static var mapCells:Array = [];
         public static var busy:Boolean = false;
         private static var game:* = Root.Game;
+        private static var charPage:*;
 
         // #endregion
 
@@ -285,7 +287,7 @@
                 game.world.exitCell();
                 game.world.map.gotoAndPlay("Blank");
             }
-            game.world.visible = grimoire.game.Setting._visibility;
+            game.world.visible = Options._visibility;
             if (!json)
             {
                 return cell;
@@ -334,7 +336,7 @@
         // This function returns the corresponding monster's health.
         public static function monsterHealth(monName:String):int
         {
-            var monster:Object = grimoire.game.World.getMonsterByName(monName);
+            var monster:Object = getMonsterByName(monName);
             if (monster != null)
             {
                 return monster.dataLeaf.intHP;
@@ -363,7 +365,7 @@
         // This function returns a boolean for whether the corresponding player has the corresponding class equipped or not.
         public static function isPlayerWithClass(name:String, cName:String):String
         {
-            var avatar:Object = grimoire.game.World.getAvatar(name);
+            var avatar:Object = getAvatar(name);
             var bool:String = Root.falseString;
             if ((avatar != null) && (avatar.objData.strClassName.toLowerCase() == cName.toLowerCase()))
             {
@@ -397,6 +399,14 @@
                 }
             }
             return null;
+        }
+
+        // This function opens the game's char page for the player with the given name.
+        public static function displayCharPage(name:String):void
+        {
+            var cls:Class = Class(Root.gameDomain.getDefinition("liteAssets.draw.charPage"));
+            charPage = new cls(game, name);
+            game.ui.addChild(charPage);
         }
 
         // This function executes by reloading the current map where the player is in.

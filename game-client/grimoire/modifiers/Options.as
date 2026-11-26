@@ -1,10 +1,11 @@
-﻿package grimoire.game
+package grimoire.modifiers
 {
     import flash.events.MouseEvent;
     import flash.net.SharedObject;
     import grimoire.Root;
+    import grimoire.game.Skill;
 
-    public class Setting
+    public class Options
     {
         // #region Fields
 
@@ -29,7 +30,7 @@
                 }
                 else
                 {
-                    originalRange = parseInt(grimoire.game.Skill.skillRange.split(";")[i]);
+                    originalRange = parseInt(Skill.skillRange.split(";")[i]);
                     game.world.actions.active[i].range = originalRange;
                 }
                 i++;
@@ -51,7 +52,7 @@
         {
             if (!visibility && !oneTime.lagKiller)
             {
-                Client.msgBox("The game screen is on Lag Killer mode. This mode improves the client's performance. You can turn it off by going to the Options tab on the main menu and untick the option.");
+                Root.msgBox("The game screen is on Lag Killer mode. This mode improves the client's performance. You can turn it off by going to the Options tab on the main menu and untick the option.");
                 oneTime.lagKiller = true;
             }
             _visibility = visibility;

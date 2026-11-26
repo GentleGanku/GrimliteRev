@@ -1,4 +1,4 @@
-﻿package grimoire.game
+package grimoire.game
 {
     import flash.filters.GlowFilter;
     import grimoire.Root;
@@ -152,7 +152,7 @@
         // This function executes by attacking the corresponding monster.
         public static function attackMonster(monName:String):void
         {
-            var monster:Object = grimoire.game.World.getMonster(monName);
+            var monster:Object = World.getMonster(monName);
             if (monster != null)
             {
                 game.world.setTarget(monster);
@@ -208,7 +208,7 @@
         // This function executes by unequipping the corresponding item.
         public static function unequipUseableItem(itemName:String):void
         {
-            game.world.unequipUseableItem(grimoire.game.Inventory.getItem(itemName));
+            game.world.unequipUseableItem(Inventory.getItem(itemName));
         }
 
         // This function executes the game's GoTo function.

@@ -1,7 +1,7 @@
 package grimoire
 {
     import grimoire.backgrounds.*;
-    import grimoire.game.*;
+    import grimoire.modifiers.*;
     import grimoire.network.*;
 
     import flash.display.*;
@@ -12,6 +12,8 @@ package grimoire
     import flash.utils.*;
     import flash.ui.*;
 
+    // The bridge's document class: it loads the live game SWF, wires the game's events to the bridge, and holds the
+    // values every class shares (the game, its domain, the debug flag and the "True"/"False" replies).
     public class Root extends MovieClip
     {
         // #region Fields
@@ -25,11 +27,8 @@ package grimoire
         public static var gameDomain:ApplicationDomain;
         public static var DebugMode:Boolean;
         public static var ShouldBeAnonymous:String;
-        public static var Backgrounds:Array;
-        public static var BackgroundIndex:Number;
-        public static var MainBackground:MovieClip;
-        public static var StandbyBackground:MovieClip;
-        public static var LoaderBackground:MovieClip;
+        public static var funcYes:Function;
+        public static var funcNo:Function;
         private const sURL:String = "https://game.aq.com/game/";
         private const versionURL:String = (sURL + "api/data/gameversion");
         private static var objLogin:Object = new Object();
@@ -48,14 +47,14 @@ package grimoire
 
         // #region Constructors
 
-        // This function creates the instance and the loader.
+        // This function keeps the instance and stage, reads the startup settings and waits for the stage.
         public function Root()
         {
             Root.instance = this;
             Root.GameStage = this.stage;
 
-            InitSuperObjects();
-            
+            readStartupSettings();
+
             addEventListener(Event.ADDED_TO_STAGE, this.onAddedToStage);
         }
 
@@ -63,9 +62,8 @@ package grimoire
 
         // #region Methods
 
-        // This function calls a delay action of milliseconds, waiting for the corresponding function to return True boolean, and then executes the second corresponding function.
-        // It gives up after timeout milliseconds, so a condition that never comes true (servers that never load) doesn't
-        // keep the timer ticking for the rest of the session.
+        // This function runs func once bool returns boolString, checking every delay ms and giving up after timeout
+        // ms, so a condition that never comes true doesn't keep the timer running.
         public static function waitFor(bool:Function, func:Function, funcParams:Array, delay:int=300, boolString:String=Root.trueString, timeout:int=60000):void
         {
             var f:Function;
@@ -82,25 +80,21 @@ package grimoire
             timer.start();
         }
 
-        // This function returns a value as a JSON string for the callbacks whose C# side decodes the result as JSON.
-        // JSON.stringify escapes quotes, backslashes and control characters, so a password or a name with one of them no
-        // longer breaks that decoding (CR-44). undefined and null still arrive as "undefined" and "null".
+        // This function returns a value as an escaped JSON string, for the callbacks whose C# side decodes JSON.
         public static function quote(value:*):String
         {
             return JSON.stringify(String(value));
         }
 
-        // This function returns a monster or item name in the form names are compared in: lowercased, with curly and
-        // look-alike apostrophes and quotes made straight. Names copied from the Wiki carry the curly ones, while the game
-        // mostly uses straight ones.
+        // This function returns a name the way names are compared: lowercased, with curly quotes made straight, since
+        // names copied from the Wiki carry curly ones.
         public static function nameKey(name:String):String
         {
             return (name == null) ? null : name.toLowerCase().replace(/[‘’‚‛ʼ′´]/g, "'").replace(/[“”„‟″]/g, "\"");
         }
 
-        // This function sets the game's FPS to a corresponding number, with an in-game notice unless notify is false (the
-        // app's FPS Limiter changes it silently). The frame rate is set first: the notice needs the game's interface,
-        // which doesn't exist on the login screen.
+        // This function sets the frame rate, with an in-game notice unless notify is false (the FPS Limiter's changes
+        // are silent). The notice needs the game's interface, which the login screen doesn't have.
         public static function setFPS(rate:int, notify:Boolean = true):void
         {
             var previous:Number = GameStage.frameRate;
@@ -117,8 +111,7 @@ package grimoire
             }
         }
 
-        // This function sets the login screen's title to a corresponding string. params.sTitle keeps the plain title,
-        // which the game builds the label from when it shows the login screen again.
+        // This function sets the Log-in screen's title. params.sTitle keeps it for when the screen is shown again.
         public static function setTitle(title:String):void
         {
             Game.params.sTitle = title;
@@ -128,52 +121,85 @@ package grimoire
             }
         }
 
-        // This function executes the game's Notify function.
+        // This function shows text in the game's notice bubble.
         public static function gameMessage(text:String):void
         {
             Game.MsgBox.notify(text);
         }
 
-        // This function executes the game's AddUpdate function.
+        // This function shows text as an in-game update, in red when red is true.
         public static function gamePopup(text:String, red:Boolean=false):void
         {
             Game.addUpdate(text, red);
         }
 
-        // This function initializes the super objects.
-        private function InitSuperObjects():void
+        // This function opens the game's message box, or a yes/no box whose buttons run fYes and fNo. stayOnScreen
+        // keeps it from closing on a click elsewhere.
+        public static function msgBox(text:String, stayOnScreen:Boolean=true, yesNo:Boolean=false, fYes:Function=null, fNo:Function=null):void
+        {
+            if (yesNo)
+            {
+                Game.showConfirmtaionBox(text, null);
+            }
+            else
+            {
+                Game.showMessageBox(text, null);
+            }
+            funcYes = fYes;
+            funcNo = fNo;
+            var child:MovieClip;
+            var i:int = 0;
+            while (i < Game.ui.ModalStack.numChildren)
+            {
+                child = (Game.ui.ModalStack.getChildAt(i) as MovieClip);
+                if (child.cnt.strBody.text == text)
+                {
+                    child.greedy = stayOnScreen;
+                    if (yesNo)
+                    {
+                        child.cnt.btns.dual.ybtn.removeEventListener(MouseEvent.CLICK, child.yClick);
+                        child.cnt.btns.dual.nbtn.removeEventListener(MouseEvent.CLICK, child.nClick);
+                        child.cnt.btns.dual.ybtn.addEventListener(MouseEvent.CLICK, yClick, false, 0, true);
+                        child.cnt.btns.dual.nbtn.addEventListener(MouseEvent.CLICK, nClick, false, 0, true);
+                    }
+                    break;
+                }
+                i++;
+            }
+        }
+
+        // This function runs the yes/no box's Yes callback.
+        private static function yClick(e:MouseEvent):void
+        {
+            funcYes();
+        }
+
+        // This function runs the yes/no box's No callback.
+        private static function nClick(e:MouseEvent):void
+        {
+            funcNo();
+        }
+
+        // This function reads the debug flag and the startup settings C# holds: Anonymous Mode and the background.
+        private function readStartupSettings():void
         {
             DebugMode = Capabilities.isDebugger;
 
             ShouldBeAnonymous = DebugMode ? falseString : String(ExternalInterface.call("getAnonymousMode"));
 
-            BackgroundIndex = DebugMode ? 1 : Number(ExternalInterface.call("getBackgroundIndex"));
-            Backgrounds =
-            [
-                FabledForest,
-                MountainsInTheNorth
-            ];
-
-            if (BackgroundIndex >= 0)
-            {
-                MainBackground = new Backgrounds[BackgroundIndex]("MainBackground");
-                StandbyBackground = new Backgrounds[BackgroundIndex]("StandbyBackground");
-                LoaderBackground = new Backgrounds[BackgroundIndex]("LoaderBackground");
-            }
+            Background.init();
         }
 
-        // This function starts loading the game once the bridge is on the stage. Only the aq.com hosts that the game and
-        // its files come from may script this SWF, which owns the stage and ExternalInterface. allowDomain takes exact
-        // host names or "*" only: a pattern like "*.aq.com" matches no host, so the game couldn't reach the stage and
-        // stayed blank.
+        // This function lets the aq.com hosts script this SWF and fetches the game version. allowDomain takes exact
+        // hosts only: "*.aq.com" matches none, which left the game blank.
         private function onAddedToStage(e:Event):void
         {
             removeEventListener(Event.ADDED_TO_STAGE, this.onAddedToStage);
             Security.allowDomain("aq.com", "game.aq.com", "content.aq.com", "www.aq.com", "account.aq.com");
 
-            if (BackgroundIndex >= 0)
+            if (Background.index >= 0)
             {
-                GameStage.addChild(MainBackground);
+                GameStage.addChild(Background.main);
             }
 
             this.urlLoader = new URLLoader();
@@ -183,7 +209,7 @@ package grimoire
             this.urlLoader.load(new URLRequest(this.versionURL));
         }
 
-        // This function reads the game version response and starts loading the game SWF it names.
+        // This function reads the game version response and loads the game SWF it names.
         private function onDataComplete(e:Event):void
         {
             this.urlLoader.removeEventListener(Event.COMPLETE, this.onDataComplete);
@@ -203,6 +229,7 @@ package grimoire
             this.loadGame();
         }
 
+        // This function starts downloading the game SWF.
         private function loadGame():void
         {
             this.loader = new Loader();
@@ -213,8 +240,7 @@ package grimoire
             this.loader.load(new URLRequest(((this.sURL + "gamefiles/") + this.sFile)));
         }
 
-        // This function reports the game SWF download progress. bytesTotal is 0 until the size is known, which would
-        // send NaN.
+        // This function sends the download progress to C#. bytesTotal is 0 until the size is known.
         private function onProgress(e:ProgressEvent):void
         {
             if (!DebugMode && (e.currentTarget.bytesTotal > 0))
@@ -223,14 +249,13 @@ package grimoire
             }
         }
 
-        // This function reports a failed download of the game version or the game SWF. Without it the client stays on
-        // the loading screen with no sign of what went wrong.
+        // This function reports a failed download of the game version or the game SWF.
         private function onLoadError(e:ErrorEvent):void
         {
             loadFailed(e.text);
         }
 
-        // This function sends a load failure, which shows it to the user, or traces it in debug mode.
+        // This function shows a load failure through C#, or traces it in debug mode.
         private function loadFailed(message:String):void
         {
             if (DebugMode)
@@ -243,6 +268,8 @@ package grimoire
             }
         }
 
+        // This function sets up the loaded game and puts it on the stage. sfc.debug must be on before the debug
+        // listener, or no packet reaches C#.
         private function onComplete(e:Event):void
         {
             var info:*;
@@ -257,7 +284,7 @@ package grimoire
             Game.params.vars = this.loaderVars;
             Game.params.sURL = this.sURL;
             Game.params.sTitle = this.loaderVars.sTitle;
-            Game.params.sBG = BackgroundIndex < 0 ? this.sBG : "";
+            Game.params.sBG = Background.index < 0 ? this.sBG : "";
             Game.params.isWeb = this.isWeb;
             Game.params.isEU = this.isEU;
             Game.params.doSignup = this.doSignup;
@@ -280,18 +307,20 @@ package grimoire
                 Anonymous.setMode(true);
             }
 
-            if (BackgroundIndex >= 0)
+            if (Background.index >= 0)
             {
-                GameStage.removeChild(MainBackground);
+                GameStage.removeChild(Background.main);
             }
             GameStage.addChildAt(Game, 0);
         }
 
+        // This function tells C# that the connection was lost.
         private function onDisconnect(e:*):void
         {
             ExternalInterface.call("disconnect");
         }
 
+        // This function keeps the login response and lets C# rewrite its server list.
         private function onLoginComplete(e:Event):void
         {
             objLogin = JSON.parse(e.target.data);
@@ -302,6 +331,7 @@ package grimoire
             }
         }
 
+        // This function handles clicks in the game: the login buttons, and the char page and Wiki links.
         private function onGameClick(e:MouseEvent):void
         {
             switch (e.target.name)
@@ -366,6 +396,7 @@ package grimoire
             }
         }
 
+        // This function keeps the typed login when Enter is pressed in a Log-in field.
         private function onGameKeyboard(e:KeyboardEvent):void
         {
             switch (e.target.name)
@@ -380,46 +411,50 @@ package grimoire
             }
         }
 
+        // This function runs the per-frame chat hook and Anti-AFK check.
         private function onGameEnter(e:Event):void
         {
-            Client.hookChat();
+            Chat.hookChat();
             AntiAfk.update();
         }
 
+        // This function passes what the game adds to the modifiers, and puts the custom background on the Log-in and
+        // connection screens.
         private function onGameAdded(e:Event):void
         {
             Anonymous.onAdded(e);
-            HiddenChatLines.onAdded(e.target);
+            Chat.onAdded(e.target);
             switch (e.target.name)
             {
                 case "mcLogin":
                     Network.setLoginScreenShown(true);
-                    if (BackgroundIndex < 0)
+                    if (Background.index < 0)
                     {
                         return;
                     }
 
                     e.target.mcTitle.removeChildAt(0);
-                    e.target.mcTitle.addChild(MainBackground);
+                    e.target.mcTitle.addChild(Background.main);
                     return;
             }
 
             switch (getQualifiedClassName(e.target))
             {
                 case "ConnDetailMC":
-                    if (BackgroundIndex < 0)
+                    if (Background.index < 0)
                     {
                         return;
                     }
 
-                    Client.shiftBackgrounds(BackgroundIndex, BackgroundIndex, BackgroundIndex);
+                    Background.shiftBackgrounds(Background.index, Background.index, Background.index);
                     return;
                 case "ServerList":
-                    ServerPings.onListAdded(e.target);
+                    PingIndicator.onListAdded(e.target);
                     return;
             }
         }
 
+        // This function tells C# when the Log-in screen goes away.
         private function onGameRemoved(e:Event):void
         {
             if (e.target.name == "mcLogin")
