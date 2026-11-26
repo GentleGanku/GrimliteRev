@@ -3,6 +3,7 @@ package grimoire.game
     import grimoire.Root;
     import grimoire.modifiers.Options;
 
+    // The current map: its cells, pads, items, monsters and the other players in it.
     public class World
     {
         // #region Fields
@@ -16,7 +17,7 @@ package grimoire.game
 
         // #region Methods
 
-        // This function returns a boolean for whether the map has completely loaded or not.
+        // This function returns whether the map has loaded and the connection screen is gone.
         public static function mapLoadComplete():String
         {
             if (!game.world.mapLoadInProgress)
@@ -33,7 +34,7 @@ package grimoire.game
             return Root.falseString;
         }
 
-        // This function returns a boolean for whether the corresponding action is available or not.
+        // This function returns whether a game action (such as "tryQuestComplete") is off its cooldown.
         public static function isActionAvailable(action:String):String
         {
             var lock:*;
@@ -47,13 +48,13 @@ package grimoire.game
             return (elapsed < lock.cd) ? Root.falseString : Root.trueString;
         }
 
-        // This function returns the players' datas in the current map.
+        // This function returns the players in the map as JSON.
         public static function playersInMap():String
         {
             return JSON.stringify(game.world.areaUsers);
         }
 
-        // This function returns the monsters' datas in the current cell.
+        // This function returns the monsters in the player's cell as JSON.
         public static function getMonstersInCell():String
         {
             var key:* = null;
@@ -66,7 +67,7 @@ package grimoire.game
             return JSON.stringify(list);
         }
 
-        // This function returns the visible monsters' datas in the current cell.
+        // This function returns the living, visible monsters in the player's cell as JSON.
         public static function getVisibleMonstersInCell():String
         {
             var key:* = null;
@@ -84,27 +85,27 @@ package grimoire.game
             return JSON.stringify(list);
         }
 
-        // This function executes by setting the player's spawn point on the corresponding cell and pad.
+        // This function sets the player's spawn point to their cell and pad.
         public static function setSpawnPoint():void
         {
             game.world.setSpawnPoint(game.world.strFrame, game.world.strPad);
         }
 
-        // This function returns a boolean for whether the corresponding monster is available or not.
+        // This function returns whether a living monster whose name contains monName is in the cell.
         public static function isMonsterAvailable(monName:String):String
         {
             return (getMonsterByName(monName) != null) ? Root.trueString : Root.falseString;
         }
 
-        // This function returns the corresponding skill's name, or an empty name for a slot the class doesn't have.
+        // This function returns the name of the skill at index, or an empty name for a slot the class doesn't have.
         public static function getSkillName(index:String):String
         {
             var skill:* = Root.Game.world.actions.active[parseInt(index)];
             return Root.quote((skill == null) ? "" : skill.nam);
         }
 
-        // This function returns the first living monster in the cell whose name contains the corresponding name ("*" or
-        // an empty name for any). A dead monster is skipped, so AttackMonster doesn't target a corpse.
+        // This function returns the first living monster in the cell whose name contains name ("*" or empty for any).
+        // A dead one is skipped, so AttackMonster never targets a corpse.
         public static function getMonster(name:String):Object
         {
             var mon:Object;
@@ -134,7 +135,7 @@ package grimoire.game
             return null;
         }
 
-        // This function returns the monster object of the corresponding monster name.
+        // This function returns the first living monster in the cell whose name contains name, or null.
         public static function getMonsterByName(name:String):Object
         {
             var monster:Object;
@@ -150,7 +151,7 @@ package grimoire.game
             return null;
         }
 
-        // This function returns the list of cells in the current map.
+        // This function returns the map's cells as JSON.
         public static function getCells():String
         {
             var label:Object;
@@ -162,7 +163,7 @@ package grimoire.game
             return JSON.stringify(cells);
         }
 
-        // This function returns the list of pads in the current cell.
+        // This function returns the pads in the current cell, as JSON unless json is false.
         public static function getPads(json:Boolean=true):*
         {
             var pads:Array = [];
@@ -182,7 +183,7 @@ package grimoire.game
             return JSON.stringify(pads);
         }
 
-        // This function returns the list of on-screen map items in the current cell.
+        // This function returns the map items in the current cell, as JSON unless json is false.
         public static function getMapItems(json:Boolean=true):*
         {
             var mapItem:Object;
@@ -221,7 +222,8 @@ package grimoire.game
             return JSON.stringify(mapItems);
         }
 
-        // This function executes by scanning the map in frames.
+        // This function reads every cell's pads and items into mapCells at 60 FPS, and returns them as JSON when
+        // getInfo is true. busy is set while it runs.
         public static function scanMap(getInfo:Boolean=false):*
         {
             var cell:Object;
@@ -244,19 +246,19 @@ package grimoire.game
             }
         }
 
-        // This function returns the map cells.
+        // This function returns the cells found by the last scanMap as JSON.
         public static function getMapCells():String
         {
             return JSON.stringify(mapCells);
         }
 
-        // This function returns the boolean whether the game client is busy or not.
+        // This function returns whether scanMap is running.
         public static function isBusy():String
         {
             return busy ? Root.trueString : Root.falseString;
         }
 
-        // This function returns the information of the corresponding cell.
+        // This function returns a cell's name, pads and map items, visiting other cells out of sight.
         public static function getCellInfo(name:String, json:Boolean=true):*
         {
             game.world.visible = false;
@@ -295,7 +297,7 @@ package grimoire.game
             return JSON.stringify(cell);
         }
 
-        // This function returns the item tree of the corresponding item.
+        // This function returns every item the game knows of (the item tree) as JSON.
         public static function getItemTree():String
         {
             var key:* = null;
@@ -307,21 +309,21 @@ package grimoire.game
             return JSON.stringify(items);
         }
 
-        // This function returns the room ID of the current map.
+        // This function returns the current room's ID.
         public static function roomID():String
         {
             return game.world.curRoom.toString();
         }
 
-        // This function returns the room number of the current map, or an empty string while the area name has none.
+        // This function returns the room number in the area name, or an empty string when it has none.
         public static function roomNumber():String
         {
             var areaName:String = game.world.strAreaName;
             return ((areaName == null) || (areaName.indexOf("-") < 0)) ? "" : areaName.split("-")[1];
         }
 
-        // This function returns the players' datas in the current map, keyed by username. uoTree is a Dictionary, which
-        // JSON.stringify writes as the string "Dictionary", so its entries are copied into a plain object first.
+        // This function returns the players in the map keyed by username, as JSON. uoTree is a Dictionary, which
+        // JSON.stringify can't write, so its entries are copied first.
         public static function players():String
         {
             var key:*;
@@ -333,7 +335,7 @@ package grimoire.game
             return JSON.stringify(tree);
         }
 
-        // This function returns the corresponding monster's health.
+        // This function returns the health of the first living monster whose name contains monName, or 0.
         public static function monsterHealth(monName:String):int
         {
             var monster:Object = getMonsterByName(monName);
@@ -344,7 +346,7 @@ package grimoire.game
             return 0;
         }
 
-        // This function returns a boolean for whether the corresponding player is in combat or not.
+        // This function returns whether the player with the given name is in combat.
         public static function isPlayerInCombat(name:String):String
         {
             var player:Object;
@@ -362,7 +364,7 @@ package grimoire.game
             return bool;
         }
 
-        // This function returns a boolean for whether the corresponding player has the corresponding class equipped or not.
+        // This function returns whether the player with the given name has the given class equipped.
         public static function isPlayerWithClass(name:String, cName:String):String
         {
             var avatar:Object = getAvatar(name);
@@ -374,7 +376,7 @@ package grimoire.game
             return bool;
         }
 
-        // This function returns the avatar object of the corresponding player's name.
+        // This function returns the avatar whose name contains name ("*" or empty for any), or null.
         public static function getAvatar(name:String):Object
         {
             var avatar:*;
@@ -409,26 +411,26 @@ package grimoire.game
             game.ui.addChild(charPage);
         }
 
-        // This function executes by reloading the current map where the player is in.
+        // This function reloads the current map.
         public static function reloadCurrentMap():void
         {
             game.world.reloadCurrentMap();
         }
 
-        // This function executes by changing the area's name of the current map.
+        // This function changes the shown area name.
         public static function changeAreaName(name:String):void
         {
             game.world.strAreaName = name;
             game.updateAreaName();
         }
 
-        // This function executes the game's Load Map function with the corresponding file path.
+        // This function loads a map SWF by its file path.
         public static function loadMap(filePath:String):void
         {
             game.world.loadMap(filePath);
         }
 
-        // This function returns the list of avatars in the map.
+        // This function returns the avatars in the map as JSON.
         public static function avatarsInMap():String
         {
             var target:*;
@@ -453,8 +455,8 @@ package grimoire.game
             return JSON.stringify(avatarList);
         }
 
-        // This function returns the list of monsters in the map. A monster without a dataLeaf (the game leaves it null
-        // when the map's monster IDs don't match) has no live data and is left out.
+        // This function returns the monsters in the map as JSON. One without a dataLeaf (the map's monster IDs
+        // didn't match) has no live data and is left out.
         public static function monstersInMap():String
         {
             var target:*;
@@ -469,7 +471,7 @@ package grimoire.game
             return JSON.stringify(monsterList);
         }
 
-        // Test function.
+        // This function returns whether the player with the given name is in the player's cell. Kept for testing.
         public static function GetCellPlayers(name:*):*
         {
             var player:*;
@@ -490,9 +492,7 @@ package grimoire.game
             return result;
         }
 
-        // This function returns the monster's data in the shape the monster lists send to C#. The property order is the
-        // JSON key order. The cell and MonMapID come from the dataLeaf, so they follow the live monster; C# needs them to
-        // count the monsters in a cell and to provoke them.
+        // This function returns a monster in the shape C# reads; the property order is the JSON key order.
         private static function monsterInfo(monster:*):Object
         {
             var info:Object = new Object();

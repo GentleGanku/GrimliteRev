@@ -2,6 +2,7 @@ package grimoire.network
 {
     import flash.events.Event;
 
+    // The SmartFox event names the bridge listens for on the game's sfc, and the event they arrive as.
     public class SFSEvent extends Event
     {
         // #region Fields
@@ -45,6 +46,7 @@ package grimoire.network
 
         // #region Constructors
 
+        // This function creates an event of the given type carrying the server's params.
         public function SFSEvent(type:String, params:Object)
         {
             super(type);
@@ -55,11 +57,13 @@ package grimoire.network
 
         // #region Methods
 
+        // This function returns a copy of the event, which Flash needs to dispatch it again.
         override public function clone():Event
         {
             return new SFSEvent(this.type, this.params);
         }
 
+        // This function returns the event's type and params as text.
         override public function toString():String
         {
             return formatToString("SFSEvent", "type", "bubbles", "cancelable", "eventPhase", "params");

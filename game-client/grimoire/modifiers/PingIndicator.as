@@ -12,12 +12,8 @@ package grimoire.modifiers
     import flash.text.TextFormat;
     import flash.utils.Dictionary;
 
-    // The Ping Indicator: on the Server Selection screen, a bullet in each server's ping colour sits in front of its name,
-    // from the latency C# measured (ServerDirectory), and hovering the row shows the value
-    // in a tooltip. Camouflage turns it off. The bullet is drawn rather than typed, since the names use an embedded font
-    // with no bullet glyph, and the tooltip is the bridge's own, since the game shows none on its server rows. The game
-    // builds the rows in the ServerList's constructor, and the list reaches the game's ADDED listener with them filled in;
-    // Refresh builds a new ServerList, which arrives the same way.
+    // The Ping Indicator: on Server Selection, a bullet in each server's ping colour before its name, with the value
+    // in a tooltip. The bullet is drawn, since the names' font has no bullet glyph.
     public class PingIndicator
     {
         // #region Fields
@@ -50,7 +46,7 @@ package grimoire.modifiers
 
         // #region Methods
 
-        // Root calls this when a ServerList is added to the game (Server Selection, and again after its Refresh).
+        // This function marks a server list's rows when Root sees it added, which includes each Refresh.
         public static function onListAdded(list:*):void
         {
             current = list;
@@ -96,6 +92,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function returns C#'s answer to getServerPings, or "off" with no pings when it can't be read.
         private static function fetch():Object
         {
             try
@@ -112,11 +109,8 @@ package grimoire.modifiers
             return {enabled: false, pings: {}};
         }
 
-        // This function puts the bullet where the name's first letter was, leaning a little towards the icon, and moves the
-        // name right by the bullet and a gap.
-        // Both are measured from parts the game lays out the same on every row (the name field and the bar behind the
-        // row), not from the server-type icons, which differ in size and placement, so the bullets line up in one column,
-        // level with the middle of each bar, and the names stay in one column after them.
+        // This function puts the bullet where the name's first letter was and moves the name right. Both are measured
+        // from parts every row lays out the same (the name field and its bar), so the bullets line up.
         private static function mark(row:*, ping:int):void
         {
             var name:DisplayObject = row.tName as DisplayObject;
@@ -145,6 +139,7 @@ package grimoire.modifiers
             row.addEventListener(MouseEvent.MOUSE_OUT, onRowOut, false, 0, true);
         }
 
+        // This function takes a row's bullet and tooltip listeners off and puts its name back.
         private static function unmark(row:*):void
         {
             var before:Object = marked[row];
@@ -165,6 +160,7 @@ package grimoire.modifiers
             delete marked[row];
         }
 
+        // This function shows the row's ping in the tooltip.
         private static function onRowOver(e:MouseEvent):void
         {
             var row:* = e.currentTarget;
@@ -176,6 +172,7 @@ package grimoire.modifiers
             showTip(row.parent.parent, (info.ping < 0) ? "Ping: unknown." : "Ping: " + info.ping + " ms.", e.stageX, e.stageY);
         }
 
+        // This function keeps the tooltip by the cursor.
         private static function onRowMove(e:MouseEvent):void
         {
             if ((tip != null) && tip.visible)
@@ -184,6 +181,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function hides the tooltip when the cursor leaves the row.
         private static function onRowOut(e:MouseEvent):void
         {
             hideTip();
@@ -236,6 +234,7 @@ package grimoire.modifiers
             tip.y = local.y;
         }
 
+        // This function hides the tooltip.
         private static function hideTip():void
         {
             if (tip != null)

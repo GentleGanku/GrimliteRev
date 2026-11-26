@@ -1,4 +1,4 @@
-﻿package grimoire.network
+package grimoire.network
 {
     import flash.external.ExternalInterface;
     import grimoire.Root;

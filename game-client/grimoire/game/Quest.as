@@ -1,8 +1,9 @@
-﻿package grimoire.game
+package grimoire.game
 {
     import flash.utils.ByteArray;
     import grimoire.Root;
 
+    // Quests: loading, accepting and completing them, and the checks the game makes first.
     public class Quest
     {
         // #region Fields
@@ -13,13 +14,13 @@
 
         // #region Methods
 
-        // This function returns a boolean for whether the corresponding quest is in progress or not.
+        // This function returns whether the quest is accepted and not yet completed.
         public static function isInProgress(questID:String):String
         {
             return !game.world.isQuestInProgress(parseInt(questID)) ? Root.falseString : Root.trueString;
         }
 
-        // This function executes by trying to complete the corresponding quest.
+        // This function turns the quest in, with a reward item ID when it offers a choice, once its cooldown allows.
         public static function completeQuest(questID:String, itemID:String="-1", bool:Boolean=false):void
         {
             if (game.world.coolDown("tryQuestComplete"))
@@ -28,7 +29,7 @@
             }
         }
 
-        // This function executes by trying to accept the corresponding quest.
+        // This function accepts the quest once its cooldown allows.
         public static function acceptQuest(questID:String):void
         {
             if (game.world.coolDown("acceptQuest"))
@@ -37,25 +38,26 @@
             }
         }
 
-        // This function executes by loading the corresponding quest.
+        // This function opens the quest window for one quest ID.
         public static function loadQuest(quest:String):void
         {
             game.world.showQuests([quest], "q");
         }
 
-        // This function executes by loading the corresponding list of quests.
+        // This function opens the quest window for comma-separated quest IDs.
         public static function loadMultipleQuests(quests:String):void
         {
             game.world.showQuests(quests.split(","), "q");
         }
 
-        // This function executes by getting datas from the corresponding list of quests.
+        // This function asks the server for comma-separated quests' data, without opening a window.
         public static function getQuests(quests:String):void
         {
             game.world.getQuests(quests.split(","));
         }
 
-        // This function returns a boolean whether the corresponding quest is completely available or not.
+        // This function returns whether the player meets the quest's level, member, unlock, class and rep needs, and
+        // it isn't a daily or monthly already done.
         public static function isAvailable(questID:String):String
         {
             var quest:Object = game.world.questTree[parseInt(questID)];
@@ -71,13 +73,13 @@
             return boolean;
         }
 
-        // This function returns a boolean whether the corresponding quest can be completed or not.
+        // This function returns whether the quest can be turned in and passes the game's checks.
         public static function canComplete(questID:String):String
         {
             return (game.world.canTurnInQuest(parseInt(questID)) && (getQuestValidation(parseInt(questID)) == "")) ? Root.trueString : Root.falseString;
         }
 
-        // This function returns the quest tree of every quest available.
+        // This function returns every loaded quest with its required items and rewards, as JSON.
         public static function getQuestTree():String
         {
             var quest:Object;
@@ -138,7 +140,7 @@
             return JSON.stringify(tree);
         }
 
-        // This function returns a boolean whether the player has the required items or not (for the quest).
+        // This function returns whether the player holds every item the quest requires.
         public static function hasRequiredItems(quest:Object):String
         {
             var required:Object;
@@ -161,7 +163,7 @@
             return Root.trueString;
         }
 
-        // This function returns a string from the quest validation.
+        // This function returns the game's message for why the quest can't be turned in, or an empty string.
         public static function getQuestValidation(questID:int):String
         {
             var rank:int;
@@ -247,7 +249,7 @@
             return "";
         }
 
-        // This function clones an object from the corresponding target.
+        // This function returns a deep copy of an object.
         private static function cloneObject(obj:Object):Object
         {
             var bytes:ByteArray = new ByteArray();

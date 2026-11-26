@@ -1,8 +1,9 @@
-﻿package grimoire.game
+package grimoire.game
 {
     import flash.display.MovieClip;
     import grimoire.Root;
 
+    // Shops: loading them, buying and selling, and the purchase checks the game makes.
     public class Shop
     {
         // #region Fields
@@ -14,7 +15,7 @@
 
         // #region Methods
 
-        // This function executes by adding the shop's datas to the corresponding array.
+        // This function keeps a copy of a loaded shop for getShops.
         public static function onShopLoaded(shop:Object):void
         {
             var target:Object = new Object();
@@ -31,20 +32,20 @@
             LoadedShops.push(target);
         }
 
-        // This function executes by resetting the player's contained shop datas.
+        // This function forgets the loaded shop.
         public static function resetShopInfo():void
         {
             game.world.shopinfo = null;
         }
 
-        // This function returns a boolean for whether the shop has loaded or not.
+        // This function returns whether a shop with items has loaded.
         public static function isShopLoaded():String
         {
             var shopInfo:* = game.world.shopinfo;
             return (((shopInfo != null) && (shopInfo.items != null)) && (shopInfo.items.length > 0)) ? Root.trueString : Root.falseString;
         }
 
-        // This function executes by buying the corresponding item from the shop.
+        // This function buys the item with the given name, through the shop window when byEvent is true.
         public static function buyItem(itemName:String, byEvent:Boolean=false):void
         {
             var item:Object = getShopItem(Root.nameKey(itemName));
@@ -61,7 +62,7 @@
             }
         }
 
-        // This function executes by buying the corresponding item from the shop (by using IDs).
+        // This function buys the item with the given item and shop item IDs, through the shop window when byEvent.
         public static function buyItemByID(itemID:int, shopID:int, shopItemID:int, byEvent:Boolean=false):void
         {
             if (!byEvent)
@@ -78,19 +79,19 @@
             }
         }
 
-        // This function returns a boolean for whether the corresponding item passes the game client's purchase checks or not.
+        // This function returns whether the item with the given name passes the game's purchase checks.
         public static function canBuyItem(itemName:String):String
         {
             return isBuyable(getShopItem(Root.nameKey(itemName)));
         }
 
-        // This function returns a boolean for whether the corresponding item passes the game client's purchase checks or not (by using IDs).
+        // This function returns whether the item with the given IDs passes the game's purchase checks.
         public static function canBuyItemByID(itemID:int, shopItemID:int):String
         {
             return isBuyable(getShopItemByID(itemID, shopItemID));
         }
 
-        // This function returns the item object of the corresponding item name, or null while no shop is loaded.
+        // This function returns the loaded shop's item with the given name, or null.
         public static function getShopItem(itemName:String):Object
         {
             var item:Object;
@@ -111,8 +112,7 @@
             return null;
         }
 
-        // This function returns the item object of the corresponding item ID and shop item ID, or null while no shop is
-        // loaded.
+        // This function returns the loaded shop's item with the given item and shop item IDs, or null.
         public static function getShopItemByID(itemID:int, shopItemID:int):Object
         {
             var item:Object;
@@ -130,38 +130,38 @@
             return null;
         }
 
-        // This function returns the loaded shop datas.
+        // This function returns the shops kept by onShopLoaded as JSON.
         public static function getShops():String
         {
             return JSON.stringify(LoadedShops);
         }
 
-        // This function executes by loading the corresponding shop.
+        // This function loads the shop with the given ID.
         public static function load(shopID:String):void
         {
             game.world.sendLoadShopRequest(parseInt(shopID));
         }
 
-        // This function executes by loading the corresponding hair shop.
+        // This function loads the hair shop with the given ID.
         public static function loadHairShop(shopID:String):void
         {
             game.world.sendLoadHairShopRequest(parseInt(shopID));
         }
 
-        // This function executes by loading the Armor Customizer window.
+        // This function opens the armor customizer.
         public static function loadArmorCustomizer():void
         {
             game.openArmorCustomize();
         }
 
-        // This function executes by selling the corresponding item.
+        // This function sells the inventory item with the given name.
         public static function sellItem(itemName:String):void
         {
             var item:Object = Inventory.getItem(itemName);
             game.world.sendSellItemRequest(item);
         }
 
-        // This function executes by opening the loaded shop.
+        // This function opens the loaded shop's window, as a merge shop when it is one.
         public static function openShop():void
         {
             if (game.isMergeShop(game.world.shopinfo))
@@ -174,7 +174,7 @@
             }
         }
 
-        // This function executes by selecting the corresponding item in the shop and buying it without the confirmation prompt.
+        // This function selects the item in the shop window and buys it without the confirmation prompt.
         private static function buyByEvent(item:Object):void
         {
             var layout:MovieClip = (game.ui.mcPopup.getChildByName("mcShop") as MovieClip);
@@ -185,7 +185,7 @@
             }
         }
 
-        // This function returns a boolean for whether the item passes the quest lock and token checks of v4000 or not.
+        // This function returns whether the item passes the game's quest lock and token checks.
         private static function isBuyable(item:Object):String
         {
             var invCat:* = Root.gameDomain.getDefinition("InvCat");

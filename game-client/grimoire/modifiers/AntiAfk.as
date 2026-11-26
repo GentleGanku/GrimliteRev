@@ -5,11 +5,8 @@ package grimoire.modifiers
     import flash.utils.setTimeout;
     import grimoire.Root;
 
-    // Anti-AFK. The AFK status comes from the server, which marks an idle player AFK (afk: true in their uotls); the game
-    // client has no AFK timer of its own running (World.afkTimerHandler is never wired up). While this is on, the bridge
-    // cancels the status through the game's own afkPostpone: at once when the server set it, two seconds later when the
-    // player asked for it (/afk or the AFK toggle; the game answers "too soon" to a quicker second request), and never
-    // twice within a minute.
+    // Anti-AFK: cancels the AFK status the server sets on an idle player, through the game's own afkPostpone. The
+    // player's own /afk is cancelled two seconds later, and never twice within a minute.
     public class AntiAfk
     {
         // #region Fields
@@ -48,14 +45,14 @@ package grimoire.modifiers
             }
         }
 
-        // Root calls this when the game sends the player's own AFK request (afk: true).
+        // This function notes the player's own AFK request (afk: true), so its cancel waits.
         public static function onManualAfk():void
         {
             manualAt = getTimer();
         }
 
-        // Root calls this every frame, for an AFK status that arrives some other way than a uotls packet. It only schedules
-        // when no cancel is pending, so it never pushes a waiting cancel back; while Anti-AFK is off it costs one check.
+        // This function catches an AFK status that arrived without a uotls packet. Root calls it every frame; it only
+        // schedules when no cancel is pending, and costs one check while Anti-AFK is off.
         public static function update():void
         {
             if (!enabled || pending != 0)
@@ -69,8 +66,7 @@ package grimoire.modifiers
             }
         }
 
-        // Root calls this for every uotls packet (name, then "key:value,..."). When it sets the player AFK, the cancel is
-        // scheduled.
+        // This function schedules a cancel when a uotls packet (name, then "key:value,...") sets the player AFK.
         public static function onUserUpdate(name:String, props:String):void
         {
             if (enabled && props != null && props.indexOf("afk:true") > -1 && isOwnName(name))
@@ -88,6 +84,7 @@ package grimoire.modifiers
             pending = setTimeout(cancelIfAfk, at - now);
         }
 
+        // This function drops the waiting cancel.
         private static function cancelPending():void
         {
             if (pending != 0)
@@ -97,7 +94,7 @@ package grimoire.modifiers
             }
         }
 
-        // afkPostpone sends "not AFK" only while the status is set.
+        // This function cancels the AFK status through afkPostpone, which sends "not AFK" only while it is set.
         private static function cancelIfAfk():void
         {
             pending = 0;
@@ -109,6 +106,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function returns whether name is the player's, ignoring case.
         private static function isOwnName(name:String):Boolean
         {
             return name != null && game.sfc != null && game.sfc.myUserName != null && name.toLowerCase() == String(game.sfc.myUserName).toLowerCase();

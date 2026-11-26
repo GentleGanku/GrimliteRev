@@ -268,6 +268,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function shows the player's model, morph and pet again, and redraws their nameplate, portrait and gold.
         private static function restoreAvatar(avatar:*):void
         {
             var pMC:* = avatar.pMC;
@@ -352,6 +353,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function returns whether the map's monsters copy the player (bChar maps).
         private static function copiesPlayer():Boolean
         {
             return (game.world.objExtra != null) && (Number(game.world.objExtra["bChar"]) == 1);
@@ -408,6 +410,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function veils the matching fields in a visible panel and its children.
         private static function veilPanel(panel:DisplayObjectContainer, name:String, guild:String):void
         {
             if ((panel == null) || (!panel.visible))
@@ -463,6 +466,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function stops watching the /who and roster lists for clicks.
         private static function unhookListClicks():void
         {
             if (hookedFrame != null)
@@ -502,6 +506,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function records an item when it is a char page.
         private static function trackCharPage(item:*):void
         {
             if (getQualifiedClassName(item) == CHAR_PAGE_CLASS)
@@ -533,6 +538,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function returns a char page's name and gear texts, keyed by field, so they can be put back.
         private static function pageTexts(page:*):Object
         {
             var texts:Object = {};
@@ -543,6 +549,7 @@ package grimoire.modifiers
             return texts;
         }
 
+        // This function veils a char page's name, guild and gear, and hides its character and pet.
         private static function veilCharPage(page:*, record:Object):void
         {
             setText(page.txtUserName, LABEL);
@@ -589,6 +596,7 @@ package grimoire.modifiers
             return record.models;
         }
 
+        // This function puts back the texts, gear clicks and models of every veiled char page.
         private static function restoreCharPages():void
         {
             for (var page:* in ownPages)
@@ -633,6 +641,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function veils every line in a chat's line clip.
         private static function veilLines(lines:*):void
         {
             if (!(lines is DisplayObjectContainer))
@@ -667,6 +676,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function veils the speaker and the room of a join message in one field, keeping both to put back.
         private static function veilLineField(field:TextField, name:String):void
         {
             veilSpeaker(field, name);
@@ -699,6 +709,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function replaces the speaker's name at start with the label, keeping the name to put back.
         private static function veilSpeakerAt(field:TextField, start:int, length:int):void
         {
             veiledSpeakers[field] = { start: start, name: field.text.substr(start, length) };
@@ -761,6 +772,7 @@ package grimoire.modifiers
             }
         }
 
+        // This function puts the player's name back in their house's label.
         private static function restoreHouse():void
         {
             var house:* = game.world.objHouseData;
@@ -785,6 +797,7 @@ package grimoire.modifiers
             field.setTextFormat(format, begin, begin + replacement.length);
         }
 
+        // This function sets a field's text when the field exists and the text differs.
         private static function setText(field:*, text:String):void
         {
             if ((field != null) && (field.text != text))

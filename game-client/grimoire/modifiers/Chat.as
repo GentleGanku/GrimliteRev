@@ -9,9 +9,8 @@ package grimoire.modifiers
     import flash.ui.Keyboard;
     import grimoire.Root;
 
-    // What the bridge adds to the chat: lines it handles before the game sends them (.ct travel, gullible, /join
-    // map-1e99, the bot's / commands), and the lines Camouflage hides (the /help hint and list). Chat2 drops hidden
-    // lines and rebuilds; the classic chat keeps its history private, so they are blanked in place.
+    // What the bridge adds to the chat: lines it handles before the game sends them (.ct travel, gullible,
+    // /join map-1e99, bot / commands), and the lines Camouflage hides.
     public class Chat
     {
         // #region Fields

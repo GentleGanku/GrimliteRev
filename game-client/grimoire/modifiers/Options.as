@@ -5,6 +5,8 @@ package grimoire.modifiers
     import grimoire.Root;
     import grimoire.game.Skill;
 
+    // The client options C# switches: infinite range, Lag Killer, hidden players, cutscene skipping, walk speed,
+    // the game's preferences while a bot runs, and the Custom Drops UI.
     public class Options
     {
         // #region Fields
@@ -17,7 +19,7 @@ package grimoire.modifiers
 
         // #region Methods
 
-        // This function sets the player's skill ranges to infinite when executed with a True boolean, or the original ranges when executed with a False boolean.
+        // This function sets the six skills' range to 20000, or back to the ranges Skill.getRange kept.
         public static function toggleInfiniteRange(toggle:Boolean):void
         {
             var i:int = 0;
@@ -37,7 +39,7 @@ package grimoire.modifiers
             }
         }
 
-        // This function forcibly pulls the enemy target to the player's position. (CLIENT-SIDE)
+        // This function moves the target onto the player, client side only.
         public static function setEnemyMagnet():void
         {
             if (game.world.myAvatar.target != null)
@@ -47,7 +49,7 @@ package grimoire.modifiers
             }
         }
 
-        // This function sets the game world's visibility to Off when executed with a True boolean.
+        // This function hides the game world (Lag Killer) when visibility is false, with a one-time notice.
         public static function toggleLagKiller(visibility:Boolean):void
         {
             if (!visibility && !oneTime.lagKiller)
@@ -79,7 +81,7 @@ package grimoire.modifiers
             }
         }
 
-        // This function skips all cutscene in the room.
+        // This function removes the playing cutscene, moves to cell and pad when needed, and shows the interface again.
         public static function skipCutscenes(cell:String, pad:String):void
         {
             while (game.mcExtSWF.numChildren > 0)
@@ -97,17 +99,14 @@ package grimoire.modifiers
             game.showInterface();
         }
 
-        // This function sets the player's walk speed to a corresponding value.
+        // This function sets the player's walk speed.
         public static function setWalkSpeed(speed:int):void
         {
             game.world.WALKSPEED = speed;
         }
 
-        // This function turns off the game's Untarget Dead, Reaccept Quest and Decline Warning options while a bot runs
-        // (running true), and puts back the values it turned off when the bot stops. The game saves its preferences when
-        // the client closes, so the values are also kept in the bridge's own SharedObject: after a crash mid-bot, the next
-        // start keeps those instead of saving the ones left switched off. A value saved by an older version, such as
-        // Untarget Self, is still put back.
+        // This function switches off Untarget Dead, Reaccept Quest and Decline Warning while a bot runs, then back on.
+        // A SharedObject keeps them too, so a crash mid-bot can't save them switched off.
         public static function toggleAdvancedOpt(running:Boolean = false):void
         {
             var data:* = game.litePreference.data;
@@ -156,13 +155,13 @@ package grimoire.modifiers
             }
         }
 
-        // This function returns a boolean for whether the custom drops menu is open or not (False while Custom Drops UI is off).
+        // This function returns whether the Custom Drops UI's menu is open (false while that UI is off).
         public static function isDropMenuOpen():String
         {
             return (game.litePreference.data.bCustomDrops && game.cDropsUI && game.cDropsUI.isMenuOpen()) ? Root.trueString : Root.falseString;
         }
 
-        // This function executes by toggling the drop UI options.
+        // This function clicks the Custom Drops UI's menu open when it is closed, or regardless when force is true.
         public static function toggleDropUIOpt(force:Boolean):void
         {
             var data:* = game.litePreference.data;
@@ -179,13 +178,13 @@ package grimoire.modifiers
             }
         }
 
-        // This function disables the Death Ad in-game.
+        // This function turns off the game's death ad.
         public static function disableDeathAd():void
         {
             game.userPreference.data.bDeathAd = false;
         }
 
-        // This function executes by enabling the player's ability to chat.
+        // This function lets the player chat by setting their activation flag to 5.
         public static function enableChat():void
         {
             if (game.world.myAvatar.objData.intActivationFlag != 5)

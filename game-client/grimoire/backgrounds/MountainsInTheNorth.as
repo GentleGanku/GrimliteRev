@@ -1,4 +1,4 @@
-﻿package grimoire.backgrounds
+package grimoire.backgrounds
 {
     // import flash.events.MouseEvent;
 
@@ -6,8 +6,8 @@
     {
         // #region Constructors
 
-        // Uncomment the two listeners in this constructor, the import and the two handlers below to drag the background
-        // into place and log its x and y.
+        // This function names the copy and places the art. To place it by hand, uncomment the drag listeners, the
+        // import and the two handlers below.
         public function MountainsInTheNorth(name:String)
         {
             this.name = name;

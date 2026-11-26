@@ -1,8 +1,9 @@
-﻿package grimoire.game
+package grimoire.game
 {
     import flash.events.Event;
     import grimoire.Root;
 
+    // The bank: its items and slots, moving items between bank and inventory, and the checks the game makes.
     public class Bank
     {
         // #region Fields
@@ -14,27 +15,26 @@
 
         // #region Methods
 
-        // This function returns all of the items in the bank, or an empty list before the bank has loaded (C# stores the
-        // result as its saved bank list).
+        // This function returns the bank items as JSON, or an empty list before the bank has loaded.
         public static function bankItems():String
         {
             var bankInfo:* = game.world.bankinfo;
             return JSON.stringify(((bankInfo == null) || (bankInfo.items == null)) ? [] : bankInfo.items);
         }
 
-        // This function returns the assigned value of the available bank slots.
+        // This function returns the number of bank slots.
         public static function bankSlots():int
         {
             return game.world.myAvatar.objData.iBankSlots;
         }
 
-        // This function returns the assigned value of the used bank slots.
+        // This function returns the number of used bank slots.
         public static function usedBankSlots():int
         {
             return game.world.myAvatar.iBankCount;
         }
 
-        // This function executes by transfering an item to the bank/inventory.
+        // This function moves the item with the given name to the bank (target "Bank") or to the inventory.
         public static function transfer(target:String, itemName:String):void
         {
             var item:Object = (target == "Bank") ? Inventory.getItem(itemName) : getItem(itemName);
@@ -51,7 +51,7 @@
             }
         }
 
-        // This function returns a boolean for whether the game client allows the transfer of an item to the bank/inventory or not.
+        // This function returns whether the game allows moving the item to the bank or the inventory.
         public static function canTransfer(target:String, itemName:String):String
         {
             var invCat:* = Root.gameDomain.getDefinition("InvCat");
@@ -78,7 +78,7 @@
             return allowed ? Root.trueString : Root.falseString;
         }
 
-        // This function executes by swapping an item with another between the bank and the inventory.
+        // This function swaps an inventory item with a bank item.
         public static function bankSwap(itemName:String, bItemName:String):void
         {
             var inventoryItem:Object = Inventory.getItem(itemName);
@@ -89,7 +89,7 @@
             }
         }
 
-        // This function returns a boolean for whether the game client allows the swap of an item with another between the bank and the inventory or not.
+        // This function returns whether the game allows swapping the inventory item with the bank item.
         public static function canBankSwap(itemName:String, bItemName:String):String
         {
             var invCat:* = Root.gameDomain.getDefinition("InvCat");
@@ -110,7 +110,7 @@
             return Root.trueString;
         }
 
-        // This function returns the item object of the corresponding item name.
+        // This function returns the bank item with the given name, or null.
         public static function getItem(itemName:String):Object
         {
             var item:Object;
@@ -128,37 +128,38 @@
             return null;
         }
 
-        // This function executes by toggling the bank's visibility. It turns on when not visible, or turns off when visible.
+        // This function opens or closes the bank.
         public static function toggleBank():void
         {
             game.world.toggleBank();
         }
 
-        // This function executes by loading the character's bank information.
+        // This function asks the game for the bank's contents.
         public static function loadBank():void
         {
             game.requestAPI("bank", {"layout":{"cat":"all"}}, onBankComplete, game.onBankError, true);
         }
 
+        // This function hands the bank response to the game and marks the bank as loaded.
         public static function onBankComplete(e:Event):void
         {
             game.onBankComplete(e);
             loaded = true;
         }
 
-        // This function executes by loading the bank's datas in full.
+        // This function asks the server for the bank's items in every category.
         public static function loadBankItems():void
         {
             game.sfc.sendXtMessage("zm", "loadBank", ["Sword", "Axe", "Dagger", "Gun", "Bow", "Mace", "Polearm", "Staff", "Wand", "Class", "Armor", "Helm", "Cape", "Pet", "Amulet", "Necklace", "Note", "Resource", "Item", "Quest Item", "ServerUse", "House", "Wall Item", "Floor Item", "Enhancement"], "str", game.world.curRoom);
         }
 
-        // This function returns a boolean for whether the bank is open or not.
+        // This function returns whether the bank window is open.
         public static function isBankOpen():String
         {
             return (game.ui.mcPopup.currentLabel != "Bank") ? Root.falseString : Root.trueString;
         }
 
-        // This function returns a boolean for whether the bank items are loaded or not.
+        // This function returns whether the bank items have loaded.
         public static function isBankLoaded():String
         {
             return loaded ? Root.trueString : Root.falseString;

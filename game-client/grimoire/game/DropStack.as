@@ -1,8 +1,9 @@
-﻿package grimoire.game
+package grimoire.game
 {
     import flash.events.MouseEvent;
     import grimoire.Root;
 
+    // Item drops, in the classic drop popups and in the Custom Drops UI.
     public class DropStack
     {
         // #region Fields
@@ -13,7 +14,7 @@
 
         // #region Methods
 
-        // This function returns a boolean for whether the player has the corresponding drop or not.
+        // This function returns whether a drop with the given name is waiting.
         public static function hasDrop(itemName:String):String
         {
             var source:*;
@@ -58,13 +59,13 @@
             return bool;
         }
 
-        // This function executes by accepting the corresponding drop.
+        // This function accepts the drop with the given item ID.
         public static function acceptDrop(itemID:int):void
         {
             game.sfc.sendXtMessage("zm", "getDrop", [itemID], "str", game.world.curRoom)
         }
 
-        // This function returns a boolean for whether the game client allows the acceptance of the corresponding drop or not.
+        // This function returns whether the game allows accepting the drop with the given item ID.
         public static function canAcceptDrop(itemID:int):String
         {
             var invCat:* = Root.gameDomain.getDefinition("InvCat");
@@ -86,9 +87,8 @@
             return allowed ? Root.trueString : Root.falseString;
         }
 
-        // This function executes by rejecting every drop whose name isn't in the corresponding comma-separated whitelist; an
-        // empty list rejects them all. Custom Drops UI names must match a whitelist name exactly, while classic popup names
-        // only have to contain one, since their text can hold more than the item name.
+        // This function rejects every drop not named in the comma-separated whitelist (empty rejects all). Custom
+        // Drops UI names must match exactly; popup names only have to contain one, since their text holds more.
         public static function rejectDrop(list:String):void
         {
             var keep:Array = [];
@@ -114,7 +114,7 @@
             });
         }
 
-        // This function executes by rejecting the drops with the corresponding name, matched the same way as in rejectDrop.
+        // This function rejects the drops with the given name, matched as in rejectDrop.
         public static function rejectDropByName(itemName:String):void
         {
             var wanted:String = Root.nameKey(itemName);
@@ -124,16 +124,14 @@
             });
         }
 
-        // This function returns the display list that holds the custom drops UI's items: the draggable window's menu when
-        // that window exists, otherwise the drops UI itself.
+        // This function returns the list holding the Custom Drops UI's items: the draggable window's menu, or the UI.
         private static function customDropList():*
         {
             return (game.cDropsUI.mcDraggable) ? game.cDropsUI.mcDraggable.menu : game.cDropsUI;
         }
 
-        // This function clicks No on every drop that reject(name, exact) picks, where name is in Root.nameKey form and
-        // exact tells whether it is a Custom Drops UI name. The buttons are collected first, because a click removes its
-        // drop from the list being walked, which used to skip the next drop or read past the end.
+        // This function clicks No on every drop reject(name, exact) picks. The buttons are collected first, since a
+        // click removes its drop from the list being walked.
         private static function rejectWhere(reject:Function):void
         {
             var source:*;
