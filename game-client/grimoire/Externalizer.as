@@ -18,14 +18,39 @@ package grimoire
     import grimoire.network.Network;
     import grimoire.network.Packets;
 
+    // The table of ExternalInterface callbacks C# calls by name. The names are a contract with C# and plugins, so
+    // they never change; each points to the function that implements it.
     public class Externalizer
     {
         // #region Methods
 
-        // This function executes by initiating the callbacks for the External Interface.
+        // This function registers every callback once the game has loaded.
         public function init(root:Root):void
         {
-            // Root
+            registerCore();
+            registerNetwork();
+            registerOptions();
+            registerWorld();
+            registerPlayer();
+            registerQuests();
+            registerShops();
+            registerDrops();
+            registerSkills();
+            registerClient();
+            registerBank();
+            registerInventory();
+            registerTest();
+        }
+
+        // This function adds one callback to ExternalInterface.
+        public function addCallback(name:String, func:Function):void
+        {
+            ExternalInterface.addCallback(name, func);
+        }
+
+        // This function registers the callbacks for the game-object paths, packet injection, notices and login details.
+        private function registerCore():void
+        {
             this.addCallback("selectArrayObjects", Packets.selectArrayObjects);
             this.addCallback("callGameFunction", Packets.callGameFunction);
             this.addCallback("callGameFunction0", Packets.callGameFunction);
@@ -40,8 +65,11 @@ package grimoire
             this.addCallback("Password", Network.Password);
             this.addCallback("SetFPS", Root.setFPS);
             this.addCallback("isNull", Packets.isNull);
+        }
 
-            // Network
+        // This function registers the callbacks for login, servers and the connection.
+        private function registerNetwork():void
+        {
             this.addCallback("IsTemporarilyKicked", Network.isTemporarilyKicked);
             this.addCallback("AreServersLoaded", Network.areServersLoaded);
             this.addCallback("OnLoginExecute", Network.onLoginExecute);
@@ -55,8 +83,11 @@ package grimoire
             this.addCallback("Connect", Network.connect);
             this.addCallback("Logout", Network.logout);
             this.addCallback("Login", Network.login);
+        }
 
-            // Setting
+        // This function registers the callbacks for the client options (Options).
+        private function registerOptions():void
+        {
             this.addCallback("SetInfiniteRange", Options.toggleInfiniteRange);
             this.addCallback("advancedOpt", Options.toggleAdvancedOpt);
             this.addCallback("DisableDeathAd", Options.disableDeathAd);
@@ -68,8 +99,11 @@ package grimoire
             this.addCallback("DestroyPlayers", Options.hidePlayers);
             this.addCallback("SetWalkSpeed", Options.setWalkSpeed);
             this.addCallback("EnableChat", Options.enableChat);
+        }
 
-            // World
+        // This function registers the callbacks for the map, its cells, monsters and players.
+        private function registerWorld():void
+        {
             this.addCallback("GetVisibleMonstersInCell", World.getVisibleMonstersInCell);
             this.addCallback("IsMonsterAvailable", World.isMonsterAvailable);
             this.addCallback("CheckPlayerInCombat", World.isPlayerInCombat);
@@ -97,8 +131,11 @@ package grimoire
             this.addCallback("Players", World.players);
             this.addCallback("RoomId", World.roomID);
             this.addCallback("IsBusy", World.isBusy);
+        }
 
-            // Player
+        // This function registers the callbacks for the player's state, gear and actions.
+        private function registerPlayer():void
+        {
             this.addCallback("ChangeAccessLevel", Player.changeAccessLevel);
             this.addCallback("CancelAutoAttack", Player.cancelAutoAttack);
             this.addCallback("UnequipPotion", Player.unequipUseableItem);
@@ -146,8 +183,11 @@ package grimoire
             this.addCallback("Cell", Player.cell);
             this.addCallback("Map", Player.map);
             this.addCallback("Pad", Player.pad);
+        }
 
-            // Quest
+        // This function registers the callbacks for quests.
+        private function registerQuests():void
+        {
             this.addCallback("LoadQuests", Quest.loadMultipleQuests);
             this.addCallback("IsInProgress", Quest.isInProgress);
             this.addCallback("GetQuestTree", Quest.getQuestTree);
@@ -157,8 +197,11 @@ package grimoire
             this.addCallback("GetQuests", Quest.getQuests);
             this.addCallback("LoadQuest", Quest.loadQuest);
             this.addCallback("Accept", Quest.acceptQuest);
+        }
 
-            // Shop
+        // This function registers the callbacks for shops.
+        private function registerShops():void
+        {
             this.addCallback("LoadArmorCustomizer", Shop.loadArmorCustomizer);
             this.addCallback("ResetShopInfo", Shop.resetShopInfo);
             this.addCallback("IsShopLoaded", Shop.isShopLoaded);
@@ -170,27 +213,34 @@ package grimoire
             this.addCallback("CanBuyItem", Shop.canBuyItem);
             this.addCallback("CanBuyItemById", Shop.canBuyItemByID);
             this.addCallback("LoadShop", Shop.load);
+        }
 
-            // DropStack
+        // This function registers the callbacks for drops.
+        private function registerDrops():void
+        {
             this.addCallback("AcceptDrop", DropStack.acceptDrop);
             this.addCallback("CanAcceptDrop", DropStack.canAcceptDrop);
             this.addCallback("RejectDrop", DropStack.rejectDrop);
             this.addCallback("RejectDropByName", DropStack.rejectDropByName);
             this.addCallback("HasDrop", DropStack.hasDrop);
+        }
 
-            // Skill
+        // This function registers the callbacks for skills and auras.
+        private function registerSkills():void
+        {
             this.addCallback("CheckSkillAvailability", Skill.isSkillAvailable);
             this.addCallback("AllSkillsAvailable", Skill.allSkillsAvailable);
             this.addCallback("SkillAvailable", Skill.isSkillReady);
             this.addCallback("UseSkill", Skill.skillAction);
             this.addCallback("getRange", Skill.getRange);
-
-            // Aura
             this.addCallback("isAuraWithStrValActive", Skill.isAuraWithStrValActive);
             this.addCallback("auraComparison", Skill.auraComparison);
             this.addCallback("isAuraActive", Skill.isAuraActive);
+        }
 
-            // Client
+        // This function registers the callbacks for the screen checks, Custom Travel, backgrounds and the modifiers C# switches.
+        private function registerClient():void
+        {
             this.addCallback("LoadTravelTriggers", Chat.loadTravelTriggers);
             this.addCallback("StartLatencyTimer", Network.startLatencyTimer);
             this.addCallback("IsClientLoading", Network.isClientLoading);
@@ -207,8 +257,11 @@ package grimoire
             this.addCallback("refreshServerPings", PingIndicator.refresh);
             this.addCallback("hideChatLines", Chat.hide);
             this.addCallback("stopHidingChatLines", Chat.stop);
+        }
 
-            // Bank
+        // This function registers the callbacks for the bank.
+        private function registerBank():void
+        {
             this.addCallback("UsedBankSlots", Bank.usedBankSlots);
             this.addCallback("LoadBankItems", Bank.loadBankItems);
             this.addCallback("IsBankLoaded", Bank.isBankLoaded);
@@ -221,29 +274,25 @@ package grimoire
             this.addCallback("Transfer", Bank.transfer);
             this.addCallback("CanTransfer", Bank.canTransfer);
             this.addCallback("CanBankSwap", Bank.canBankSwap);
+        }
 
-            // Inventory
+        // This function registers the callbacks for the inventory, temporary inventory and house items.
+        private function registerInventory():void
+        {
             this.addCallback("UsedInventorySlots", Inventory.usedInventorySlots);
             this.addCallback("GetInventoryItems", Inventory.inventoryItems);
             this.addCallback("InventorySlots", Inventory.inventorySlots);
             this.addCallback("UsedMiscSlots", Inventory.usedMiscSlots);
-
-            // TempInventory
             this.addCallback("ItemIsInTemp", Inventory.isItemInTemp);
             this.addCallback("GetTempItems", Inventory.tempItems);
-
-            // House
             this.addCallback("GetHouseItems", Inventory.houseItems);
             this.addCallback("HouseSlots", Inventory.houseSlots);
-
-            // Test
-            this.addCallback("GetCellPlayers", World.GetCellPlayers);
         }
 
-        // This function executes by adding the corresponding callback to the External Interface.
-        public function addCallback(name:String, func:Function):void
+        // This function registers the callbacks for test callbacks.
+        private function registerTest():void
         {
-            ExternalInterface.addCallback(name, func);
+            this.addCallback("GetCellPlayers", World.GetCellPlayers);
         }
 
         // #endregion
