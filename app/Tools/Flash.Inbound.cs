@@ -13,6 +13,12 @@ namespace Grimoire.Tools
 {
     public partial class Flash
     {
+        #region Fields
+
+        private const string PextPrefix = "<invoke name=\"pext\"";
+
+        #endregion
+
         #region Methods
 
         /// <summary>
@@ -24,9 +30,15 @@ namespace Grimoire.Tools
         /// Selection screen's Ping Indicator. <c>loadError</c> arrives when the game version or
         /// the game SWF can't be downloaded, which otherwise leaves the client on the loading screen with no message.
         /// <c>chatCommand</c> returns whether the line is a bot command, so the bridge keeps it from the game.
+        /// <c>pext</c> (every extension response, sent again as JSON) is returned from before parsing: nothing here
+        /// handles it, and the game waits on each call.
         /// </summary>
         public static void ProcessFlashCall(object sender, _IShockwaveFlashEvents_FlashCallEvent e)
         {
+            if (e.request.StartsWith(PextPrefix, StringComparison.Ordinal))
+            {
+                return;
+            }
             XElement xElement = XElement.Parse(e.request);
             string callName = xElement.Attribute("name")?.Value;
             string callArgs = xElement.Element("arguments")?.Value;
