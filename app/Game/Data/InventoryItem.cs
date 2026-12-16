@@ -324,6 +324,7 @@ namespace Grimoire.Game.Data
             return Name;
         }
 
+        /// <summary>Equips the item after the equip lock and waits up to 5 s for the inventory to show it worn.</summary>
         public async Task Equip()
         {
             if (IsEquipped || !IsEquippable)
@@ -343,7 +344,7 @@ namespace Grimoire.Game.Data
             {
                 Player.Equip(Id);
             }
-            await BotManager.Instance.ActiveBotEngine.WaitUntil(() => IsEquipped, null, 10, 500);
+            await BotManager.Instance.ActiveBotEngine.WaitUntil(() => Player.Inventory.Items?.Any((InventoryItem i) => i.Id == Id && i.IsEquipped) == true, null, 10, 500);
         }
 
         public bool ShouldSerializeIsTemporary() => false;
