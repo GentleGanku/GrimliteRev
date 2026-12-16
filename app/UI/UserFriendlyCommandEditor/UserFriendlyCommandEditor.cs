@@ -83,7 +83,7 @@ namespace Grimoire.UI
             {
                 int currentY = 13;
                 int count = 0;
-                string[] skip = { "Tag", "Description1", "Description2", "$type" };
+                string[] skip = { "Tag", "Description1", "Description2", "Description3", "$type" };
                 Dictionary<string, KeyValuePair<ThemeLabel, ThemeTextBox>> currentVars = new Dictionary<string, KeyValuePair<ThemeLabel, ThemeTextBox>>();
                 foreach (KeyValuePair<string, JToken> item in content)
                 {
@@ -100,6 +100,10 @@ namespace Grimoire.UI
                                 break;
                             case "Value2":
                                 lblText = commandEditor.statementCommands.Find((StatementCommand s) => s.GetType() == obj.GetType()).Description2;
+                                tbText = tbText == lblText ? "" : tbText;
+                                break;
+                            case "Value3":
+                                lblText = commandEditor.statementCommands.Find((StatementCommand s) => s.GetType() == obj.GetType()).Description3;
                                 tbText = tbText == lblText ? "" : tbText;
                                 break;
                             case "Quest":

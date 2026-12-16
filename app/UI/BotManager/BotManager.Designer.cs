@@ -199,8 +199,12 @@ namespace Grimoire.UI
             this.darkGroupBox22 = new ThemeGroupBox();
             this.cbCategories = new ThemeComboBox();
             this.cbStatement = new ThemeComboBox();
+            this.cbStatementValue1 = new ThemeComboBox();
+            this.cbStatementValue2 = new ThemeComboBox();
+            this.cbStatementValue3 = new ThemeComboBox();
             this.txtStatement1 = new ThemeTextBox();
             this.txtStatement2 = new ThemeTextBox();
+            this.txtStatement3 = new ThemeTextBox();
             this.btnStatementAdd = new ThemeButton();
             this.btnClearTempVar = new ThemeButton();
             this.darkGroupBox11 = new ThemeGroupBox();
@@ -2723,8 +2727,12 @@ namespace Grimoire.UI
             // 
             this.darkGroupBox22.Controls.Add(this.cbCategories);
             this.darkGroupBox22.Controls.Add(this.cbStatement);
+            this.darkGroupBox22.Controls.Add(this.cbStatementValue1);
+            this.darkGroupBox22.Controls.Add(this.cbStatementValue2);
+            this.darkGroupBox22.Controls.Add(this.cbStatementValue3);
             this.darkGroupBox22.Controls.Add(this.txtStatement1);
             this.darkGroupBox22.Controls.Add(this.txtStatement2);
+            this.darkGroupBox22.Controls.Add(this.txtStatement3);
             this.darkGroupBox22.Controls.Add(this.btnStatementAdd);
             this.darkGroupBox22.Controls.Add(this.btnClearTempVar);
             this.darkGroupBox22.Location = new System.Drawing.Point(5, 3);
@@ -2772,6 +2780,42 @@ namespace Grimoire.UI
             this.cbStatement.TabIndex = 58;
             this.cbStatement.SelectedIndexChanged += new System.EventHandler(this.cbStatement_SelectedIndexChanged);
             // 
+            // cbStatementValue1
+            // 
+            this.cbStatementValue1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbStatementValue1.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.cbStatementValue1.FormattingEnabled = true;
+            this.cbStatementValue1.Location = new System.Drawing.Point(6, 61);
+            this.cbStatementValue1.Name = "cbStatementValue1";
+            this.cbStatementValue1.onUnique = false;
+            this.cbStatementValue1.Size = new System.Drawing.Size(190, 21);
+            this.cbStatementValue1.TabIndex = 59;
+            this.cbStatementValue1.Visible = false;
+            // 
+            // cbStatementValue2
+            // 
+            this.cbStatementValue2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbStatementValue2.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.cbStatementValue2.FormattingEnabled = true;
+            this.cbStatementValue2.Location = new System.Drawing.Point(6, 82);
+            this.cbStatementValue2.Name = "cbStatementValue2";
+            this.cbStatementValue2.onUnique = false;
+            this.cbStatementValue2.Size = new System.Drawing.Size(190, 21);
+            this.cbStatementValue2.TabIndex = 60;
+            this.cbStatementValue2.Visible = false;
+            // 
+            // cbStatementValue3
+            // 
+            this.cbStatementValue3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbStatementValue3.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.cbStatementValue3.FormattingEnabled = true;
+            this.cbStatementValue3.Location = new System.Drawing.Point(6, 103);
+            this.cbStatementValue3.Name = "cbStatementValue3";
+            this.cbStatementValue3.onUnique = false;
+            this.cbStatementValue3.Size = new System.Drawing.Size(190, 21);
+            this.cbStatementValue3.TabIndex = 61;
+            this.cbStatementValue3.Visible = false;
+            // 
             // txtStatement1
             // 
             this.txtStatement1.Location = new System.Drawing.Point(6, 61);
@@ -2790,17 +2834,24 @@ namespace Grimoire.UI
             this.txtStatement2.Size = new System.Drawing.Size(190, 20);
             this.txtStatement2.TabIndex = 60;
             // 
+            // txtStatement3
+            // 
+            this.txtStatement3.Location = new System.Drawing.Point(6, 103);
+            this.txtStatement3.MaximumSize = new System.Drawing.Size(197, 20);
+            this.txtStatement3.MinimumSize = new System.Drawing.Size(167, 20);
+            this.txtStatement3.Name = "txtStatement3";
+            this.txtStatement3.Size = new System.Drawing.Size(190, 20);
+            this.txtStatement3.TabIndex = 61;
+            // 
             // btnStatementAdd
             // 
             this.btnStatementAdd.BackColorUseGeneric = false;
             this.btnStatementAdd.Checked = false;
-            this.btnStatementAdd.Location = new System.Drawing.Point(6, 103);
-            this.btnStatementAdd.MaximumSize = new System.Drawing.Size(197, 20);
-            this.btnStatementAdd.MinimumSize = new System.Drawing.Size(167, 20);
+            this.btnStatementAdd.Location = new System.Drawing.Point(6, 124);
             this.btnStatementAdd.Name = "btnStatementAdd";
-            this.btnStatementAdd.Size = new System.Drawing.Size(190, 20);
-            this.btnStatementAdd.TabIndex = 61;
-            this.btnStatementAdd.Text = "Add statement command";
+            this.btnStatementAdd.Size = new System.Drawing.Size(94, 22);
+            this.btnStatementAdd.TabIndex = 62;
+            this.btnStatementAdd.Text = "Add statement";
             this.btnStatementAdd.Click += new System.EventHandler(this.btnStatementAdd_Click);
             // 
             // btnClearTempVar
@@ -2808,11 +2859,11 @@ namespace Grimoire.UI
             this.btnClearTempVar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnClearTempVar.BackColorUseGeneric = false;
             this.btnClearTempVar.Checked = false;
-            this.btnClearTempVar.Location = new System.Drawing.Point(6, 124);
+            this.btnClearTempVar.Location = new System.Drawing.Point(102, 124);
             this.btnClearTempVar.Name = "btnClearTempVar";
-            this.btnClearTempVar.Size = new System.Drawing.Size(190, 22);
+            this.btnClearTempVar.Size = new System.Drawing.Size(94, 22);
             this.btnClearTempVar.TabIndex = 160;
-            this.btnClearTempVar.Text = "Clear Vars and Ints (cmd)";
+            this.btnClearTempVar.Text = "Clear vars (cmd)";
             this.btnClearTempVar.Click += new System.EventHandler(this.btnClearTempVar_Click);
             // 
             // darkGroupBox11
@@ -5193,8 +5244,12 @@ namespace Grimoire.UI
         private ThemeCheckBox chkSkip;
         private ThemeButton btnStatementAdd;
         private ThemeTextBox txtStatement2;
+        private ThemeTextBox txtStatement3;
         private ThemeTextBox txtStatement1;
         private ThemeComboBox cbStatement;
+        private ThemeComboBox cbStatementValue1;
+        private ThemeComboBox cbStatementValue2;
+        private ThemeComboBox cbStatementValue3;
         private ThemeComboBox cbCategories;
         private ThemeTextBox txtPacket;
         private ThemeButton btnServerPacket;

@@ -87,10 +87,9 @@ namespace Grimoire.UI
             if (cbCategories.SelectedIndex > -1 && cbStatement.SelectedIndex > -1)
             {
                 StatementCommand statementCommand = (StatementCommand)cbStatement.SelectedItem;
-                txtStatement1.Enabled = statementCommand.Description1 != null;
-                txtStatement2.Enabled = statementCommand.Description2 != null;
-                txtStatement1.Text = statementCommand.Description1;
-                txtStatement2.Text = statementCommand.Description2;
+                ShowStatementValue(txtStatement1, cbStatementValue1, statementCommand.Description1, statementCommand.Choices1);
+                ShowStatementValue(txtStatement2, cbStatementValue2, statementCommand.Description2, statementCommand.Choices2);
+                ShowStatementValue(txtStatement3, cbStatementValue3, statementCommand.Description3, statementCommand.Choices3);
             }
         }
 
@@ -98,11 +97,35 @@ namespace Grimoire.UI
         {
             if (cbCategories.SelectedIndex > -1 && cbStatement.SelectedIndex > -1)
             {
+                StatementCommand template = (StatementCommand)cbStatement.SelectedItem;
                 StatementCommand statementCommand = (StatementCommand)Activator.CreateInstance(cbStatement.SelectedItem.GetType());
-                statementCommand.Value1 = txtStatement1.Text;
-                statementCommand.Value2 = txtStatement2.Text;
+                statementCommand.Value1 = StatementValue(txtStatement1, cbStatementValue1);
+                statementCommand.Value2 = StatementValue(txtStatement2, cbStatementValue2);
+                statementCommand.Value3 = template.Description3 != null ? StatementValue(txtStatement3, cbStatementValue3) : null;
                 AddCommand((IBotCommand)statementCommand, (ModifierKeys & Keys.Control) == Keys.Control);
             }
+        }
+
+        /// <summary>Shows a statement value as a drop-down when it has choices, otherwise as a text box with its description.</summary>
+        private static void ShowStatementValue(ThemeTextBox text, ThemeComboBox choices, string description, string[] options)
+        {
+            bool pick = options != null && options.Length > 0;
+            choices.Visible = pick;
+            text.Visible = !pick;
+            choices.Items.Clear();
+            if (pick)
+            {
+                choices.Items.AddRange(options);
+                choices.SelectedIndex = 0;
+            }
+            text.Enabled = description != null;
+            text.Text = description;
+        }
+
+        /// <summary>Returns the picked choice when the value has a drop-down, otherwise the typed text.</summary>
+        private static string StatementValue(ThemeTextBox text, ThemeComboBox choices)
+        {
+            return choices.Visible ? choices.SelectedItem?.ToString() : text.Text;
         }
 
         private void cbCategories_SelectedIndexChanged(object sender, EventArgs e)
