@@ -870,6 +870,8 @@
   "txtItemID": "Item ID",
   "txtShopID": "Shop ID",
   "txtShopItemID": "Shop item ID",
+  "txtBuyQuantity": "Quantity",
+  "txtQuestCount": "Count (or max)",
   "txtPacket": "%xt%zm%.........",
   "txtPlayer": "Player name",
   "txtAuthor": "Author",

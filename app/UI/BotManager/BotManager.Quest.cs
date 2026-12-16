@@ -66,6 +66,28 @@ namespace Grimoire.UI
             }, (ModifierKeys & Keys.Control) == Keys.Control);
         }
 
+        private void btnQuestCompleteMany_Click(object sender, EventArgs e)
+        {
+            if (IsPlaceholder(txtQuestCount) || txtQuestCount.Text.Trim().Length == 0)
+            {
+                return;
+            }
+            AddCommand(new CmdCompleteQuestMany
+            {
+                QuestID = numQuestID.Text,
+                Count = txtQuestCount.Text.Trim(),
+                ItemID = chkQuestItem.Checked ? numQuestItem.Text : null
+            }, (ModifierKeys & Keys.Control) == Keys.Control);
+        }
+
+        private void btnQuestAbandon_Click(object sender, EventArgs e)
+        {
+            AddCommand(new CmdAbandonQuest
+            {
+                QuestID = numQuestID.Text
+            }, (ModifierKeys & Keys.Control) == Keys.Control);
+        }
+
         private void btnQuestAccept_Click(object sender, EventArgs e)
         {
             AddCommand(new CmdAcceptQuest2

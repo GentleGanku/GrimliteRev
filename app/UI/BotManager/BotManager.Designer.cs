@@ -74,6 +74,7 @@ namespace Grimoire.UI
             this.darkGroupBox26 = new ThemeGroupBox();
             this.rbItems = new ThemeRadioButton();
             this.btnKillF = new ThemeButton();
+            this.btnHuntFor = new ThemeButton();
             this.rbTemp = new ThemeRadioButton();
             this.txtKillFMon = new ThemeTextBox();
             this.txtKillFItem = new ThemeTextBox();
@@ -113,6 +114,9 @@ namespace Grimoire.UI
             this.btnBuyItemByID = new ThemeButton();
             this.numShopId = new ThemeNumericUpDown();
             this.btnBuyFastByID = new ThemeButton();
+            this.txtBuyQuantity = new ThemeTextBox();
+            this.btnMultiBuy = new ThemeButton();
+            this.btnMultiMerge = new ThemeButton();
             this.btnLoadShop = new ThemeButton();
             this.txtShopItem = new ThemeTextBox();
             this.btnBuy = new ThemeButton();
@@ -153,6 +157,7 @@ namespace Grimoire.UI
             this.txtPad = new ThemeTextBox();
             this.btnCurrCell = new ThemeButton();
             this.btnJump = new ThemeButton();
+            this.btnMoveToEmptyCell = new ThemeButton();
             this.btnCellSwap = new ThemeButton();
             this.button2 = new ThemeButton();
             this.tabQuest = new System.Windows.Forms.TabPage();
@@ -173,6 +178,9 @@ namespace Grimoire.UI
             this.btnQuestAccept = new ThemeButton();
             this.chkQuestItem = new ThemeCheckBox();
             this.btnQuestComplete = new ThemeButton();
+            this.txtQuestCount = new ThemeTextBox();
+            this.btnQuestCompleteMany = new ThemeButton();
+            this.btnQuestAbandon = new ThemeButton();
             this.btnQuestAdd = new ThemeButton();
             this.tabMisc = new System.Windows.Forms.TabPage();
             this.darkGroupBox24 = new ThemeGroupBox();
@@ -199,6 +207,8 @@ namespace Grimoire.UI
             this.darkGroupBox22 = new ThemeGroupBox();
             this.cbCategories = new ThemeComboBox();
             this.cbStatement = new ThemeComboBox();
+            this.cbBotOptionState = new ThemeComboBox();
+            this.cbBotOption = new ThemeComboBox();
             this.cbStatementValue1 = new ThemeComboBox();
             this.cbStatementValue2 = new ThemeComboBox();
             this.cbStatementValue3 = new ThemeComboBox();
@@ -236,10 +246,14 @@ namespace Grimoire.UI
             this.btnProvokeOn = new ThemeButton();
             this.tabMisc2 = new System.Windows.Forms.TabPage();
             this.darkGroupBox13 = new ThemeGroupBox();
+            this.grpBotOption = new ThemeGroupBox();
             this.label3 = new ThemeLabel();
             this.chkSkip = new ThemeCheckBox();
             this.btnBotDelay = new ThemeButton();
             this.numBotDelay = new ThemeNumericUpDown();
+            this.numWaitUntil = new ThemeNumericUpDown();
+            this.btnWaitUntil = new ThemeButton();
+            this.btnSetBotOption = new ThemeButton();
             this.chkRestartDeath = new ThemeCheckBox();
             this.darkGroupBox10 = new ThemeGroupBox();
             this.txtStopBotMessage = new ThemeTextBox();
@@ -1196,6 +1210,7 @@ namespace Grimoire.UI
             // 
             this.darkGroupBox26.Controls.Add(this.rbItems);
             this.darkGroupBox26.Controls.Add(this.btnKillF);
+            this.darkGroupBox26.Controls.Add(this.btnHuntFor);
             this.darkGroupBox26.Controls.Add(this.rbTemp);
             this.darkGroupBox26.Controls.Add(this.txtKillFMon);
             this.darkGroupBox26.Controls.Add(this.txtKillFItem);
@@ -1224,10 +1239,21 @@ namespace Grimoire.UI
             this.btnKillF.Checked = false;
             this.btnKillF.Location = new System.Drawing.Point(6, 96);
             this.btnKillF.Name = "btnKillF";
-            this.btnKillF.Size = new System.Drawing.Size(124, 21);
+            this.btnKillF.Size = new System.Drawing.Size(61, 21);
             this.btnKillF.TabIndex = 29;
-            this.btnKillF.Text = "Kill for ...";
+            this.btnKillF.Text = "Kill for";
             this.btnKillF.Click += new System.EventHandler(this.btnKillF_Click);
+            // 
+            // btnHuntFor
+            // 
+            this.btnHuntFor.BackColorUseGeneric = false;
+            this.btnHuntFor.Checked = false;
+            this.btnHuntFor.Location = new System.Drawing.Point(69, 96);
+            this.btnHuntFor.Name = "btnHuntFor";
+            this.btnHuntFor.Size = new System.Drawing.Size(61, 21);
+            this.btnHuntFor.TabIndex = 170;
+            this.btnHuntFor.Text = "Hunt for";
+            this.btnHuntFor.Click += new System.EventHandler(this.btnHuntFor_Click);
             // 
             // rbTemp
             // 
@@ -1591,13 +1617,16 @@ namespace Grimoire.UI
             this.darkGroupBox3.Controls.Add(this.btnBuyItemByID);
             this.darkGroupBox3.Controls.Add(this.numShopId);
             this.darkGroupBox3.Controls.Add(this.btnBuyFastByID);
+            this.darkGroupBox3.Controls.Add(this.txtBuyQuantity);
+            this.darkGroupBox3.Controls.Add(this.btnMultiBuy);
+            this.darkGroupBox3.Controls.Add(this.btnMultiMerge);
             this.darkGroupBox3.Controls.Add(this.btnLoadShop);
             this.darkGroupBox3.Controls.Add(this.txtShopItem);
             this.darkGroupBox3.Controls.Add(this.btnBuy);
             this.darkGroupBox3.Controls.Add(this.btnBuyFast);
             this.darkGroupBox3.Location = new System.Drawing.Point(6, 141);
             this.darkGroupBox3.Name = "darkGroupBox3";
-            this.darkGroupBox3.Size = new System.Drawing.Size(195, 157);
+            this.darkGroupBox3.Size = new System.Drawing.Size(195, 178);
             this.darkGroupBox3.TabIndex = 159;
             this.darkGroupBox3.TabStop = false;
             this.darkGroupBox3.Text = "Shop";
@@ -1698,6 +1727,38 @@ namespace Grimoire.UI
             this.btnBuyFastByID.TabIndex = 164;
             this.btnBuyFastByID.Text = "Buy fast (cmd)";
             this.btnBuyFastByID.Click += new System.EventHandler(this.btnBuyFastByID_Click);
+            // 
+            // txtBuyQuantity
+            // 
+            this.txtBuyQuantity.Location = new System.Drawing.Point(6, 152);
+            this.txtBuyQuantity.Name = "txtBuyQuantity";
+            this.txtBuyQuantity.Size = new System.Drawing.Size(47, 23);
+            this.txtBuyQuantity.TabIndex = 167;
+            this.txtBuyQuantity.Text = "Quantity";
+            this.txtBuyQuantity.Enter += new System.EventHandler(this.TextboxEnter);
+            this.txtBuyQuantity.Leave += new System.EventHandler(this.TextboxLeave);
+            // 
+            // btnMultiBuy
+            // 
+            this.btnMultiBuy.BackColorUseGeneric = false;
+            this.btnMultiBuy.Checked = false;
+            this.btnMultiBuy.Location = new System.Drawing.Point(54, 152);
+            this.btnMultiBuy.Name = "btnMultiBuy";
+            this.btnMultiBuy.Size = new System.Drawing.Size(67, 22);
+            this.btnMultiBuy.TabIndex = 168;
+            this.btnMultiBuy.Text = "Multi-buy";
+            this.btnMultiBuy.Click += new System.EventHandler(this.btnMultiBuy_Click);
+            // 
+            // btnMultiMerge
+            // 
+            this.btnMultiMerge.BackColorUseGeneric = false;
+            this.btnMultiMerge.Checked = false;
+            this.btnMultiMerge.Location = new System.Drawing.Point(122, 152);
+            this.btnMultiMerge.Name = "btnMultiMerge";
+            this.btnMultiMerge.Size = new System.Drawing.Size(67, 22);
+            this.btnMultiMerge.TabIndex = 169;
+            this.btnMultiMerge.Text = "Multi-merge";
+            this.btnMultiMerge.Click += new System.EventHandler(this.btnMultiMerge_Click);
             // 
             // btnLoadShop
             // 
@@ -1918,7 +1979,9 @@ namespace Grimoire.UI
             "To bank from inv",
             "To inv from bank",
             "Add to Whitelist",
-            "Remove from Whitelist"});
+            "Remove from Whitelist",
+            "Unequip",
+            "Consume"});
             this.cbItemCmds.Location = new System.Drawing.Point(6, 4);
             this.cbItemCmds.Name = "cbItemCmds";
             this.cbItemCmds.onUnique = false;
@@ -2084,11 +2147,12 @@ namespace Grimoire.UI
             this.darkGroupBox1.Controls.Add(this.txtPad);
             this.darkGroupBox1.Controls.Add(this.btnCurrCell);
             this.darkGroupBox1.Controls.Add(this.btnJump);
+            this.darkGroupBox1.Controls.Add(this.btnMoveToEmptyCell);
             this.darkGroupBox1.Controls.Add(this.btnCellSwap);
             this.darkGroupBox1.Controls.Add(this.button2);
             this.darkGroupBox1.Location = new System.Drawing.Point(160, 3);
             this.darkGroupBox1.Name = "darkGroupBox1";
-            this.darkGroupBox1.Size = new System.Drawing.Size(289, 85);
+            this.darkGroupBox1.Size = new System.Drawing.Size(289, 106);
             this.darkGroupBox1.TabIndex = 155;
             this.darkGroupBox1.TabStop = false;
             this.darkGroupBox1.Text = "Map";
@@ -2186,6 +2250,17 @@ namespace Grimoire.UI
             this.btnJump.TabIndex = 33;
             this.btnJump.Text = "Jump (cmd)";
             this.btnJump.Click += new System.EventHandler(this.btnJump_Click);
+            // 
+            // btnMoveToEmptyCell
+            // 
+            this.btnMoveToEmptyCell.BackColorUseGeneric = false;
+            this.btnMoveToEmptyCell.Checked = false;
+            this.btnMoveToEmptyCell.Location = new System.Drawing.Point(6, 78);
+            this.btnMoveToEmptyCell.Name = "btnMoveToEmptyCell";
+            this.btnMoveToEmptyCell.Size = new System.Drawing.Size(277, 22);
+            this.btnMoveToEmptyCell.TabIndex = 174;
+            this.btnMoveToEmptyCell.Text = "Move to an empty cell (cmd)";
+            this.btnMoveToEmptyCell.Click += new System.EventHandler(this.btnMoveToEmptyCell_Click);
             // 
             // btnCellSwap
             // 
@@ -2336,10 +2411,13 @@ namespace Grimoire.UI
             this.darkGroupBox21.Controls.Add(this.btnQuestAccept);
             this.darkGroupBox21.Controls.Add(this.chkQuestItem);
             this.darkGroupBox21.Controls.Add(this.btnQuestComplete);
+            this.darkGroupBox21.Controls.Add(this.txtQuestCount);
+            this.darkGroupBox21.Controls.Add(this.btnQuestCompleteMany);
+            this.darkGroupBox21.Controls.Add(this.btnQuestAbandon);
             this.darkGroupBox21.Controls.Add(this.btnQuestAdd);
             this.darkGroupBox21.Location = new System.Drawing.Point(6, 6);
             this.darkGroupBox21.Name = "darkGroupBox21";
-            this.darkGroupBox21.Size = new System.Drawing.Size(134, 124);
+            this.darkGroupBox21.Size = new System.Drawing.Size(134, 187);
             this.darkGroupBox21.TabIndex = 160;
             this.darkGroupBox21.TabStop = false;
             this.darkGroupBox21.Text = "Quest";
@@ -2401,6 +2479,38 @@ namespace Grimoire.UI
             this.btnQuestComplete.TabIndex = 12;
             this.btnQuestComplete.Text = "Complete (cmd)";
             this.btnQuestComplete.Click += new System.EventHandler(this.btnQuestComplete_Click);
+            // 
+            // txtQuestCount
+            // 
+            this.txtQuestCount.Location = new System.Drawing.Point(9, 115);
+            this.txtQuestCount.Name = "txtQuestCount";
+            this.txtQuestCount.Size = new System.Drawing.Size(116, 23);
+            this.txtQuestCount.TabIndex = 171;
+            this.txtQuestCount.Text = "Count (or max)";
+            this.txtQuestCount.Enter += new System.EventHandler(this.TextboxEnter);
+            this.txtQuestCount.Leave += new System.EventHandler(this.TextboxLeave);
+            // 
+            // btnQuestCompleteMany
+            // 
+            this.btnQuestCompleteMany.BackColorUseGeneric = false;
+            this.btnQuestCompleteMany.Checked = false;
+            this.btnQuestCompleteMany.Location = new System.Drawing.Point(9, 136);
+            this.btnQuestCompleteMany.Name = "btnQuestCompleteMany";
+            this.btnQuestCompleteMany.Size = new System.Drawing.Size(116, 22);
+            this.btnQuestCompleteMany.TabIndex = 172;
+            this.btnQuestCompleteMany.Text = "Complete xN (cmd)";
+            this.btnQuestCompleteMany.Click += new System.EventHandler(this.btnQuestCompleteMany_Click);
+            // 
+            // btnQuestAbandon
+            // 
+            this.btnQuestAbandon.BackColorUseGeneric = false;
+            this.btnQuestAbandon.Checked = false;
+            this.btnQuestAbandon.Location = new System.Drawing.Point(9, 157);
+            this.btnQuestAbandon.Name = "btnQuestAbandon";
+            this.btnQuestAbandon.Size = new System.Drawing.Size(116, 22);
+            this.btnQuestAbandon.TabIndex = 173;
+            this.btnQuestAbandon.Text = "Abandon (cmd)";
+            this.btnQuestAbandon.Click += new System.EventHandler(this.btnQuestAbandon_Click);
             // 
             // btnQuestAdd
             // 
@@ -2779,6 +2889,32 @@ namespace Grimoire.UI
             this.cbStatement.Size = new System.Drawing.Size(190, 24);
             this.cbStatement.TabIndex = 58;
             this.cbStatement.SelectedIndexChanged += new System.EventHandler(this.cbStatement_SelectedIndexChanged);
+            // 
+            // cbBotOptionState
+            // 
+            this.cbBotOptionState.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbBotOptionState.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.cbBotOptionState.FormattingEnabled = true;
+            this.cbBotOptionState.Items.AddRange(new object[] {
+            "On",
+            "Off",
+            "Toggle"});
+            this.cbBotOptionState.Location = new System.Drawing.Point(169, 17);
+            this.cbBotOptionState.Name = "cbBotOptionState";
+            this.cbBotOptionState.onUnique = false;
+            this.cbBotOptionState.Size = new System.Drawing.Size(97, 21);
+            this.cbBotOptionState.TabIndex = 179;
+            // 
+            // cbBotOption
+            // 
+            this.cbBotOption.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbBotOption.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.cbBotOption.FormattingEnabled = true;
+            this.cbBotOption.Location = new System.Drawing.Point(6, 17);
+            this.cbBotOption.Name = "cbBotOption";
+            this.cbBotOption.onUnique = false;
+            this.cbBotOption.Size = new System.Drawing.Size(160, 21);
+            this.cbBotOption.TabIndex = 178;
             // 
             // cbStatementValue1
             // 
@@ -3196,6 +3332,7 @@ namespace Grimoire.UI
             // 
             this.tabMisc2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabMisc2.Controls.Add(this.darkGroupBox13);
+            this.tabMisc2.Controls.Add(this.grpBotOption);
             this.tabMisc2.Controls.Add(this.darkGroupBox10);
             this.tabMisc2.Controls.Add(this.darkGroupBox9);
             this.tabMisc2.Controls.Add(this.chkMerge);
@@ -3214,13 +3351,27 @@ namespace Grimoire.UI
             this.darkGroupBox13.Controls.Add(this.chkSkip);
             this.darkGroupBox13.Controls.Add(this.btnBotDelay);
             this.darkGroupBox13.Controls.Add(this.numBotDelay);
+            this.darkGroupBox13.Controls.Add(this.numWaitUntil);
+            this.darkGroupBox13.Controls.Add(this.btnWaitUntil);
             this.darkGroupBox13.Controls.Add(this.chkRestartDeath);
             this.darkGroupBox13.Location = new System.Drawing.Point(236, 6);
             this.darkGroupBox13.Name = "darkGroupBox13";
-            this.darkGroupBox13.Size = new System.Drawing.Size(158, 105);
+            this.darkGroupBox13.Size = new System.Drawing.Size(158, 128);
             this.darkGroupBox13.TabIndex = 161;
             this.darkGroupBox13.TabStop = false;
             this.darkGroupBox13.Text = "Bot Delay";
+            // 
+            // grpBotOption
+            // 
+            this.grpBotOption.Controls.Add(this.cbBotOption);
+            this.grpBotOption.Controls.Add(this.cbBotOptionState);
+            this.grpBotOption.Controls.Add(this.btnSetBotOption);
+            this.grpBotOption.Location = new System.Drawing.Point(236, 138);
+            this.grpBotOption.Name = "grpBotOption";
+            this.grpBotOption.Size = new System.Drawing.Size(272, 70);
+            this.grpBotOption.TabIndex = 177;
+            this.grpBotOption.TabStop = false;
+            this.grpBotOption.Text = "Bot option";
             // 
             // label3
             // 
@@ -3280,6 +3431,45 @@ namespace Grimoire.UI
             0,
             0,
             0});
+            // 
+            // numWaitUntil
+            // 
+            this.numWaitUntil.Location = new System.Drawing.Point(6, 103);
+            this.numWaitUntil.Maximum = new decimal(new int[] {
+            3600,
+            0,
+            0,
+            0});
+            this.numWaitUntil.Name = "numWaitUntil";
+            this.numWaitUntil.Size = new System.Drawing.Size(48, 23);
+            this.numWaitUntil.TabIndex = 175;
+            this.numWaitUntil.Value = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            // 
+            // btnWaitUntil
+            // 
+            this.btnWaitUntil.BackColorUseGeneric = false;
+            this.btnWaitUntil.Checked = false;
+            this.btnWaitUntil.Location = new System.Drawing.Point(55, 103);
+            this.btnWaitUntil.Name = "btnWaitUntil";
+            this.btnWaitUntil.Size = new System.Drawing.Size(97, 20);
+            this.btnWaitUntil.TabIndex = 176;
+            this.btnWaitUntil.Text = "Wait until (cmd)";
+            this.btnWaitUntil.Click += new System.EventHandler(this.btnWaitUntil_Click);
+            // 
+            // btnSetBotOption
+            // 
+            this.btnSetBotOption.BackColorUseGeneric = false;
+            this.btnSetBotOption.Checked = false;
+            this.btnSetBotOption.Location = new System.Drawing.Point(6, 41);
+            this.btnSetBotOption.Name = "btnSetBotOption";
+            this.btnSetBotOption.Size = new System.Drawing.Size(260, 22);
+            this.btnSetBotOption.TabIndex = 180;
+            this.btnSetBotOption.Text = "Set bot option (cmd)";
+            this.btnSetBotOption.Click += new System.EventHandler(this.btnSetBotOption_Click);
             // 
             // chkRestartDeath
             // 
@@ -5203,6 +5393,7 @@ namespace Grimoire.UI
         private ThemeRadioButton rbTemp;
         private ThemeRadioButton rbItems;
         private ThemeButton btnKillF;
+        private ThemeButton btnHuntFor;
         private ThemeTextBox txtMonster;
         private TabPage tabMap;
         private ThemeButton btnWalkCur;
@@ -5211,6 +5402,7 @@ namespace Grimoire.UI
         private ThemeNumericUpDown numWalkX;
         private ThemeButton btnCellSwap;
         private ThemeButton btnJump;
+        private ThemeButton btnMoveToEmptyCell;
         private ThemeButton btnCurrCell;
         private ThemeTextBox txtPad;
         private ThemeTextBox txtCell;
@@ -5221,6 +5413,9 @@ namespace Grimoire.UI
         private TabPage tabQuest;
         private ThemeButton btnQuestAccept;
         private ThemeButton btnQuestComplete;
+        private ThemeTextBox txtQuestCount;
+        private ThemeButton btnQuestCompleteMany;
+        private ThemeButton btnQuestAbandon;
         private ThemeButton btnQuestAdd;
         private ThemeCheckBox chkQuestItem;
         private ThemeLabel label4;
@@ -5235,6 +5430,9 @@ namespace Grimoire.UI
         private ThemeNumericUpDown numDelay;
         private ThemeLabel label3;
         private ThemeNumericUpDown numBotDelay;
+        private ThemeNumericUpDown numWaitUntil;
+        private ThemeButton btnWaitUntil;
+        private ThemeButton btnSetBotOption;
         private ThemeButton btnBotDelay;
         private ThemeTextBox txtPlayer;
         private ThemeButton btnGoto;
@@ -5247,6 +5445,8 @@ namespace Grimoire.UI
         private ThemeTextBox txtStatement3;
         private ThemeTextBox txtStatement1;
         private ThemeComboBox cbStatement;
+        private ThemeComboBox cbBotOptionState;
+        private ThemeComboBox cbBotOption;
         private ThemeComboBox cbStatementValue1;
         private ThemeComboBox cbStatementValue2;
         private ThemeComboBox cbStatementValue3;
@@ -5390,6 +5590,7 @@ namespace Grimoire.UI
         private BackgroundWorker backgroundWorker1;
         private ThemeGroupBox darkGroupBox12;
         private ThemeGroupBox darkGroupBox13;
+        private ThemeGroupBox grpBotOption;
         private RichTextBox richTextBox2;
         private ThemePanel darkPanel1;
         private Panel panel6;
@@ -5414,6 +5615,9 @@ namespace Grimoire.UI
         private ThemeTextBox txtItemID;
         private ThemeButton btnBuyItemByID;
         private ThemeButton btnBuyFastByID;
+        private ThemeTextBox txtBuyQuantity;
+        private ThemeButton btnMultiBuy;
+        private ThemeButton btnMultiMerge;
         private ThemeLabel darkLabel1;
         private ThemeNumericUpDown numSetFPS;
         private ThemeButton btnSetFPSCmd;

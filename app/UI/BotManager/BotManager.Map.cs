@@ -107,6 +107,11 @@ namespace Grimoire.UI
             this.txtPad.Text = "Spawn";
         }
 
+        private void btnMoveToEmptyCell_Click(object sender, EventArgs e)
+        {
+            AddCommand(new CmdMoveToEmptyCell(), (ModifierKeys & Keys.Control) == Keys.Control);
+        }
+
         private void btnSetSpawn_Click(object sender, EventArgs e)
         {
             AddCommand(new CmdSetSpawn(), (ModifierKeys & Keys.Control) == Keys.Control);

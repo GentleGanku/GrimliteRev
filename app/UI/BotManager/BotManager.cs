@@ -211,6 +211,9 @@ namespace Grimoire.UI
             lstItems.DisplayMember = "Text";
             cbStatement.DisplayMember = "Text";
             cbLists.SelectedIndex = 0;
+            cbBotOption.Items.AddRange(BotOptionNames);
+            cbBotOption.SelectedIndex = 0;
+            cbBotOptionState.SelectedIndex = 0;
             _statementCommands = JsonConvert.DeserializeObject<List<StatementCommand>>(Resources.statementcmds, _serializerSettings);
             _defaultControlText = JsonConvert.DeserializeObject<Dictionary<string, string>>(Resources.defaulttext, _serializerSettings);
             string font = AppConfig.GetString("appearance", "font");
@@ -418,6 +421,12 @@ namespace Grimoire.UI
         {
             ThemeTextBox textBox = (ThemeTextBox)sender;
             textBox.Clear();
+        }
+
+        /// <summary>Returns whether the box still shows its placeholder from the defaulttext resource.</summary>
+        private bool IsPlaceholder(ThemeTextBox textBox)
+        {
+            return _defaultControlText.TryGetValue(textBox.Name, out string text) && textBox.Text == text;
         }
 
         private void TextboxLeave(object sender, EventArgs e)

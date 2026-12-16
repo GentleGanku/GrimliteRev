@@ -127,6 +127,20 @@ namespace Grimoire.UI
                         };
                         break;
 
+                    case 9:
+                        cmd = new CmdUnequip
+                        {
+                            ItemName = itemName
+                        };
+                        break;
+
+                    case 10:
+                        cmd = new CmdConsume
+                        {
+                            ItemName = itemName
+                        };
+                        break;
+
                     default:
                         cmd = new CmdGetDrop
                         {
@@ -222,6 +236,43 @@ namespace Grimoire.UI
                     Manual = chkBuyManual.Checked
                 }, (ModifierKeys & Keys.Control) == Keys.Control);
             }
+        }
+
+        private void btnMultiBuy_Click(object sender, EventArgs e)
+        {
+            AddMultiBuy(false);
+        }
+
+        private void btnMultiMerge_Click(object sender, EventArgs e)
+        {
+            AddMultiBuy(true);
+        }
+
+        /// <summary>
+        /// Adds Multi-buy or Multi-merge for the Shop item box, or for the Item ID and Shop item ID boxes when the name is
+        /// empty. Nothing is added while the Quantity box still shows its placeholder.
+        /// </summary>
+        private void AddMultiBuy(bool merge)
+        {
+            string quantity = txtBuyQuantity.Text.Trim();
+            if (quantity.Length == 0 || IsPlaceholder(txtBuyQuantity))
+            {
+                return;
+            }
+            string item = IsPlaceholder(txtShopItem) ? string.Empty : txtShopItem.Text.Trim();
+            if (item.Length == 0 && !IsPlaceholder(txtItemID) && !IsPlaceholder(txtShopItemID))
+            {
+                item = $"{txtItemID.Text.Trim()},{txtShopItemID.Text.Trim()}";
+            }
+            if (item.Length == 0)
+            {
+                return;
+            }
+            string shopId = ((int)numShopId.Value).ToString();
+            IBotCommand cmd = merge
+                ? (IBotCommand)new CmdMultiMerge { ShopId = shopId, ItemName = item, Quantity = quantity }
+                : new CmdMultiBuy { ShopId = shopId, ItemName = item, Quantity = quantity };
+            AddCommand(cmd, (ModifierKeys & Keys.Control) == Keys.Control);
         }
 
         private void btnLoadShop_Click(object sender, EventArgs e)

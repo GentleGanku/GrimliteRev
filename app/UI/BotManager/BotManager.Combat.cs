@@ -36,6 +36,21 @@ namespace Grimoire.UI
             }
         }
 
+        private void btnHuntFor_Click(object sender, EventArgs e)
+        {
+            if (txtKillFItem.Text.Length > 0 && txtKillFQ.Text.Length > 0)
+            {
+                string monster = string.IsNullOrEmpty(txtKillFMon.Text) ? "*" : txtKillFMon.Text;
+                AddCommand(new CmdHuntFor
+                {
+                    ItemType = (!rbItems.Checked) ? ItemType.TempItems : ItemType.Items,
+                    Monster = (txtKillFMon.Text == "Monster (* = any)") ? "*" : monster,
+                    ItemName = txtKillFItem.Text,
+                    Quantity = txtKillFQ.Text
+                }, (ModifierKeys & Keys.Control) == Keys.Control);
+            }
+        }
+
         private void btnAddSkill_Click(object sender, EventArgs e)
         {
             if (lstSkills.Items.Cast<Skill>().ToList().FirstOrDefault((Skill s) => s.Type == Skill.SkillType.Label) == null)

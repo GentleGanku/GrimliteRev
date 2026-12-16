@@ -53,6 +53,26 @@ namespace Grimoire.UI
             }, (ModifierKeys & Keys.Control) == Keys.Control);
         }
 
+        private void btnWaitUntil_Click(object sender, EventArgs e)
+        {
+            AddCommand(new CmdWaitUntil
+            {
+                Timeout = ((int)numWaitUntil.Value).ToString()
+            }, (ModifierKeys & Keys.Control) == Keys.Control);
+        }
+
+        private void btnSetBotOption_Click(object sender, EventArgs e)
+        {
+            if (cbBotOption.SelectedIndex > -1 && cbBotOptionState.SelectedIndex > -1)
+            {
+                AddCommand(new CmdSetBotOption
+                {
+                    Option = cbBotOption.SelectedItem.ToString(),
+                    State = cbBotOptionState.SelectedIndex == 0 ? 1 : cbBotOptionState.SelectedIndex == 1 ? 0 : 2
+                }, (ModifierKeys & Keys.Control) == Keys.Control);
+            }
+        }
+
         private void btnStop_Click(object sender, EventArgs e)
         {
             AddCommand(new CmdStop(), (ModifierKeys & Keys.Control) == Keys.Control);

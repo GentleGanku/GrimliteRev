@@ -105,6 +105,7 @@
     <Compile Include="Botting\Commands\Combat\CmdAttack.cs" />
     <Compile Include="Botting\Commands\Combat\CmdKill.cs" />
     <Compile Include="Botting\Commands\Combat\CmdKillFor.cs" />
+    <Compile Include="Botting\Commands\Combat\CmdHuntFor.cs" />
     <Compile Include="Botting\Commands\Combat\CmdRest.cs" />
     <Compile Include="Botting\Commands\Combat\CmdUseSkill.cs" />
     <Compile Include="Botting\Commands\Combat\CmdUseSkill2.cs" />
@@ -120,6 +121,10 @@
     <Compile Include="Botting\Commands\Item\CmdBuyBack.cs" />
     <Compile Include="Botting\Commands\Item\CmdBuyFast.cs" />
     <Compile Include="Botting\Commands\Item\CmdEquip.cs" />
+    <Compile Include="Botting\Commands\Item\CmdUnequip.cs" />
+    <Compile Include="Botting\Commands\Item\CmdMultiBuy.cs" />
+    <Compile Include="Botting\Commands\Item\CmdMultiMerge.cs" />
+    <Compile Include="Botting\Commands\Item\CmdConsume.cs" />
     <Compile Include="Botting\Commands\Item\CmdEquipSet.cs" />
     <Compile Include="Botting\Commands\Item\CmdGetDrop.cs" />
     <Compile Include="Botting\Commands\Item\CmdLoad.cs" />
@@ -130,6 +135,7 @@
     <Compile Include="Botting\Commands\Map\CmdJoin.cs" />
     <Compile Include="Botting\Commands\Map\CmdJoin2.cs" />
     <Compile Include="Botting\Commands\Map\CmdMoveToCell.cs" />
+    <Compile Include="Botting\Commands\Map\CmdMoveToEmptyCell.cs" />
     <Compile Include="Botting\Commands\Map\CmdSetSpawn.cs" />
     <Compile Include="Botting\Commands\Map\CmdWalk.cs" />
     <Compile Include="Botting\Commands\Misc\Statements\CmdPlayersInMyCellGreaterThan.cs" />
@@ -276,12 +282,16 @@
     <Compile Include="Botting\Commands\Misc\CmdRestart.cs" />
     <Compile Include="Botting\Commands\Misc\CmdStop.cs" />
     <Compile Include="Botting\Commands\Misc\CmdToggleProvoke.cs" />
+    <Compile Include="Botting\Commands\Misc\CmdWaitUntil.cs" />
+    <Compile Include="Botting\Commands\Misc\CmdSetBotOption.cs" />
     <Compile Include="Botting\Commands\Misc\RegularExpression.cs" />
     <Compile Include="Botting\Commands\Quest\CmdQuestlist.cs" />
     <Compile Include="Botting\Commands\Quest\CmdAcceptQuest.cs" />
     <Compile Include="Botting\Commands\Quest\CmdAcceptQuest2.cs" />
     <Compile Include="Botting\Commands\Quest\CmdCompleteQuest.cs" />
     <Compile Include="Botting\Commands\Quest\CmdCompleteQuest2.cs" />
+    <Compile Include="Botting\Commands\Quest\CmdCompleteQuestMany.cs" />
+    <Compile Include="Botting\Commands\Quest\CmdAbandonQuest.cs" />
     <Compile Include="Botting\Commands\ItemType.cs" />
     <Compile Include="Botting\Bot.cs" />
     <Compile Include="Botting\BotUtilities.cs" />
