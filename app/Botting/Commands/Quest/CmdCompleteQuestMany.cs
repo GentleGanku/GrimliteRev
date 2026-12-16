@@ -72,7 +72,7 @@ namespace Grimoire.Botting.Commands.Quest
             }
             if (!max && count < wanted)
             {
-                BotUtilities.LogBot($"Complete quest several times: quest {id} is turned in {count} times, not {wanted}, the most it allows.");
+                BotUtilities.LogBot($"Complete quest several times: quest {id} is turned in {(count == 1 ? "once" : count + " times")}, not {wanted} times, the most it allows.");
             }
             BotData.BotState = BotData.State.Quest;
             await instance.WaitUntil(() => World.IsActionAvailable(LockActions.TryQuestComplete), null, 10, 500);

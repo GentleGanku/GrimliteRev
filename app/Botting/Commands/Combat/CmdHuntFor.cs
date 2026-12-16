@@ -10,7 +10,8 @@ namespace Grimoire.Botting.Commands.Combat
 {
     /// <summary>
     /// Kills a monster until you have the quantity, like Kill for item, but moves to another cell when the current one
-    /// has none of that monster alive. The next cell comes from the map's monster list (cell and whether it's alive).
+    /// has none of that monster alive. The next cell comes from the map's monster list (cell and whether it's alive). A move
+    /// also becomes the bot's cell, since Kill returns to that cell before attacking.
     /// </summary>
     public class CmdHuntFor : IBotCommand
     {
@@ -91,6 +92,8 @@ namespace Grimoire.Botting.Commands.Combat
                     continue;
                 }
                 Player.MoveToCell(next.Cell, "Left");
+                BotData.BotCell = next.Cell;
+                BotData.BotPad = "Left";
                 await instance.WaitUntil(() => string.Equals(Player.Cell, next.Cell, StringComparison.OrdinalIgnoreCase), null, 10, 500);
             }
             Player.CancelTarget();
