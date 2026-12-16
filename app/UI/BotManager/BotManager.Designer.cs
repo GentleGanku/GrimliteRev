@@ -1746,7 +1746,7 @@ namespace Grimoire.UI
             this.btnMultiBuy.Name = "btnMultiBuy";
             this.btnMultiBuy.Size = new System.Drawing.Size(67, 22);
             this.btnMultiBuy.TabIndex = 168;
-            this.btnMultiBuy.Text = "Multi-buy";
+            this.btnMultiBuy.Text = "Buy xN";
             this.btnMultiBuy.Click += new System.EventHandler(this.btnMultiBuy_Click);
             // 
             // btnMultiMerge
@@ -1757,7 +1757,7 @@ namespace Grimoire.UI
             this.btnMultiMerge.Name = "btnMultiMerge";
             this.btnMultiMerge.Size = new System.Drawing.Size(67, 22);
             this.btnMultiMerge.TabIndex = 169;
-            this.btnMultiMerge.Text = "Multi-merge";
+            this.btnMultiMerge.Text = "Merge xN";
             this.btnMultiMerge.Click += new System.EventHandler(this.btnMultiMerge_Click);
             // 
             // btnLoadShop
@@ -2999,7 +2999,7 @@ namespace Grimoire.UI
             this.btnClearTempVar.Name = "btnClearTempVar";
             this.btnClearTempVar.Size = new System.Drawing.Size(94, 22);
             this.btnClearTempVar.TabIndex = 160;
-            this.btnClearTempVar.Text = "Clear vars (cmd)";
+            this.btnClearTempVar.Text = "Clear vars";
             this.btnClearTempVar.Click += new System.EventHandler(this.btnClearTempVar_Click);
             // 
             // darkGroupBox11
