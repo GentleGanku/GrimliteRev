@@ -222,7 +222,9 @@ namespace Grimoire.Networking
                 new HandlerBuyItem(),
                 new HandlerSkills(),
                 new HandlerArea(),
-                new HandlerBotSkills()
+                new HandlerBotSkills(),
+                new HandlerDamage(),
+                new HandlerMapEvents()
             };
             Instance._handlersXt = new List<IXtMessageHandler>
             {

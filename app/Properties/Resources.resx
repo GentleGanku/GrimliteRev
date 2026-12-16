@@ -711,6 +711,146 @@
       "Text": "Update Variable",
       "Description1": "Variable name",
       "Description2": "Value"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdHasTarget, Grimoire",
+      "Tag": "This player",
+      "Text": "Has a target"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdHasNoTarget, Grimoire",
+      "Tag": "This player",
+      "Text": "Has no target"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdBoostActive, Grimoire",
+      "Tag": "This player",
+      "Text": "Boost is active",
+      "Description1": "Boost",
+      "Choices1": [
+        "XP",
+        "Gold",
+        "Rep",
+        "Class"
+      ]
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdBoostNotActive, Grimoire",
+      "Tag": "This player",
+      "Text": "Boost is not active",
+      "Description1": "Boost",
+      "Choices1": [
+        "XP",
+        "Gold",
+        "Rep",
+        "Class"
+      ]
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdTargetHealthBetween, Grimoire",
+      "Tag": "This player",
+      "Text": "Target's health is between",
+      "Description1": "Min %",
+      "Description2": "Max %"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdTargetHealthNotBetween, Grimoire",
+      "Tag": "This player",
+      "Text": "Target's health is not between",
+      "Description1": "Min %",
+      "Description2": "Max %"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdDamageGreaterThan, Grimoire",
+      "Tag": "This player",
+      "Text": "Damage in the last seconds is greater than",
+      "Description1": "Kind",
+      "Choices1": [
+        "Taken",
+        "Dealt",
+        "Healed"
+      ],
+      "Description2": "Seconds (1-60)",
+      "Description3": "Amount"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdDamageLessThan, Grimoire",
+      "Tag": "This player",
+      "Text": "Damage in the last seconds is less than",
+      "Description1": "Kind",
+      "Choices1": [
+        "Taken",
+        "Dealt",
+        "Healed"
+      ],
+      "Description2": "Seconds (1-60)",
+      "Description3": "Amount"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdInBankOrInventory, Grimoire",
+      "Tag": "Item",
+      "Text": "Is in bank or inventory",
+      "Description1": "Item name",
+      "Description2": "Quantity (* = any)"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdNotInBankOrInventory, Grimoire",
+      "Tag": "Item",
+      "Text": "Is in neither bank nor inventory",
+      "Description1": "Item name",
+      "Description2": "Quantity (* = any)"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdIsFavourite, Grimoire",
+      "Tag": "Item",
+      "Text": "Is a favourite",
+      "Description1": "Item name"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdIsNotFavourite, Grimoire",
+      "Tag": "Item",
+      "Text": "Is not a favourite",
+      "Description1": "Item name"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapEventHappened, Grimoire",
+      "Tag": "Map",
+      "Text": "Map event happened",
+      "Description1": "Event text",
+      "Description2": "Seconds"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdMapEventNotHappened, Grimoire",
+      "Tag": "Map",
+      "Text": "Map event did not happen",
+      "Description1": "Event text",
+      "Description2": "Seconds"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdDailyQuestDone, Grimoire",
+      "Tag": "Quest",
+      "Text": "Daily quest is done",
+      "Description1": "Quest ID"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdDailyQuestNotDone, Grimoire",
+      "Tag": "Quest",
+      "Text": "Daily quest is not done",
+      "Description1": "Quest ID"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdVarEqualVar, Grimoire",
+      "Tag": "Misc",
+      "Text": "Var is equal to Var",
+      "Description1": "Var1",
+      "Description2": "Var2"
+    },
+    {
+      "$type": "Grimoire.Botting.Commands.Misc.Statements.CmdVarNotEqualVar, Grimoire",
+      "Tag": "Misc",
+      "Text": "Var is not equal to Var",
+      "Description1": "Var1",
+      "Description2": "Var2"
     }
   ]
 }</value>

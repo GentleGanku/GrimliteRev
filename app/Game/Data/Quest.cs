@@ -151,6 +151,22 @@ namespace Grimoire.Game.Data
             set;
         }
 
+        /// <summary>The achievement field a daily, weekly (<c>iw0</c>) or monthly (<c>im0</c>) quest is tracked in; null for others.</summary>
+        [JsonProperty("sField")]
+        public string Field
+        {
+            get;
+            set;
+        }
+
+        /// <summary>The bit of <see cref="Field"/> that marks the quest done for its period.</summary>
+        [JsonProperty("iIndex")]
+        public int FieldIndex
+        {
+            get;
+            set;
+        }
+
         public string ItemId
         {
             get;
@@ -299,6 +315,10 @@ namespace Grimoire.Game.Data
         public bool ShouldSerializeReputationReward() => false;
 
         public bool ShouldSerializeLevel() => false;
+
+        public bool ShouldSerializeField() => false;
+
+        public bool ShouldSerializeFieldIndex() => false;
 
         #endregion
     }

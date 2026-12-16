@@ -63,6 +63,12 @@ namespace Grimoire.Botting
             await Task.Delay(finalDelay);
         }
 
+        /// <summary>Writes one line to the Bot log, for a command that had nothing to do.</summary>
+        public static void LogBot(string text)
+        {
+            LogForm.Instance.AppendBot($"[{DateTime.Now:hh:mm:ss}] {text}\r\n");
+        }
+
         public static bool RequiresDelay(this IBotCommand cmd)
         {
             if (cmd is StatementCommand || cmd is CmdIndex || cmd is CmdLabel || cmd is CmdGotoLabel || cmd is CmdBlank || cmd is CmdSkillSet)
