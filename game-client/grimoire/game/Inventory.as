@@ -48,6 +48,20 @@ package grimoire.game
             return null;
         }
 
+        // This function returns whether the item ID is starred as a favourite, false when the game has no favourites.
+        // Favourites are kept per character on this PC (FavStore).
+        public static function isFavourite(itemID:int):String
+        {
+            try
+            {
+                return Root.gameDomain.getDefinition("liteAssets.draw.FavStore").has(itemID) ? Root.trueString : Root.falseString;
+            }
+            catch (e:Error)
+            {
+            }
+            return Root.falseString;
+        }
+
         // This function returns the number of inventory slots.
         public static function inventorySlots():int
         {

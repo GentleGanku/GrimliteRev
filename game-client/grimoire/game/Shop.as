@@ -130,6 +130,48 @@ package grimoire.game
             return null;
         }
 
+        // This function buys quantity of a shop item (a name, or "ItemID,ShopItemID") in one purchase, -1 for as many
+        // as the game allows, after the game's own limit and bag checks. It returns {found, locked, max, sent, full}.
+        public static function buyItemQuantity(shopID:int, itemName:String, quantity:int):String
+        {
+            var result:Object = {found: false, locked: false, max: 0, sent: 0, full: false};
+            var shop:* = game.world.shopinfo;
+            var invCat:* = Root.gameDomain.getDefinition("InvCat");
+            var avatar:* = game.world.myAvatar;
+            var ids:Array = itemName.split(",");
+            var item:Object;
+            if ((shop == null) || (int(shop.ShopID) != shopID))
+            {
+                return JSON.stringify(result);
+            }
+            item = ((ids.length == 2) && !isNaN(parseInt(ids[0])) && !isNaN(parseInt(ids[1])))
+                ? getShopItemByID(parseInt(ids[0]), parseInt(ids[1]))
+                : getShopItem(Root.nameKey(itemName));
+            if (item == null)
+            {
+                return JSON.stringify(result);
+            }
+            result.found = true;
+            if (invCat.isQuestLocked(item, game.world))
+            {
+                result.locked = true;
+                return JSON.stringify(result);
+            }
+            result.max = game.world.maximumShopBuys(item);
+            result.sent = Math.max(0, (quantity < 0) ? result.max : Math.min(quantity, result.max));
+            if ((result.sent > 0) && !game.isHouseItem(item)
+                && invCat.isFullFor(avatar.items, item, avatar.objData.iBagSlots, invCat.freedBy(avatar.items, item, result.sent)))
+            {
+                result.full = true;
+                result.sent = 0;
+            }
+            if (result.sent > 0)
+            {
+                game.world.sendBuyItemRequestWithQuantity({accept: true, iSel: item, iQty: result.sent});
+            }
+            return JSON.stringify(result);
+        }
+
         // This function returns the shops kept by onShopLoaded as JSON.
         public static function getShops():String
         {

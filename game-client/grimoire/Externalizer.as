@@ -213,6 +213,7 @@ package grimoire
             this.addCallback("CanBuyItem", Shop.canBuyItem);
             this.addCallback("CanBuyItemById", Shop.canBuyItemByID);
             this.addCallback("LoadShop", Shop.load);
+            this.addCallback("BuyItemQuantity", Shop.buyItemQuantity);
         }
 
         // This function registers the callbacks for drops.
@@ -287,6 +288,7 @@ package grimoire
             this.addCallback("GetTempItems", Inventory.tempItems);
             this.addCallback("GetHouseItems", Inventory.houseItems);
             this.addCallback("HouseSlots", Inventory.houseSlots);
+            this.addCallback("IsFavourite", Inventory.isFavourite);
         }
 
         // This function registers the callbacks for test callbacks.
