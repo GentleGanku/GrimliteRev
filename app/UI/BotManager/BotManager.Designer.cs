@@ -1633,47 +1633,47 @@ namespace Grimoire.UI
             // 
             // chkBuyManual
             // 
-            this.chkBuyManual.Location = new System.Drawing.Point(135, 86);
+            this.chkBuyManual.Location = new System.Drawing.Point(135, 110);
             this.chkBuyManual.Name = "chkBuyManual";
             this.chkBuyManual.Size = new System.Drawing.Size(54, 17);
-            this.chkBuyManual.TabIndex = 168;
+            this.chkBuyManual.TabIndex = 8;
             this.chkBuyManual.Text = "Manual";
             // 
             // darkLabel1
             // 
             this.darkLabel1.AutoSize = true;
-            this.darkLabel1.Location = new System.Drawing.Point(3, 89);
+            this.darkLabel1.Location = new System.Drawing.Point(3, 113);
             this.darkLabel1.Name = "darkLabel1";
             this.darkLabel1.Size = new System.Drawing.Size(98, 17);
-            this.darkLabel1.TabIndex = 167;
+            this.darkLabel1.TabIndex = 9;
             this.darkLabel1.Text = "Buy Item by ID";
             // 
             // txtShopItemID
             // 
-            this.txtShopItemID.Location = new System.Drawing.Point(117, 106);
+            this.txtShopItemID.Location = new System.Drawing.Point(117, 130);
             this.txtShopItemID.Name = "txtShopItemID";
             this.txtShopItemID.Size = new System.Drawing.Size(72, 23);
-            this.txtShopItemID.TabIndex = 166;
+            this.txtShopItemID.TabIndex = 12;
             this.txtShopItemID.Text = "Shop item ID";
             this.txtShopItemID.Enter += new System.EventHandler(this.TextboxEnter);
             this.txtShopItemID.Leave += new System.EventHandler(this.TextboxLeave);
             // 
             // txtShopID
             // 
-            this.txtShopID.Location = new System.Drawing.Point(60, 106);
+            this.txtShopID.Location = new System.Drawing.Point(60, 130);
             this.txtShopID.Name = "txtShopID";
             this.txtShopID.Size = new System.Drawing.Size(55, 23);
-            this.txtShopID.TabIndex = 165;
+            this.txtShopID.TabIndex = 11;
             this.txtShopID.Text = "Shop ID";
             this.txtShopID.Enter += new System.EventHandler(this.TextboxEnter);
             this.txtShopID.Leave += new System.EventHandler(this.TextboxLeave);
             // 
             // txtItemID
             // 
-            this.txtItemID.Location = new System.Drawing.Point(6, 106);
+            this.txtItemID.Location = new System.Drawing.Point(6, 130);
             this.txtItemID.Name = "txtItemID";
             this.txtItemID.Size = new System.Drawing.Size(52, 23);
-            this.txtItemID.TabIndex = 163;
+            this.txtItemID.TabIndex = 10;
             this.txtItemID.Text = "Item ID";
             this.txtItemID.Enter += new System.EventHandler(this.TextboxEnter);
             this.txtItemID.Leave += new System.EventHandler(this.TextboxLeave);
@@ -1682,10 +1682,10 @@ namespace Grimoire.UI
             // 
             this.btnBuyItemByID.BackColorUseGeneric = false;
             this.btnBuyItemByID.Checked = false;
-            this.btnBuyItemByID.Location = new System.Drawing.Point(6, 129);
+            this.btnBuyItemByID.Location = new System.Drawing.Point(6, 153);
             this.btnBuyItemByID.Name = "btnBuyItemByID";
             this.btnBuyItemByID.Size = new System.Drawing.Size(91, 22);
-            this.btnBuyItemByID.TabIndex = 162;
+            this.btnBuyItemByID.TabIndex = 13;
             this.btnBuyItemByID.Text = "Buy item (cmd)";
             this.btnBuyItemByID.Click += new System.EventHandler(this.btnBuyItemByID_Click);
             // 
@@ -1710,7 +1710,7 @@ namespace Grimoire.UI
             0});
             this.numShopId.Name = "numShopId";
             this.numShopId.Size = new System.Drawing.Size(59, 23);
-            this.numShopId.TabIndex = 40;
+            this.numShopId.TabIndex = 0;
             this.numShopId.Value = new decimal(new int[] {
             1,
             0,
@@ -1721,19 +1721,19 @@ namespace Grimoire.UI
             // 
             this.btnBuyFastByID.BackColorUseGeneric = false;
             this.btnBuyFastByID.Checked = false;
-            this.btnBuyFastByID.Location = new System.Drawing.Point(98, 129);
+            this.btnBuyFastByID.Location = new System.Drawing.Point(98, 153);
             this.btnBuyFastByID.Name = "btnBuyFastByID";
             this.btnBuyFastByID.Size = new System.Drawing.Size(91, 22);
-            this.btnBuyFastByID.TabIndex = 164;
+            this.btnBuyFastByID.TabIndex = 14;
             this.btnBuyFastByID.Text = "Buy fast (cmd)";
             this.btnBuyFastByID.Click += new System.EventHandler(this.btnBuyFastByID_Click);
             // 
             // txtBuyQuantity
             // 
-            this.txtBuyQuantity.Location = new System.Drawing.Point(6, 152);
+            this.txtBuyQuantity.Location = new System.Drawing.Point(6, 81);
             this.txtBuyQuantity.Name = "txtBuyQuantity";
             this.txtBuyQuantity.Size = new System.Drawing.Size(47, 23);
-            this.txtBuyQuantity.TabIndex = 167;
+            this.txtBuyQuantity.TabIndex = 5;
             this.txtBuyQuantity.Text = "Quantity";
             this.txtBuyQuantity.Enter += new System.EventHandler(this.TextboxEnter);
             this.txtBuyQuantity.Leave += new System.EventHandler(this.TextboxLeave);
@@ -1742,10 +1742,10 @@ namespace Grimoire.UI
             // 
             this.btnMultiBuy.BackColorUseGeneric = false;
             this.btnMultiBuy.Checked = false;
-            this.btnMultiBuy.Location = new System.Drawing.Point(54, 152);
+            this.btnMultiBuy.Location = new System.Drawing.Point(54, 81);
             this.btnMultiBuy.Name = "btnMultiBuy";
             this.btnMultiBuy.Size = new System.Drawing.Size(67, 22);
-            this.btnMultiBuy.TabIndex = 168;
+            this.btnMultiBuy.TabIndex = 6;
             this.btnMultiBuy.Text = "Buy xN";
             this.btnMultiBuy.Click += new System.EventHandler(this.btnMultiBuy_Click);
             // 
@@ -1753,10 +1753,10 @@ namespace Grimoire.UI
             // 
             this.btnMultiMerge.BackColorUseGeneric = false;
             this.btnMultiMerge.Checked = false;
-            this.btnMultiMerge.Location = new System.Drawing.Point(122, 152);
+            this.btnMultiMerge.Location = new System.Drawing.Point(122, 81);
             this.btnMultiMerge.Name = "btnMultiMerge";
             this.btnMultiMerge.Size = new System.Drawing.Size(67, 22);
-            this.btnMultiMerge.TabIndex = 169;
+            this.btnMultiMerge.TabIndex = 7;
             this.btnMultiMerge.Text = "Merge xN";
             this.btnMultiMerge.Click += new System.EventHandler(this.btnMultiMerge_Click);
             // 
@@ -1767,7 +1767,7 @@ namespace Grimoire.UI
             this.btnLoadShop.Location = new System.Drawing.Point(66, 16);
             this.btnLoadShop.Name = "btnLoadShop";
             this.btnLoadShop.Size = new System.Drawing.Size(123, 20);
-            this.btnLoadShop.TabIndex = 134;
+            this.btnLoadShop.TabIndex = 1;
             this.btnLoadShop.Text = "Load shop (cmd)";
             this.btnLoadShop.Click += new System.EventHandler(this.btnLoadShop_Click);
             // 
@@ -1776,7 +1776,7 @@ namespace Grimoire.UI
             this.txtShopItem.Location = new System.Drawing.Point(6, 37);
             this.txtShopItem.Name = "txtShopItem";
             this.txtShopItem.Size = new System.Drawing.Size(183, 23);
-            this.txtShopItem.TabIndex = 41;
+            this.txtShopItem.TabIndex = 2;
             this.txtShopItem.Text = "Shop Item";
             this.txtShopItem.Enter += new System.EventHandler(this.TextboxEnter);
             this.txtShopItem.Leave += new System.EventHandler(this.TextboxLeave);
@@ -1788,7 +1788,7 @@ namespace Grimoire.UI
             this.btnBuy.Location = new System.Drawing.Point(6, 58);
             this.btnBuy.Name = "btnBuy";
             this.btnBuy.Size = new System.Drawing.Size(91, 22);
-            this.btnBuy.TabIndex = 38;
+            this.btnBuy.TabIndex = 3;
             this.btnBuy.Text = "Buy item (cmd)";
             this.btnBuy.Click += new System.EventHandler(this.btnBuy_Click);
             // 
@@ -1799,7 +1799,7 @@ namespace Grimoire.UI
             this.btnBuyFast.Location = new System.Drawing.Point(98, 58);
             this.btnBuyFast.Name = "btnBuyFast";
             this.btnBuyFast.Size = new System.Drawing.Size(91, 22);
-            this.btnBuyFast.TabIndex = 133;
+            this.btnBuyFast.TabIndex = 4;
             this.btnBuyFast.Text = "Buy fast (cmd)";
             this.btnBuyFast.Click += new System.EventHandler(this.btnBuyFast_Click);
             // 
