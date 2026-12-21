@@ -36,6 +36,7 @@ export default defineConfig({
 				{
 					label: 'Changelogs',
 					items: [
+						'changelog/v1-4-1',
 						'changelog/v1-4-0',
 						{
 							label: 'v1.3',

@@ -1,5 +1,22 @@
 [
 	{
+		"tag": "v1.4.1",
+		"label": "v1.4.1",
+		"published": "2026-12-21",
+		"files": [
+			{
+				"key": "x64",
+				"name": "Grimlite.Rev-v1.4.1-x64.zip",
+				"size": 1425563
+			},
+			{
+				"key": "x86",
+				"name": "Grimlite.Rev-v1.4.1-x86.zip",
+				"size": 1425768
+			}
+		]
+	},
+	{
 		"tag": "v1.4.0",
 		"label": "v1.4.0",
 		"published": "2026-10-15",

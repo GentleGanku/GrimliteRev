@@ -9,7 +9,7 @@
 //
 // Once a version is out (GitHub has the release and its changelog page, with `release: <tag>`,
 // exists), its Ready items leave the Roadmap: their `changelog` lines are added to that page
-// under ADDITIONS, PATCHES and OTHERS (MarkdownContent.astro), a feature's final vote count
+// under ADDITIONS, REMOVALS, PATCHES and OTHERS (MarkdownContent.astro), a feature's final vote count
 // after its last line. A Ready item without `changelog` lines fails the build at that point,
 // so nothing silently disappears.
 //
@@ -36,8 +36,8 @@ export interface RoadmapItem {
 	changelog?: Partial<Record<ChangelogHeading, string[]>>;
 }
 
-export type ChangelogHeading = 'ADDITIONS' | 'PATCHES' | 'OTHERS';
-export const CHANGELOG_HEADINGS: ChangelogHeading[] = ['ADDITIONS', 'PATCHES', 'OTHERS'];
+export type ChangelogHeading = 'ADDITIONS' | 'REMOVALS' | 'PATCHES' | 'OTHERS';
+export const CHANGELOG_HEADINGS: ChangelogHeading[] = ['ADDITIONS', 'REMOVALS', 'PATCHES', 'OTHERS'];
 
 interface RoadmapData {
 	next: string;
@@ -105,9 +105,10 @@ export interface ChangelogLine {
 	votes?: number;
 }
 
-// A released version's lines from the Roadmap, by heading, in roadmap.json order.
-export async function roadmapChangelog(version: string) {
-	const lines: Record<ChangelogHeading, ChangelogLine[]> = { ADDITIONS: [], PATCHES: [], OTHERS: [] };
+// A released version's lines from the Roadmap, by heading, in roadmap.json order. With `withVotes`
+// off, features carry no vote count (a page released before the site went public).
+export async function roadmapChangelog(version: string, withVotes = true) {
+	const lines: Record<ChangelogHeading, ChangelogLine[]> = { ADDITIONS: [], REMOVALS: [], PATCHES: [], OTHERS: [] };
 	for (const item of await movedItems()) {
 		if (versionOf(item) !== version) continue;
 		let last: ChangelogLine | undefined;
@@ -117,7 +118,7 @@ export async function roadmapChangelog(version: string) {
 				lines[heading].push(last);
 			}
 		}
-		if (item.section === 'features' && last) last.votes = votes[item.id] ?? 0;
+		if (withVotes && item.section === 'features' && last) last.votes = votes[item.id] ?? 0;
 	}
 	return lines;
 }

@@ -86,7 +86,7 @@ namespace Grimoire.UI
 
         /// <summary>
         /// Creates the main window. The ItemBadge.New.Attach list holds the menu items that changed in this version; replace
-        /// it on every release.
+        /// it on every release. Game Options isn't on it, since DISABLED WHILE CAMOUFLAGED uses the same spot there.
         /// </summary>
         public Root()
         {
@@ -104,7 +104,7 @@ namespace Grimoire.UI
             ApplyCamouflage(camouflageToolStripMenuItem.Checked);
             triggerToggle();
             LoadSettings();
-            ItemBadge.New.Attach(grimliteToolStripMenuItem, botToolStripMenuItem, managerToolStripMenuItem, settingsToolStripMenuItem, camouflageToolStripMenuItem, moreToolStripMenuItem, discordToolStripMenuItem, supportMeToolStripMenuItem);
+            ItemBadge.New.Attach(botToolStripMenuItem, managerToolStripMenuItem, toolsToolStripMenuItem, loadersgrabbersToolStripMenuItem, settingsToolStripMenuItem, backgroundToolStripMenuItem, camouflageToolStripMenuItem, privateModeToolStripMenuItem, pingMonitorToolStripMenuItem, loginToolStripMenuItem, anonymousModeToolStripMenuItem, moreToolStripMenuItem);
         }
 
         #endregion

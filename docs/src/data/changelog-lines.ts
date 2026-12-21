@@ -1,6 +1,6 @@
 // Adds a released version's Roadmap lines (roadmap.ts, roadmapChangelog) to its changelog page,
-// as list items at the end of the list under each `### ADDITIONS`, `### PATCHES` and
-// `### OTHERS` heading. A heading the page doesn't have is added, before the next one it does
+// as list items at the end of the list under each `### ADDITIONS`, `### REMOVALS`,
+// `### PATCHES` and `### OTHERS` heading. A heading the page doesn't have is added, before the next one it does
 // have, or at the end. The rendered Markdown is Starlight's: each heading sits in a
 // `.sl-heading-wrapper` div, followed by its list. Lines are plain text and are escaped.
 import { CHANGELOG_HEADINGS, type ChangelogHeading, type ChangelogLine } from './roadmap';

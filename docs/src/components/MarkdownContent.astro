@@ -7,8 +7,9 @@
 // summary.
 //
 // Once a version is out, its Ready Roadmap items join its changelog: their lines are added under
-// ADDITIONS, PATCHES and OTHERS after the page's own (src/data/changelog-lines.ts), a feature's
-// final vote count after its last line, and they count in the overview.
+// ADDITIONS, REMOVALS, PATCHES and OTHERS after the page's own (src/data/changelog-lines.ts), a
+// feature's final vote count after its last line (unless the page sets `roadmapVotes: false`), and
+// they count in the overview.
 import '@astrojs/starlight/style/markdown.css';
 import Overview from './showcase/Overview.astro';
 import { addChangelogLines } from '../data/changelog-lines';
@@ -18,7 +19,7 @@ const { entry, headings } = Astro.locals.starlightRoute;
 const kind = entry.data.showcase?.kind;
 const isChangelog = kind === 'release' || kind === 'build';
 
-const fromRoadmap = isChangelog && entry.data.release ? await roadmapChangelog(entry.data.release) : undefined;
+const fromRoadmap = isChangelog && entry.data.release ? await roadmapChangelog(entry.data.release, entry.data.roadmapVotes !== false) : undefined;
 const added = fromRoadmap ? CHANGELOG_HEADINGS.flatMap((h) => fromRoadmap[h]) : [];
 const html = fromRoadmap && added.length > 0 ? addChangelogLines(await Astro.slots.render('default'), fromRoadmap) : undefined;
 const body = added.length > 0 ? `${entry.body ?? ''}\n${added.map((line) => `- ${line.text}`).join('\n')}\n` : entry.body;

@@ -49,6 +49,8 @@ export const collections = {
 				// Release tag whose files get download buttons under the title, from
 				// src/data/releases.json (see src/components/DownloadButtons.astro).
 				release: z.string().optional(),
+				// Set to false to leave the Roadmap's vote counts off this release's changelog lines.
+				roadmapVotes: z.boolean().optional(),
 				// Showcase header and highlights (see src/components/showcase/). `home` is the home
 				// page poster, `release` a major release, `build` a lighter header for older builds.
 				showcase: z
