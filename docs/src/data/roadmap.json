@@ -5,41 +5,15 @@
 			"id": "interface-color-themes",
 			"section": "features",
 			"lane": "up-next",
-			"version": "v1.4.1",
+			"version": "v1.5.0",
 			"title": "Interface color themes",
 			"description": "Pick the color theme of Grimlite Rev's own windows and menus, in Main Menu → Settings."
-		},
-		{
-			"id": "custom-game-background",
-			"section": "features",
-			"lane": "up-next",
-			"version": "v1.4.1",
-			"title": "Custom game background",
-			"description": "Choose the background the game shows on the Login and Loading screens.",
-			"review": "Where the setting lives."
-		},
-		{
-			"id": "more-bot-commands",
-			"section": "features",
-			"lane": "up-next",
-			"version": "v1.4.1",
-			"title": "More bot commands",
-			"description": "New commands to use in your bots, in Bot Manager.",
-			"review": "Which commands."
-		},
-		{
-			"id": "anonymous-mode",
-			"section": "features",
-			"lane": "up-next",
-			"version": "v1.4.1",
-			"title": "Anonymous mode",
-			"description": "Blanks out your player profile in the game interface, so people watching your screen can't see who you are. In Main Menu → Settings."
 		},
 		{
 			"id": "aura-conditions",
 			"section": "features",
 			"lane": "up-next",
-			"version": "v1.4.1",
+			"version": "v1.5.0",
 			"title": "Aura conditions",
 			"description": "New Bot Manager conditions that check auras, so a bot can act on them."
 		},
@@ -47,23 +21,115 @@
 			"id": "packets-interceptor",
 			"section": "features",
 			"lane": "up-next",
-			"version": "v1.4.1",
+			"version": "v1.5.0",
 			"title": "Packets Interceptor",
 			"description": "Packets gets a revamp and becomes Packets Interceptor.",
 			"review": "The draft only has the title (\"Revamped Packets -> Packets Interceptor\"): what changes and where it is."
+		},
+		{
+			"id": "anonymous-mode",
+			"section": "features",
+			"lane": "released",
+			"version": "v1.4.1",
+			"title": "Anonymous mode",
+			"description": "Hides who you are in the game interface, so people watching your screen can't tell. In Main Menu → Settings → Game Options.",
+			"changelog": {
+				"ADDITIONS": [
+					"Added Anonymous Mode. Accessible in Main Menu → Settings → Game Options. When enabled, it blanks out your player profile in the game interface so people watching your screen can't see who you are. The game shows you as \"You\", your guild and house as \"Anonymous\", your gear as \"None\", your gold as 0 and your room as ko-fi.com/gentleganku, and hides your character, pet and portrait. Only what's shown changes, never your account."
+				]
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
+		},
+		{
+			"id": "private-mode",
+			"section": "features",
+			"lane": "released",
+			"version": "v1.4.1",
+			"title": "Private Mode",
+			"description": "Grimlite Rev shows as black in screen captures and streams while the Log-in and Server Selection screens are up. In Main Menu → Settings.",
+			"changelog": {
+				"ADDITIONS": [
+					"Added Private Mode. Accessible in Main Menu → Settings. When enabled, it blanks out the Log-in and Server Selection screens in screen captures and streams (OBS and the like), so your account and server can't be seen. Your own screen doesn't change."
+				]
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
+		},
+		{
+			"id": "custom-game-background",
+			"section": "features",
+			"lane": "released",
+			"version": "v1.4.1",
+			"title": "Custom game background",
+			"description": "Choose the background the game shows on the Log-in, Server Selection and Loading screens, in Main Menu → Settings → Game Background.",
+			"review": "Lines rewritten in the draft's format: check the wording.",
+			"changelog": {
+				"ADDITIONS": [
+					"Added Game Background. Accessible in Main Menu → Settings. This setting allows you to choose the background the game shows on the Log-in, Server Selection, and Loading screens. While Camouflage is on, the game's own background stays.",
+					"Added Official Default, Fabled Forest, and Mountains in the North backgrounds as the options for Game Background. Accessible in Main Menu → Settings → Game Background."
+				]
+			}
+		},
+		{
+			"id": "server-ping-indicator",
+			"section": "features",
+			"lane": "released",
+			"version": "v1.4.1",
+			"title": "Ping Indicator",
+			"description": "On the game's Server Selection screen, each server has a bullet in its ping colour, with the ping in milliseconds when you point at it.",
+			"changelog": {
+				"ADDITIONS": [
+					"Added Ping Indicator for the Server Selection screen. While you're on the Server Selection screen, each server gets a Ping Indicator before its name: a bullet coloured green, orange or red by its ping (the same bands as Ping Monitor, grey when unknown). Pointing at it shows the ping in milliseconds."
+				]
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
+		},
+		{
+			"id": "more-bot-commands",
+			"section": "features",
+			"lane": "released",
+			"version": "v1.4.1",
+			"title": "More bot commands",
+			"description": "New commands and conditions in Bot Manager: buy, merge and turn in many at once, hunt for an item across cells, wait until a condition is true, change a bot option mid-run, and more.",
+			"review": "Lines rewritten in the draft's format: check the wording.",
+			"changelog": {
+				"ADDITIONS": [
+					"Added a new bot command: Buy xN. Accessible in Bot Manager → Item → Shop. It buys a number of a shop item in one go, or as many as the game allows with \"max\". When the game won't allow the number, it buys fewer and the Bot log says so.",
+					"Added a new bot command: Merge xN. Accessible in Bot Manager → Item → Shop. It does the same as Buy xN in merge shops.",
+					"Added new bot commands: Unequip and Consume. Accessible in Bot Manager → Item. Consume equips an item, such as a potion, and uses it.",
+					"Added a new bot command: Hunt for. Accessible in Bot Manager → Combat → Kill For Item. It kills the monster wherever the map has it, moving to the next cell when the current one has none alive, until you have the item quantity.",
+					"Added a new bot command: Complete xN. Accessible in Bot Manager → Quest. It turns a quest in a number of times at once, or as many times as you can with \"max\". Daily, weekly, monthly and one-time quests turn in once.",
+					"Added a new bot command: Abandon. Accessible in Bot Manager → Quest. It drops an accepted quest.",
+					"Added a new bot command: Move to an empty cell. Accessible in Bot Manager → Map. It moves you to a cell with no monsters.",
+					"Added a new bot command: Wait until. Accessible in Bot Manager → Misc 2 → Bot Delay. It waits until the statement command right after it is true, for up to the seconds you set (0 = no limit).",
+					"Added a new bot command: Set bot option. Accessible in Bot Manager → Misc 2 → Bot option. It turns one of the bot's options on, off or the other way while the bot runs.",
+					"Added new statement commands: Has a target and Has no target. Accessible in Bot Manager → Misc → Statement → This player.",
+					"Added new statement commands: Boost is active and Boost is not active, for XP, Gold, Rep or Class boosts. Accessible in Bot Manager → Misc → Statement → This player.",
+					"Added new statement commands: Target's health is between and Target's health is not between, for a range in %. Accessible in Bot Manager → Misc → Statement → This player.",
+					"Added new statement commands: Damage in the last seconds is greater than and Damage in the last seconds is less than. Accessible in Bot Manager → Misc → Statement → This player. They count the damage you took, dealt or healed over the last 1 to 60 seconds.",
+					"Added new statement commands: Is in bank or inventory and Is in neither bank nor inventory. Accessible in Bot Manager → Misc → Statement → Item.",
+					"Added new statement commands: Is a favourite and Is not a favourite, for items you've starred in the game. Accessible in Bot Manager → Misc → Statement → Item.",
+					"Added new statement commands: Map event happened and Map event did not happen, for the events a map sends (for example: a zone opening in a boss map) within the seconds you set. Accessible in Bot Manager → Misc → Statement → Map.",
+					"Added new statement commands: Daily quest is done and Daily quest is not done. Accessible in Bot Manager → Misc → Statement → Quest. They work for daily, weekly and monthly quests.",
+					"Added new statement commands: Var is equal to Var and Var is not equal to Var, which compare two variables. Accessible in Bot Manager → Misc → Statement → Misc."
+				],
+				"OTHERS": [
+					"Changed Bot Manager → Misc → Statement to take up to three values, with a drop-down for values that have fixed choices."
+				]
+			}
 		},
 		{
 			"id": "saved-manipulation-options",
 			"section": "features",
 			"lane": "released",
 			"version": "v1.4.1",
-			"title": "Manipulation Options that stay on",
-			"description": "Your Manipulation Options are saved and come back on at every login, including the first one after you start the app.",
+			"title": "Game Options that stay on",
+			"description": "Your Game Options are saved and come back on at every login, including the first one after you start the app.",
 			"changelog": {
-				"PATCHES": [
-					"Fixed Manipulation Options not being kept. They're saved and come back on at every login, including the first one after starting the app."
+				"OTHERS": [
+					"Changed the way the Settings and Game Options are kept when they're enabled. They're now saved and automatically turned on after successfully loading the app or game, or logging inside the game (depending on the setting or option), including the first login after starting the app."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "steadier-relogin",
@@ -88,9 +154,10 @@
 			"description": "Grabbed Inventory, Temporary Inventory and Bank items are grouped by category in Loaders and Grabbers, with the number of items in each.",
 			"changelog": {
 				"ADDITIONS": [
-					"Added category groups to grabbed Inventory, Temporary Inventory and Bank items, with the number of items in each."
+					"Added category groups to the Grabber's Inventory, Temporary Inventory and Bank Items lists, with the number of items in each group."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "show-game-ids",
@@ -263,35 +330,59 @@
 		{
 			"id": "launcher-user-agent",
 			"section": "misc",
-			"lane": "now",
+			"lane": "completed",
 			"version": "v1.4.1",
 			"title": "Launcher User Agent",
-			"description": "Grimlite Rev identifies itself to the game with the same User Agent as the official Artix Launcher. On by default."
+			"description": "Grimlite Rev identifies itself to the game with the same User Agent as the official Artix Launcher. Always on.",
+			"changelog": {
+				"ADDITIONS": [
+					"Added Launcher User Agent to Grimlite Rev. Grimlite Rev identifies itself to the game, and to the server list it fetches, with the same User Agent as the official Artix Launcher. On by default and cannot be turned off."
+				]
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "one-click-ping-monitor",
 			"section": "misc",
-			"lane": "now",
+			"lane": "completed",
 			"version": "v1.4.1",
 			"title": "One-click Ping Monitor",
-			"description": "Clicking Ping Monitor in Main Menu → Settings turns it on or off right away, without a save dialog."
+			"description": "Clicking Ping Monitor in Main Menu → Settings turns it on or off right away, without a save dialog.",
+			"changelog": {
+				"OTHERS": [
+					"Changed the way the Ping Monitor works. It now measures your current server's ping (in milliseconds) itself every 5 seconds, as a full round trip, instead of reading it in-game. It's only active while you're logged inside the game and have an internet connection.",
+					"Changed the app interaction for Ping Monitor. When clicked, it immediately turns the setting on or off, without a Save dialog."
+				]
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "early-server-list",
 			"section": "misc",
-			"lane": "now",
+			"lane": "completed",
 			"version": "v1.4.1",
 			"title": "Server list ready at login",
-			"description": "The server list loads while the game is loading, so it's there when you log in."
+			"description": "The server list and each server's ping load as soon as Grimlite Rev opens, so they're there when you log in.",
+			"changelog": {
+				"ADDITIONS": [
+					"Added a one-time trigger to load and store the online server list. It runs right after the app opens and loads the whole list, along with a ping scan for each online server. The list is stored in Cache\\servers.json and read first at the next start. This change accommodates Ping Indicator, Quick Login, and Auto Relogin."
+				]
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "config-rework",
 			"section": "misc",
-			"lane": "now",
+			"lane": "completed",
 			"version": "v1.4.1",
 			"title": "Reworked configuration",
-			"description": "The way Grimlite Rev keeps its Settings and Bot Options is reworked.",
-			"review": "Merges \"Reworked Grimoire config\" and \"Reworked configuration mechanism for Settings and Bot Options\": what changes, and whether it's done (Now or Completed)."
+			"description": "Settings, Game Options, Fast Travels and Bot Manager choices are kept together in config.json, and keyboard shortcuts in shortcuts.json.",
+			"review": "Lines rewritten in the draft's format: check the wording.",
+			"changelog": {
+				"OTHERS": [
+					"Reworked the Configuration System for Regular/Bot Client. Configuration for Settings, Game Options, Fast Travels, Bot Manager and command list choices is now stored altogether in config.json, each in its own section, and keyboard shortcuts in shortcuts.json. This change allows for a much smoother experience in editing and setting up. Your old BotClientConfig.cfg, config.cfg and hotkeys.json are read once and left in place."
+				]
+			}
 		},
 		{
 			"id": "bot-reliability",
@@ -336,15 +427,16 @@
 			"description": "Item list, monster count, drop and aura conditions check what they say. Some always passed or always counted 0 before.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed the \"All in Item List is in inventory\" condition always passing. It now checks your item list.",
-					"Fixed the \"Available monster count\" and \"Visible monster count\" conditions always counting 0.",
-					"Fixed \"Has dropped\" and \"Has not dropped\" giving different answers when checked twice in a row. An item the game puts straight into your inventory counts as dropped until a Get drop for it, or until the bot starts again.",
-					"Fixed the Aura \"Greater\" and \"Less\" conditions not comparing numbers. Before, 9 counted as greater than 10."
+					"Fixed the \"All in Item List is in inventory\" statement command always passing. It now checks your item list.",
+					"Fixed the \"Available monster count\" and \"Visible monster count\" statement commands always counting 0.",
+					"Fixed \"Has dropped\" and \"Has not dropped\" statement commands giving different answers when checked twice in a row. An item the game puts straight into your inventory counts as dropped until a Get drop for it, or until the bot starts again.",
+					"Fixed the Aura \"Greater\" and \"Less\" statement commands not comparing numbers. Before, 9 counted as greater than 10."
 				],
 				"OTHERS": [
-					"Renamed the \"Int is greater than\" condition to \"Int is greater than or equal to\", which is what it always did. Bots that use it keep working."
+					"Renamed the \"Int is greater than\" statement command to \"Int is greater than or equal to\", which is what it always did. Bots that use it keep working."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "bot-files-names",
@@ -373,8 +465,8 @@
 			"changelog": {
 				"PATCHES": [
 					"Fixed edits that turned a command into invalid text being silently dropped. Bot Manager now tells you.",
-					"Fixed Start doing nothing with an empty command list. Start, in Bot Manager and in Main Menu -> Bot tab, can only be clicked when the list has commands.",
-					"Fixed long items in Bot Manager -> Viable Log References showing bits of a second line. They stay on one line and end in \"…\"."
+					"Fixed Start doing nothing with an empty command list. Start, in Bot Manager and in Main Menu → Bot tab, can only be clicked when the list has commands.",
+					"Fixed long items in Bot Manager → Viable Log References showing bits of a second line. They stay on one line and end in \"…\"."
 				]
 			}
 		},
@@ -401,9 +493,10 @@
 			"description": "The AFK option works, and turning it on no longer stops other packet handlers and plugins.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed the AFK option not working. Turning it on no longer stops other packet handlers and plugins from running."
+					"Fixed the Anti-AFK option not working. Turning it on no longer stops other packet handlers and plugins from running."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "separate-options",
@@ -411,13 +504,17 @@
 			"lane": "completed",
 			"version": "v1.4.1",
 			"title": "Menu and bot options kept apart",
-			"description": "Manipulation Options in Main Menu → Settings and in Bot Manager no longer tick each other, and a bot's own apply only while it runs. Loading a bot file sets Pick up AC-tagged items and Provoke monsters in cell from the file.",
+			"description": "Game Options in Main Menu → Settings and in Bot Manager no longer tick each other, and a bot's own apply only while it runs. Loading a bot file sets Pick up AC-tagged items and Provoke monsters in cell from the file.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed the Manipulation Options in Main Menu -> Settings tab and in Bot Manager ticking each other. The menu's apply whenever you're in game. Bot Manager's belong to the bot and apply only while it runs, and when it stops, the menu's choices are back.",
+					"Fixed the Game Options in Main Menu → Settings tab and the bot options in Bot Manager ticking each other.",
 					"Fixed loading a bot file not setting Pick up AC-tagged items and Provoke monsters in cell from the file. Both used to stay as they were."
+				],
+				"OTHERS": [
+					"Changed the way the Game Options (previously: Manipulation Options) work. They're now separated from the bot options in Bot Manager and saved in config.json. Bot options stay as they are and are saved with the bot. While a bot runs with its options enabled, the bot options apply, and when that bot stops, your Game Options are back."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "provoke-monsters",
@@ -430,7 +527,7 @@
 				"PATCHES": [
 					"Fixed Provoke monsters in cell sending an empty list of monsters. It now makes the monsters attack you, from Main Menu, Bot Manager and the provoke command.",
 					"Fixed Provoke monsters in cell from Main Menu needing a bot to be running.",
-					"Fixed the app getting an empty list of the map's monsters from the game. It now gets every monster in the map, with each monster's cell and live health. The empty list was also what broke the monster count conditions."
+					"Fixed the app getting an empty list of the map's monsters from the game. It now gets every monster in the map, with each monster's cell and live health. The empty list was also what broke the monster count statement commands."
 				]
 			}
 		},
@@ -458,10 +555,13 @@
 				"PATCHES": [
 					"Fixed drop rejection skipping a drop when several arrive together. It keeps every whitelisted item and rejects all others, the same way with the classic drop popups and with Custom Drops UI. An empty whitelist rejects every drop in both.",
 					"Fixed Reject items not on the Drop list only working when it was on at Start, and stopping for good the first time a loaded bot had it off. It follows the running bot's setting, so a bot loaded with Load bot can turn it on or off. Pause and Resume no longer start it twice.",
-					"Fixed /rejectdrop NAME not doing what its help text says. It now rejects that drop only.",
-					"Fixed the app trying to reopen the Custom Drops menu every 100 ms. It can now tell when the menu is open."
+					"Fixed /rejectdrop NAME not doing what its help text says. It now rejects that drop only."
+				],
+				"OTHERS": [
+					"Changed the way the app safeguards the Custom Drops when running a bot. Instead of trying to reopen the Custom Drops menu every 100 ms, it can now tell when the menu is open."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "packet-tools",
@@ -474,12 +574,13 @@
 				"PATCHES": [
 					"Fixed {ROOM_ID} in packet commands, the Packet Spammer and the Packet Tamperer being sent as is and rejected. It's now replaced with your room number.",
 					"Fixed the Packet Spammer buttons responding when there's nothing to act on. Remove and Send Once need a packet selected in the list, and Send Once sends that packet. Clear, Start and Save need packets in the list.",
-					"Fixed the Packet Sniffer buttons the same way. Clear and Copy need captured text, and Stop is only available while sniffing.",
-					"Fixed the Packet Tamperer's Clear Captured button the same way. It needs captured packets.",
-					"Fixed names and text with < or & in them breaking calls to the game, for example a drop whitelist with \"&\" in an item name.",
+					"Fixed the Packet Sniffer buttons responding when there's nothing to act on. Clear and Copy need captured text, and Stop is only available while sniffing.",
+					"Fixed the Packet Tamperer's Clear Captured button responding when there's nothing to act on. It needs captured packets.",
+					"Fixed names and text with < or & in them breaking API calls to the game (for example: a drop whitelist with \"&\" in an item name).",
 					"Fixed a chat line that happens to contain \"[Sending]: \" or \", (len: \" arriving cut off in the Packet Logger and in bot checks. It now arrives whole."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "keyboard-shortcuts",
@@ -490,13 +591,14 @@
 			"description": "Hotkeys is now Keyboard Shortcuts, in Main Menu → Tools. Travel shortcuts no longer crash the client, and your saved shortcuts keep working.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed travel hotkeys crashing the client.",
-					"Fixed Remove being clickable with no shortcut selected."
+					"Fixed Custom Travel's hotkeys crashing the client.",
+					"Fixed Custom Travel's Remove button being clickable with no shortcut selected."
 				],
 				"OTHERS": [
-					"Renamed Hotkeys to Keyboard Shortcuts in Main Menu -> Tools tab, its window and the Travel window. Your saved shortcuts keep working."
+					"Renamed Hotkeys to Keyboard Shortcuts. Accessible in Main Menu → Tools tab → Keyboard Shortcuts or Fast Travels. Your saved shortcuts keep working."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "plugin-loading",
@@ -555,9 +657,10 @@
 			"description": "Monster drop names read from the Wiki in Loaders and Grabbers no longer contain line breaks.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed monster drop names read from the Wiki containing line breaks."
+					"Fixed Grabber's Item Drop names read from the Wiki containing line breaks."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "tidier-grabbers",
@@ -567,13 +670,16 @@
 			"title": "Tidier Loaders and Grabbers",
 			"description": "Quest IDs, items and drop rates are one option, Search on Wiki uses the Wiki's full-name search, and every option is capitalized.",
 			"changelog": {
+				"PATCHES": [
+					"Fixed Loader's ID box showing when Armor Customizer is chosen, since it doesn't use it."
+				],
 				"OTHERS": [
-					"Merged \"Quest IDs\" and \"Quest items, drop rates\" into one option, \"Quests (ID, Items, Drop Rates)\".",
-					"Changed \"Search on Wiki\" to use the Wiki's full-name search.",
-					"Hid the ID box when Armor Customizer is chosen, since it doesn't use it.",
-					"Capitalized every option in both lists, and renamed \"Temp inventory items\" to \"Temporary Inventory Items\"."
+					"Merged Grabber's \"Quest IDs\" and \"Quest items, drop rates\" options into one option as \"Quests (ID, Items, Drop Rates)\".",
+					"Changed Grabber's Search on Wiki to use the Wiki's full-name search.",
+					"Capitalized every option in the Loader and Grabber lists, and renamed \"Temp inventory items\" to \"Temporary Inventory Items\"."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "menu-layout",
@@ -584,11 +690,13 @@
 			"description": "Main Menu → Bot reads Load, Start, Stop, Manager and Logs. The Log window's tabs are Chat, Drops, Bot, Debug and Script, and Cosmetics is now Cosmetics Panel.",
 			"changelog": {
 				"OTHERS": [
-					"Changed Main Menu -> Bot tab to read Load, Start, Stop, Manager and Logs. Logs moved there from the Tools tab, and \"Load Bot\" is now \"Load\".",
+					"Changed Main Menu → Bot tab to read Load, Start, Stop, Manager and Logs. Logs moved there from the Tools tab, and \"Load Bot\" is now \"Load\".",
 					"Renamed the Log window's tabs to Chat, Drops, Bot, Debug and Script.",
-					"Renamed Cosmetics to Cosmetics Panel."
+					"Renamed Cosmetics menu to Cosmetics Panel.",
+					"Moved Gender Swap from Bot Manager → Options tab. It is now accessible in Bot Manager → Client tab."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "settings-menu",
@@ -599,14 +707,26 @@
 			"description": "Ping Monitor, Quick Login, FPS Limiter and Manipulation Options moved into Main Menu → Settings, and your choices there are saved.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed Quick Login logging in again when you're already on the chosen server. \"Automatic upon App Startup\" logs you in to the saved server once the game has loaded.",
+					"Fixed Quick Login logging in again when you're already on the chosen server.",
 					"Fixed FPS Limiter not being kept. It's saved, and applied once the game has loaded."
 				],
 				"OTHERS": [
-					"Moved Ping Monitor, Quick Login, FPS Limiter and Manipulation Options into Main Menu -> Settings tab, from the Tools tab and the old Options tab. The Settings tab now reads Camouflage, Ping Monitor, Quick Login, FPS Limiter and Manipulation Options.",
-					"Renamed Immediate Login to Quick Login, and Set FPS to FPS Limiter."
+					"Moved Quick Login (previously: Immediate Login) from Main Menu → Tools tab. It is now considered as a Setting and is accessible in Main Menu → Settings tab.",
+					"Changed the way the Quick Login works. It now logs you into the game with the username and password the game's Log-in screen has saved, on the server list loaded when the app opens. When set to Automatic upon App Startup, it logs you in to the saved server once the game has loaded.",
+					"Moved FPS Limiter (previously: Set FPS) from Main Menu → Tools tab. It is now considered as a Setting and is accessible in Main Menu → Settings tab.",
+					"Moved Ping Monitor from Main Menu → Tools tab. It is now considered as a Setting and is accessible in Main Menu → Settings tab.",
+					"Moved Manipulation Options (previously: Options tab) from Main Menu → Options tab. It is now considered as a Setting and is accessible in Main Menu → Settings tab.",
+					"Renamed Manipulation Options to Game Options. It now also holds Anti-AFK, Hide Death Ads and Anonymous Mode.",
+					"Moved Anti-AFK from Bot Manager → Client tab. It is now accessible in Main Menu → Settings → Game Options.",
+					"Changed the way the Death Ads Hider works. It is now Hide Death Ads in Main Menu → Settings → Game Options, and stays on by default.",
+					"Changed Main Menu → Settings tab to read Game Background, Camouflage, Private Mode, Ping Monitor, Quick Login, FPS Limiter and Game Options.",
+					"Moved Settings tab to the spot before Main Menu → Plugins tab.",
+					"Renamed Discord tab to Discord Community.",
+					"Renamed Support Me! tab to Support with Ko-fi.",
+					"Moved Discord Community and Support with Ko-fi tabs into a new Main Menu tab named More."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "camouflage-fixes",
@@ -617,10 +737,14 @@
 			"description": "With Camouflage on, the chat commands introduction no longer shows after login, and Ctrl+F12 shows and hides the menu.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed Camouflage not disabling the chat commands introduction after you log in. The chat commands still work.",
-					"Fixed the Camouflage shortcut. Ctrl+F12 now shows and hides the menu while Camouflage is on, also while the game screen has focus. The old Ctrl+Shift+M didn't work on PCs that switch keyboard layouts with Ctrl+Shift."
+					"Fixed Camouflage setting not disabling the chat commands and their introduction after you log in.",
+					"Fixed Camouflage setting's shortcut not properly showing and hiding the Main Menu and Title Bar while Camouflage is on or while the game screen has focus. The shortcut is now Ctrl+F12, since the old Ctrl+Shift+M didn't work on PCs that switch keyboard layouts with Ctrl+Shift."
+				],
+				"OTHERS": [
+					"Reworked the way the Camouflage works. It is now considered as a Setting. When manually enabled, it shows a confirmation dialog on a 10-second timer, asking whether to keep hiding Grimlite Rev's Main Menu and Title Bar. When the timer runs out or you don't keep it, it's turned back off. An information dialog for the keyboard shortcut (Ctrl+F12) shows up once it's kept. Maximizing the window or pressing Ctrl+F12 shows the Main Menu and Title Bar again. While it's on, Game Options and the bot options are off and greyed out, and Grimlite Rev's chat commands are off with their help lines hidden."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "retired-tools",
@@ -628,13 +752,15 @@
 			"lane": "completed",
 			"version": "v1.4.1",
 			"title": "Retired tools",
-			"description": "Bank Items, Eye Dropper, Notepad and the Bank tab are gone from Main Menu.",
+			"description": "Bank Items, Eye Dropper and Notepad are gone from Main Menu.",
 			"changelog": {
-				"OTHERS": [
-					"Removed Main Menu -> Tools tab -> Bank Items, Eye Dropper and Notepad, and the \"Show Notepad\" keyboard shortcut.",
-					"Removed Main Menu -> Bank tab (Bank and Reload)."
+				"REMOVALS": [
+					"Removed the menu and window for Bank Items. Previously accessible in Main Menu → Tools tab → Bank Items. It's no longer maintained, since the in-game version exists and does what it did much better.",
+					"Removed the menu and window for Eye Dropper. Previously accessible in Main Menu → Tools tab → Eye Dropper. It's no longer maintained, since the in-game version exists and does what it did much better.",
+					"Removed the menu and window for Notepad. Previously accessible in Main Menu → Tools tab → Notepad. It's no longer maintained due to being obsolete. This change also applies to the \"Show Notepad\" keyboard shortcut."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "retired-options",
@@ -644,12 +770,17 @@
 			"title": "Retired options",
 			"description": "Hide Players, Disable Skill Animations, Untarget Self and a few related options are gone. Bot files that still have them load normally.",
 			"changelog": {
-				"OTHERS": [
-					"Removed the Hide Players, Disable Skill Animations and Untarget Self options from Main Menu -> Options tab and Bot Manager. Bot files that still have them load normally.",
-					"Removed Hide Players in Yulgar, \"Enable options without starting\" and the \"Toggle Options\" keyboard shortcut.",
-					"The bundled ActionClient plugin's own Hide Players option no longer works."
+				"REMOVALS": [
+					"Removed the option for Hide Players. Previously accessible in Main Menu → Options tab and Bot Manager → Options tab. It's no longer maintained, since the in-game version makes it obsolete. Bot files that still have it load normally.",
+					"Removed the option for Disable Skill Animations. Previously accessible in Main Menu → Options tab and Bot Manager → Options tab. It's no longer maintained, since the in-game version makes it obsolete. Bot files that still have it load normally.",
+					"Removed the option for Untarget Self. Previously accessible in Main Menu → Options tab and Bot Manager → Options tab. It's no longer maintained, since the in-game version makes it obsolete. Bot files that still have it load normally.",
+					"Removed the bot option for Hide Players in Yulgar. Previously accessible in Bot Manager → Client tab. It's no longer maintained, since the in-game version makes it obsolete.",
+					"Removed the bot options for Anonymous Room and Anonymous User. Previously accessible in Bot Manager → Client tab. They're no longer maintained due to being obsolete. Config files that still have them load normally.",
+					"Removed the bot option for Enable Options without Starting. Previously accessible in Bot Manager → Options tab.",
+					"Removed the keyboard shortcut for Toggle Options. Previously accessible in Main Menu → Tools tab → Keyboard Shortcuts. Config files that still have it load normally."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "safe-bot-files",
@@ -678,13 +809,12 @@
 					"Fixed the command list leaking drawing resources, which slowly made long sessions choppy.",
 					"Fixed option loops and map and login waits piling up after relogs.",
 					"Fixed the shop list keeping one entry per visit. It keeps one entry per shop now.",
-					"Fixed random errors when the game added drops while a bot read the drop list."
-				],
-				"OTHERS": [
-					"Limited the Packet Logger, Packet Tamperer and Log window, which drop their oldest lines past a limit.",
-					"Changed each packet to be read once instead of twice before it reaches the app."
+					"Fixed random errors when the game added drops while a bot read the drop list.",
+					"Fixed the Packet Logger, Packet Tamperer and Log window not dropping their oldest lines past a limit.",
+					"Fixed each game packet having to be read twice before it reaches the app. Each packet is now read only once."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "loading-login",
@@ -725,9 +855,10 @@
 			"description": "When a map stays stuck at \"Loading Map... 100%\", the client reloads it.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed maps staying stuck at \"Loading Map... 100%\". The client detects it once the game shows its Back button, and reloads the map."
+					"Fixed maps staying stuck at \"Loading Map... 100%\" when clicking the Reload button. The client detects it once the game shows its Back button, and reloads the map."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "game-options-restored",
@@ -778,12 +909,12 @@
 			"description": ".ct custom travel shortcuts and the bot's / chat commands work again, and the bot's own commands no longer reach the game.",
 			"changelog": {
 				"PATCHES": [
-					"Fixed .ct custom travel shortcuts and the bot's / chat commands not working. The bot's own commands no longer reach the game as well, while the game's commands, like /join, still do."
-				],
-				"OTHERS": [
-					"/join map-1e99 gives you a random room from 1001 to 99999."
+					"Fixed .ct custom travel shortcuts not working.",
+					"Fixed the bot's / chat commands not working. The bot's own commands no longer reach the game as well, while the game's commands, like /join, still do.",
+					"Fixed joining maps with 1e99 (for example: /join map-1e99) not giving you a random room from 1001 to 99999."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		},
 		{
 			"id": "various-fixes",
@@ -794,9 +925,10 @@
 			"description": "Various other bug fixes and performance patches.",
 			"changelog": {
 				"OTHERS": [
-					"Various other bug fixes and performance patches."
+					"Various other bug fixes, optimizations, and chores."
 				]
-			}
+			},
+			"review": "Lines rewritten in the draft's format: check the wording."
 		}
 	]
 }
