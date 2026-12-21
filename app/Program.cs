@@ -14,8 +14,8 @@ namespace Grimoire
     {
         #region Fields
 
-        public static string version = "1.4.0";
-        public static string releaseDate = "14 Oct 2026";
+        public static string version = "1.4.1";
+        public static string releaseDate = "21 Dec 2026";
 
         #endregion
 

@@ -8,7 +8,7 @@ Bug reports can go either to the [Discord server](https://discord.gg/NZ6vmDTu44)
 
 ## **Status**
 
-**Grimlite Rev** returns with a new update to address several issues arose after the recent **Game Release (9 October 2026)**. This update, Version 1.4.0, introduces visual features, bug patches, and adjustments while retiring a couple of old disfunctional features.
+**Grimlite Rev** returns with a new update to address several issues arose after the recent **Game Release (9 October 2026)**. This update, Version 1.4.1, introduces visual features, bug patches, and adjustments while retiring a couple of old disfunctional features.
 
 Current plan is to have several updates up for release to keep **Grimlite Rev** up with the current trend. No promises, but expect more visual features, new bot commands, and experiments.
 
@@ -22,8 +22,8 @@ The changelog for every version is on the [project site](https://gentleganku.git
 ## **How to Use**
 
 1. Download a package from the [latest release](https://github.com/GentleGanku/GrimliteRev/releases/latest), depending on how you look at your computer: 
-   1. `Grimlite.Rev-v1.4.0-x64.zip` if the computer looks modern and nice, or 
-   2. `Grimlite.Rev-v1.4.0-x86.zip` if the computer looks very old or seems slow at running things.
+   1. `Grimlite.Rev-v1.4.1-x64.zip` if the computer looks modern and nice, or 
+   2. `Grimlite.Rev-v1.4.1-x86.zip` if the computer looks very old or seems slow at running things.
 2. Extract the zip file.
 3. Open the `Grimlite Rev` folder and run `Grimoire.exe`.
 
