@@ -6,9 +6,9 @@ on:
     paths:
       - 'docs/**'
       - '.github/workflows/deploy-docs.yml'
-  # Daily rebuild so the README's download chart (docs/scripts/downloads-chart.mjs) stays current.
-  schedule:
-    - cron: '0 3 * * *'
+  # Started daily at 03:00 UTC by the counter Worker's cron (worker/src/index.js), so the README's
+  # download chart (docs/scripts/downloads-chart.mjs) stays current. GitHub's own schedule ran
+  # this only once, on 2026-10-16.
   workflow_dispatch:
 
 permissions:

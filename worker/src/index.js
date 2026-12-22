@@ -1,6 +1,7 @@
 // Grimlite Rev's counter, a Cloudflare Worker with a D1 database. GitHub Pages is static, so
 // this records what GitHub doesn't: where the site's downloads come from, the site's page views,
-// the Roadmap's votes and its visitor suggestions. Download totals are GitHub's own.
+// the Roadmap's votes and its visitor suggestions. Download totals are GitHub's own; the Worker
+// keeps a copy of them, and of the stars' dates, so the site can show them live.
 //
 //   GET  /download/<tag>/<file>  counts one download with the visitor's country, then redirects
 //                                to the GitHub release file. The site's download buttons point here.
@@ -13,6 +14,13 @@
 //                                {title, description, author}. Up to 5 open per visitor.
 //   GET  /counts                 every count and the open suggestions, read by
 //                                docs/scripts/downloads-chart.mjs at build time.
+//   GET  /live                   GitHub's download counts and star dates as last copied, with
+//                                the countries and page views, read by the site on page load.
+//
+// Two cron triggers (wrangler.toml): every 5 minutes the Worker copies GitHub's counts into the
+// snapshots table, and once a day it starts the site's Deploy docs workflow, which redraws the
+// README chart and records the month's total. Both use the GITHUB_TOKEN secret (a fine-grained
+// token for this repository with Actions read and write and Contents read).
 //
 // Suggestions go live at once. To take one down, or to mark one adopted after copying it into
 // docs/src/data/roadmap.json under the same id (so its votes carry over), run in worker/:
@@ -46,13 +54,107 @@ export default {
 			if (route === 'GET /suggestions') return withCors(request, env, await listSuggestions(request, env));
 			if (route === 'POST /suggest') return withCors(request, env, await suggest(request, env));
 			if (route === 'GET /counts') return withCors(request, env, await counts(env));
+			if (route === 'GET /live') return withCors(request, env, await live(env));
 			return withCors(request, env, json({ error: 'Not found' }, 404));
 		} catch (err) {
 			console.error(err);
 			return withCors(request, env, json({ error: 'Something went wrong' }, 500));
 		}
 	},
+
+	async scheduled(event, env, ctx) {
+		ctx.waitUntil(event.cron === DAILY ? startDeploy(env) : copyGitHub(env));
+	},
 };
+
+const REPO_API = 'https://api.github.com/repos/GentleGanku/GrimliteRev';
+const WORKFLOW = 'deploy-docs.yml';
+// The daily trigger's expression in wrangler.toml; the other trigger copies GitHub's counts.
+const DAILY = '0 3 * * *';
+
+function github(env, accept = 'application/vnd.github+json') {
+	const headers = { Accept: accept, 'User-Agent': 'grimlite-rev-counter', 'X-GitHub-Api-Version': '2022-11-28' };
+	if (env.GITHUB_TOKEN) headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
+	return headers;
+}
+
+async function gitHubJson(env, url, accept) {
+	const res = await fetch(url, { headers: github(env, accept) });
+	if (!res.ok) throw new Error(`GitHub answered ${res.status} for ${url}`);
+	return { body: await res.json(), next: res.headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)?.[1] };
+}
+
+// Copies every published release's download counts per file and the day each star was given
+// (the star+json media type adds starred_at; no user names are kept). GitHub only lists stars to
+// a signed-in request, so without the token the last copy's star dates are kept. A failed copy
+// of the releases keeps the last copy whole.
+async function copyGitHub(env) {
+	const last = await env.DB.prepare("SELECT body FROM snapshots WHERE key = 'github'").first('body');
+	const releases = {};
+	try {
+		for (let url = `${REPO_API}/releases?per_page=100`; url; ) {
+			const page = await gitHubJson(env, url);
+			for (const r of page.body) {
+				if (!r.draft) releases[r.tag_name] = Object.fromEntries(r.assets.map((a) => [a.name, a.download_count]));
+			}
+			url = page.next;
+		}
+	} catch (err) {
+		console.error('GitHub release copy failed', err);
+		return;
+	}
+	let stars = [];
+	try {
+		for (let url = `${REPO_API}/stargazers?per_page=100`; url; ) {
+			const page = await gitHubJson(env, url, 'application/vnd.github.star+json');
+			for (const s of page.body) stars.push(s.starred_at.slice(0, 10));
+			url = page.next;
+		}
+		stars.sort();
+	} catch (err) {
+		console.error('GitHub star copy failed', err);
+		stars = last ? JSON.parse(last).stars : [];
+	}
+	await env.DB.prepare(
+		`INSERT INTO snapshots (key, body, updated) VALUES ('github', ?1, ?2)
+		 ON CONFLICT (key) DO UPDATE SET body = excluded.body, updated = excluded.updated`,
+	)
+		.bind(JSON.stringify({ releases, stars }), new Date().toISOString())
+		.run();
+}
+
+// Starts the Deploy docs workflow on main, as its own daily schedule once did.
+async function startDeploy(env) {
+	const res = await fetch(`${REPO_API}/actions/workflows/${WORKFLOW}/dispatches`, {
+		method: 'POST',
+		headers: { ...github(env), 'Content-Type': 'application/json' },
+		body: JSON.stringify({ ref: 'main' }),
+	});
+	if (!res.ok) console.error(`Deploy docs didn't start: GitHub answered ${res.status}`, await res.text());
+}
+
+// GitHub's numbers as last copied (null before the first copy), and the Worker's own counts.
+// Browsers and Cloudflare may keep the answer for a minute.
+async function live(env) {
+	const [snapshot, downloads, pageviews] = await env.DB.batch([
+		env.DB.prepare("SELECT body, updated FROM snapshots WHERE key = 'github'"),
+		env.DB.prepare('SELECT tag, file, country, count FROM downloads'),
+		env.DB.prepare('SELECT path, SUM(count) AS n FROM pageviews GROUP BY path'),
+	]);
+	const row = snapshot.results[0];
+	const countries = {};
+	for (const { tag, file, country, count } of downloads.results) {
+		const entry = (countries[`${tag}/${file}`] ??= {});
+		entry[country] = (entry[country] ?? 0) + count;
+	}
+	const response = json({
+		github: row ? { updated: row.updated, ...JSON.parse(row.body) } : null,
+		countries,
+		pageviews: Object.fromEntries(pageviews.results.map((r) => [r.path, r.n])),
+	});
+	response.headers.set('Cache-Control', 'public, max-age=60');
+	return response;
+}
 
 // The redirect never waits for the database, and a failed count still sends the file.
 function download(request, env, ctx, tag, file) {

@@ -40,3 +40,11 @@ CREATE TABLE IF NOT EXISTS suggestions (
 	state TEXT NOT NULL DEFAULT 'open'
 );
 CREATE INDEX IF NOT EXISTS suggestions_voter ON suggestions (voter, state);
+
+-- GitHub's numbers as last copied by the Worker's 5-minute cron: key 'github' holds every
+-- release's download counts per file and the day each star was given, as JSON.
+CREATE TABLE IF NOT EXISTS snapshots (
+	key TEXT PRIMARY KEY,
+	body TEXT NOT NULL,
+	updated TEXT NOT NULL
+);
