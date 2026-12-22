@@ -2,7 +2,8 @@
 // The Metrics page: downloads over time, downloads per release, GitHub stars, where the site's
 // downloads come from, and site views. Every number is GitHub's count or the counter Worker's record
 // (src/data/metrics.ts); each block says which, and when it was read. A block without data says
-// so instead of showing zeros.
+// so instead of showing zeros. The figures marked data-live, the ranked lists and the charts are
+// brought up to date in the browser from the counter Worker's live numbers (live.ts).
 import { getCollection } from 'astro:content';
 import DownloadsChart from './DownloadsChart.astro';
 import RankedBars from './RankedBars.astro';
@@ -26,6 +27,7 @@ const perRelease = allReleases
 	.map(({ release, value }) => {
 		const page = pageFor(release.tag);
 		return {
+			key: release.tag,
 			label: release.label,
 			value,
 			href: page ? `${base}/${page.id}/` : undefined,
@@ -38,13 +40,20 @@ const since = downloadsSinceLatest();
 const countries = Object.entries(countryTotals)
 	.sort((a, b) => b[1] - a[1])
 	.slice(0, 10)
-	.map(([code, value]) => ({ label: countryName(code), value }));
+	.map(([code, value]) => ({ key: code, label: countryName(code), value }));
 const countryTotal = Object.values(countryTotals).reduce((sum, n) => sum + n, 0);
 
 const viewRows = Object.entries(views?.pages ?? {})
 	.sort((a, b) => b[1] - a[1])
 	.slice(0, 6)
-	.map(([path, value]) => ({ label: titleFor(path), value, href: path.startsWith(base) ? path : undefined }));
+	.map(([path, value]) => ({ key: path, label: titleFor(path), value, href: path.startsWith(base) ? path : undefined }));
+// Every page's title by path, for pages that join the most-viewed list live.
+const titles = Object.fromEntries(
+	pages.map((p) => {
+		const path = p.id === 'index' ? `${base}/` : `${base}/${p.id}/`;
+		return [path, titleFor(path)];
+	}),
+);
 ---
 
 <div class="board not-content">
@@ -53,7 +62,7 @@ const viewRows = Object.entries(views?.pages ?? {})
 			<h2 id="m-total">Downloads</h2>
 			{
 				total > 0 ? (
-					<p class="big">{number(total)}</p>
+					<p class="big" data-live="total">{number(total)}</p>
 				) : (
 					<p class="empty">GitHub's counts couldn't be read for this build.</p>
 				)
@@ -63,12 +72,12 @@ const viewRows = Object.entries(views?.pages ?? {})
 			</p>
 			{
 				since && (
-					<div class="since">
+					<div class="since" data-live-since data-base={since.baseTotal} data-before={since.latestBefore} data-tag={since.tag}>
 						<h3>Downloads since {since.month}</h3>
-						<p class="since-n">{number(since.total)}</p>
+						<p class="since-n" data-since="total">{number(since.total)}</p>
 						<p class="source">
-							Since {since.label} came out: {number(since.latest)} of {since.label}, {number(since.older)} of older
-							releases.
+							Since {since.label} came out: <span data-since="latest">{number(since.latest)}</span> of {since.label},{' '}
+							<span data-since="older">{number(since.older)}</span> of older releases.
 						</p>
 					</div>
 				)
@@ -81,7 +90,7 @@ const viewRows = Object.entries(views?.pages ?? {})
 		<h2 id="m-releases">Per release</h2>
 		{
 			perRelease.length > 0 ? (
-				<RankedBars rows={perRelease} unit="downloads" />
+				<RankedBars rows={perRelease} unit="downloads" live="releases" />
 			) : (
 				<p class="empty">GitHub's counts couldn't be read for this build.</p>
 			)
@@ -94,7 +103,7 @@ const viewRows = Object.entries(views?.pages ?? {})
 			<h2 id="m-stars">GitHub stars</h2>
 			{
 				stars && stars.total > 0 ? (
-					<p class="big">{number(stars.total)}</p>
+					<p class="big" data-live="stars">{number(stars.total)}</p>
 				) : (
 					<p class="empty">GitHub's star list couldn't be read for this build.</p>
 				)
@@ -111,13 +120,18 @@ const viewRows = Object.entries(views?.pages ?? {})
 			<h2 id="m-countries">Where downloads come from</h2>
 			{
 				countries.length > 0 ? (
-					<RankedBars rows={countries} unit="downloads" />
+					<RankedBars rows={countries} unit="downloads" live="countries" limit={10} />
 				) : (
 					<p class="empty">No countries recorded yet. They're counted from downloads made through this site's buttons.</p>
 				)
 			}
 			<p class="source">
-				{countryTotal > 0 ? `${number(countryTotal)} downloads recorded by the site's own counter.` : ''}
+				{countryTotal > 0 && (
+					<>
+						<span data-live="countries" data-unit="downloads">{`${number(countryTotal)} downloads`}</span> recorded by the
+						site's own counter.
+					</>
+				)}
 			</p>
 		</section>
 
@@ -126,8 +140,8 @@ const viewRows = Object.entries(views?.pages ?? {})
 			{
 				views && views.total > 0 ? (
 					<>
-						<p class="big small">{number(views.total)}</p>
-						<RankedBars rows={viewRows} unit="views" />
+						<p class="big small" data-live="views">{number(views.total)}</p>
+						<RankedBars rows={viewRows} unit="views" live="views" limit={6} titles={titles} />
 					</>
 				) : (
 					<p class="empty">No page views recorded yet.</p>

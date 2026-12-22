@@ -111,7 +111,8 @@ export const suggestions: Suggestion[] = readMetrics('suggestions.json')?.sugges
 // download dates). The baseline is the total at the release: the first recording when the
 // release is no newer than it (exact for v1.4.0, released the day recording began), otherwise
 // the last monthly point before the release's month. Split into the latest release and the
-// older ones, per release (now minus its count at the baseline). Null without the data.
+// older ones, per release (now minus its count at the baseline). Null without the data. The
+// baseline figures are returned too, so the live figures (live.ts) can redo the sums.
 export function downloadsSinceLatest() {
 	if (!history || !latestRelease) return null;
 	// A release without files (v1.1) has no count; it adds nothing.
@@ -131,6 +132,9 @@ export function downloadsSinceLatest() {
 		total,
 		latest,
 		older: total - latest,
+		baseTotal,
+		latestBefore,
+		tag: latestRelease.tag,
 		label: latestRelease.label,
 		month: new Date(`${published}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
 		from: baseDate,

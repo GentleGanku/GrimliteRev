@@ -3,6 +3,8 @@
 // release, countries and most-viewed pages. The first row's bar is the accent; the rest are
 // neutral, so the leader reads at a glance. Every row shares the list's columns (subgrid), so all
 // tracks are the same width and bar lengths compare fairly, whatever each row's value text is.
+// With `live` set, live.ts updates the rows (matched by `key`) from the live numbers, re-sorting
+// them and, for countries and pages, adding new rows up to `limit`; `titles` names new pages.
 import { number } from '../../data/figures';
 
 interface Row {
@@ -10,21 +12,31 @@ interface Row {
 	value: number;
 	href?: string;
 	note?: string;
+	key?: string;
 }
 
 interface Props {
 	rows: Row[];
 	unit: string;
+	live?: 'releases' | 'countries' | 'views';
+	limit?: number;
+	titles?: Record<string, string>;
 }
 
-const { rows, unit } = Astro.props;
+const { rows, unit, live, limit, titles } = Astro.props;
 const max = Math.max(...rows.map((r) => r.value), 1);
 ---
 
-<ol class="bars">
+<ol
+	class="bars"
+	data-live-bars={live}
+	data-unit={unit}
+	data-limit={limit}
+	data-titles={titles && JSON.stringify(titles)}
+>
 	{
 		rows.map((row, i) => (
-			<li class:list={{ lead: i === 0 }}>
+			<li class:list={{ lead: i === 0 }} data-key={row.key}>
 				<span class="label">
 					{row.href ? <a href={row.href}>{row.label}</a> : row.label}
 					{row.note && <span class="note">{row.note}</span>}
@@ -33,7 +45,8 @@ const max = Math.max(...rows.map((r) => r.value), 1);
 					<span class="bar" style={`width: ${Math.max((row.value / max) * 100, 0.5)}%`} />
 				</span>
 				<span class="value">
-					{number(row.value)} <span class="unit">{row.value === 1 ? unit.replace(/s$/, '') : unit}</span>
+					<span class="n">{number(row.value)}</span>{' '}
+					<span class="unit">{row.value === 1 ? unit.replace(/s$/, '') : unit}</span>
 				</span>
 			</li>
 		))

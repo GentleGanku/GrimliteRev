@@ -1,152 +1,21 @@
 ---
 // Total downloads over time, drawn at build time from the history behind the README chart
-// (public/metrics/history.json, see scripts/downloads-chart.mjs). GitHub keeps no download
-// dates, so the chart has two parts, and says so:
-//   - Dashed: the running total after each release, counted on the first recording and placed
-//     at its release date, joined by straight lines.
-//   - Solid line and dots: the all-release total recorded once a month since then.
-// Every checkpoint carries its total: each release step the running total after that release,
-// each recorded month its total, as a number beside its point. Labels never overlap (labels.ts);
-// one with no free spot is left out, except the newest total.
+// (public/metrics/history.json, see scripts/downloads-chart.mjs) by charts.ts, which says how.
+// The history rides along as JSON, so live.ts can redraw the chart with the live total.
 import { history } from '../../data/metrics';
-import { compact, longDate, niceStep, number } from '../../data/figures';
-import { LabelPlacer } from './labels';
+import { longDate } from '../../data/figures';
+import { downloadsChart } from './charts';
 
-const W = 720;
-const H = 300;
-const P = { left: 56, right: 24, top: 28, bottom: 44 };
-
-const steps = history?.baseline.releases ?? [];
-const points = history?.points ?? [];
-const ok = steps.length > 0;
-
-const t = (d: string) => Date.parse(`${d.slice(0, 10)}T00:00:00Z`);
-const start = ok ? t(steps[0].published) : 0;
-const lastDate = points.at(-1)?.date ?? history?.baseline.recordedFrom ?? '';
-const end = ok ? Math.max(t(lastDate), t(steps.at(-1)!.published)) + 60 * 864e5 : 1;
-const stepTotal = steps.reduce((sum, r) => sum + r.downloads, 0);
-const top = Math.max(stepTotal, ...points.map((p) => p.total), 1);
-const step = niceStep(top);
-const yMax = Math.ceil(top / step) * step;
-
-const x = (d: string) => P.left + ((t(d) - start) / (end - start)) * (W - P.left - P.right);
-const y = (n: number) => H - P.bottom - (n / yMax) * (H - P.top - P.bottom);
-const f = (n: number) => n.toFixed(1);
-
-// Labels may use the margin left of the plot, except where the y-axis numbers are.
-const placer = new LabelPlacer({ x0: 0, y0: 0, x1: W, y1: H - P.bottom - 2 });
-for (let n = 0; n <= yMax; n += step) placer.block(P.left - 44, y(n) - 8, 36, 16);
-const textWidth = (text: string, size: number, em = 0.58) => text.length * size * em;
-
-let sum = 0;
-let stepPath = '';
-let prev: { x: number; y: number } | null = null;
-const corners: { x: number; y: number; total: number; label: string; downloads: number }[] = [];
-for (const r of steps) {
-	const px = x(r.published);
-	const before = sum;
-	sum += r.downloads;
-	// Straight from one release's running total to the next: sharp corners, no stairs.
-	if (sum === before && prev) continue;
-	stepPath += stepPath ? ` L${f(px)},${f(y(sum))}` : `M${f(px)},${f(y(sum))}`;
-	if (prev) placer.line(prev.x, prev.y, px, y(sum));
-	prev = { x: px, y: y(sum) };
-	// A release with no downloads (v1.1) sits on the previous step, so it gets no label of its own.
-	if (r.downloads > 0) corners.push({ x: px, y: y(sum), total: sum, label: r.label, downloads: r.downloads });
-}
-const recordedStart = history?.baseline.recordedFrom ?? lastDate;
-if (ok) {
-	stepPath += ` L${f(x(recordedStart))},${f(y(stepTotal))}`;
-	if (prev) placer.line(prev.x, prev.y, x(recordedStart), prev.y);
-}
-
-const dots = points.map((p) => ({ x: x(p.date), y: y(p.total), total: p.total }));
-const linePath = dots.length
-	? `M${f(x(recordedStart))},${f(y(stepTotal))} ` + dots.map((d) => `L${f(d.x)},${f(d.y)}`).join(' ')
-	: '';
-let from = { x: x(recordedStart), y: y(stepTotal) };
-for (const d of dots) {
-	placer.line(from.x, from.y, d.x, d.y);
-	from = d;
-}
-for (const c of corners) placer.point(c.x, c.y, 4);
-for (const d of dots) placer.point(d.x, d.y, 6);
-
-// Most important first: the newest total, then the releases by their own size, then the older
-// months, newest first.
-const newest = dots.at(-1);
-const latest = points.at(-1);
-const newestSpot = newest ? placer.place(newest.x, newest.y, textWidth(number(newest.total), 26, 0.45), 26, true) : null;
-// A release label that finds no spot as a full number tries the compact form ("67.8k").
-const short = (n: number) => (n >= 1e3 ? `${+(n / 1e3).toFixed(1)}k` : String(n));
-const stepLabels = [...corners]
-	.sort((a, b) => b.downloads - a.downloads)
-	.map((c) => {
-		for (const text of [number(c.total), short(c.total)]) {
-			const spot = placer.place(c.x, c.y, textWidth(text, 13), 16);
-			if (spot) return { ...c, text, spot };
-		}
-		return null;
-	})
-	.filter((c) => c !== null);
-const dotLabels = dots
-	.slice(0, -1)
-	.reverse()
-	.map((d) => ({ ...d, spot: placer.place(d.x, d.y, textWidth(number(d.total), 13), 16) }))
-	.filter((d) => d.spot)
-	.map((d) => ({ ...d, spot: d.spot! }));
-
-const ticks = Array.from({ length: Math.round(yMax / step) + 1 }, (_, i) => i * step);
-const years: number[] = [];
-if (ok) for (let yr = new Date(start).getUTCFullYear() + 1; Date.UTC(yr, 0, 1) < end; yr++) years.push(yr);
-const yearX = (yr: number) => P.left + ((Date.UTC(yr, 0, 1) - start) / (end - start)) * (W - P.left - P.right);
+const svg = downloadsChart(history);
+const recordedStart = history?.baseline.recordedFrom ?? '';
+const data = JSON.stringify(history).replace(/</g, '\\u003c');
 ---
 
 {
-	ok ? (
-		<figure class="chart">
-			<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="chart-title chart-desc">
-				<title id="chart-title">Total downloads over time</title>
-				<desc id="chart-desc">
-					{`Release counts as of ${longDate(recordedStart)} placed at each release date, then the recorded monthly total${latest ? `, ${number(latest.total)} on ${longDate(latest.date)}` : ''}.`}
-				</desc>
-				{ticks.map((n) => (
-					<g class="grid">
-						<line x1={P.left} x2={W - P.right} y1={y(n)} y2={y(n)} />
-						<text x={P.left - 10} y={y(n) + 4} text-anchor="end">
-							{compact(n)}
-						</text>
-					</g>
-				))}
-				{years.map((yr) => (
-					<text class="year" x={yearX(yr)} y={H - 14} text-anchor="middle">
-						{yr}
-					</text>
-				))}
-				<path class="steps" d={stepPath} />
-				{linePath && <path class="line" d={linePath} />}
-				{corners.map((c) => (
-					<circle class="corner" cx={c.x} cy={c.y} r="3.5" />
-				))}
-				{dots.map((d) => (
-					<circle class="dot" cx={d.x} cy={d.y} r="5" />
-				))}
-				{stepLabels.map((c) => (
-					<text class="mark" x={c.spot.x} y={c.spot.y} text-anchor={c.spot.anchor}>
-						{c.text}
-					</text>
-				))}
-				{dotLabels.map((d) => (
-					<text class="mark" x={d.spot.x} y={d.spot.y} text-anchor={d.spot.anchor}>
-						{number(d.total)}
-					</text>
-				))}
-				{newest && newestSpot && (
-					<text class="latest" x={newestSpot.x} y={newestSpot.y} text-anchor={newestSpot.anchor}>
-						{number(newest.total)}
-					</text>
-				)}
-			</svg>
+	svg ? (
+		<figure class="chart" data-live-chart="downloads">
+			<Fragment set:html={svg} />
+			<script is:inline type="application/json" set:html={data} />
 			<figcaption>
 				<span class="key dashed">Running total by release date, each release counted on {longDate(recordedStart)}</span>
 				<span class="key solid">Recorded total, once a month</span>
@@ -165,28 +34,28 @@ const yearX = (yr: number) => P.left + ((Date.UTC(yr, 0, 1) - start) / (end - st
 		overflow-x: auto;
 	}
 
-	svg {
+	.chart :global(svg) {
 		display: block;
 		width: 100%;
 		min-width: 40rem;
 		height: auto;
 	}
 
-	.grid line {
+	.chart :global(.grid line) {
 		stroke: var(--gr-line);
 		stroke-width: 1;
 	}
 
-	.grid text,
-	.year {
+	.chart :global(.grid text),
+	.chart :global(.year) {
 		fill: var(--gr-muted);
 		font-size: 13px;
 	}
 
 	/* One stroke for both Metrics charts (see StarsChart.astro): accent, 3px, straight segments
 	   with sharp corners. The release part is dashed, because those totals were counted later. */
-	.steps,
-	.line {
+	.chart :global(.steps),
+	.chart :global(.line) {
 		fill: none;
 		stroke: var(--gr-accent);
 		stroke-width: 3;
@@ -194,26 +63,26 @@ const yearX = (yr: number) => P.left + ((Date.UTC(yr, 0, 1) - start) / (end - st
 		stroke-miterlimit: 10;
 	}
 
-	.steps {
+	.chart :global(.steps) {
 		stroke-dasharray: 8 5;
 	}
 
 
-	.dot {
+	.chart :global(.dot) {
 		fill: var(--gr-accent);
 	}
 
-	.corner {
+	.chart :global(.corner) {
 		fill: var(--gr-accent);
 	}
 
-	.mark {
+	.chart :global(.mark) {
 		fill: var(--gr-text-strong);
 		font-size: 13px;
 		font-weight: 700;
 	}
 
-	.latest {
+	.chart :global(.latest) {
 		fill: var(--gr-text-strong);
 		font-family: var(--gr-font-display);
 		font-stretch: var(--gr-display-stretch);

@@ -2,7 +2,8 @@
 // Download buttons for one release's files: what the file is, its size and how many times it
 // was downloaded. The file name isn't shown, because people pick by build, not by name; it stays
 // in the link's tooltip. The files and counts are GitHub's, read at build time; the links go
-// through the counter Worker, which notes the visitor's country (see src/data/metrics.ts).
+// through the counter Worker, which notes the visitor's country (see src/data/metrics.ts). The
+// counts are brought up to date in the browser from the Worker's live numbers (live.ts).
 // Clicking one also opens the "Make sure…" popup (DownloadDialog.astro) while the file downloads.
 //
 // `row` is the full-width set in a page's content ("x64 (64-bit)", size and count). `stack` is
@@ -30,6 +31,7 @@ const plural = (n: number) => `${n.toLocaleString('en-US')} download${n === 1 ? 
 			{files.map((file, i) => {
 				const label = LABELS[file.key] ?? file.name;
 				const counted = file.downloads !== undefined;
+				const liveKey = `file:${release.tag}/${file.name}`;
 				return (
 					<li>
 						<a
@@ -41,6 +43,8 @@ const plural = (n: number) => `${n.toLocaleString('en-US')} download${n === 1 ? 
 									? `Download ${label}, ${size(file.size)}${counted ? `, ${plural(file.downloads!)}` : ''}`
 									: undefined
 							}
+							data-live-aria={layout === 'stack' && counted ? `Download ${label}, ${size(file.size)}, ` : undefined}
+							data-live-key={layout === 'stack' && counted ? liveKey : undefined}
 							{...downloadData(release, file)}
 						>
 							<svg viewBox="0 0 24 24" aria-hidden="true">
@@ -56,10 +60,12 @@ const plural = (n: number) => `${n.toLocaleString('en-US')} download${n === 1 ? 
 												<svg viewBox="0 0 24 24" aria-hidden="true">
 													<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
 												</svg>
-												{file.downloads!.toLocaleString('en-US')}
+												<span data-live={liveKey}>{file.downloads!.toLocaleString('en-US')}</span>
 											</span>
 										) : (
-											<span>{plural(file.downloads!)}</span>
+											<span data-live={liveKey} data-unit="downloads">
+												{plural(file.downloads!)}
+											</span>
 										))}
 								</span>
 							</span>

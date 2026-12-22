@@ -1,7 +1,8 @@
 ---
 // Home: four figures from the Metrics page (all-time downloads, the current release's downloads,
 // GitHub stars and page views) and a link to the page. Only real counts; a figure without data is
-// left out, and with none at all the section says the numbers are on their way.
+// left out, and with none at all the section says the numbers are on their way. Each figure is
+// brought up to date in the browser from the counter Worker's live numbers (live.ts).
 import { allReleases, latestRelease, releaseDownloads, stars, views } from '../../data/metrics';
 import { number } from '../../data/figures';
 
@@ -13,11 +14,12 @@ const total = counted.reduce((sum, r) => sum + r.value, 0);
 const current = latestRelease ? releaseDownloads(latestRelease) : undefined;
 
 const figures = [
-	total > 0 && { value: number(total), label: 'downloads, all releases' },
-	current !== undefined && latestRelease && { value: number(current), label: `downloads of ${latestRelease.label}` },
-	stars && stars.total > 0 && { value: number(stars.total), label: 'stars on GitHub' },
-	views && views.total > 0 && { value: number(views.total), label: 'page views on this site' },
-].filter(Boolean) as { value: string; label: string }[];
+	total > 0 && { value: number(total), label: 'downloads, all releases', live: 'total' },
+	current !== undefined &&
+		latestRelease && { value: number(current), label: `downloads of ${latestRelease.label}`, live: `release:${latestRelease.tag}` },
+	stars && stars.total > 0 && { value: number(stars.total), label: 'stars on GitHub', live: 'stars' },
+	views && views.total > 0 && { value: number(views.total), label: 'page views on this site', live: 'views' },
+].filter(Boolean) as { value: string; label: string; live: string }[];
 ---
 
 <section class="metrics not-content" aria-labelledby="metrics-overview">
@@ -28,7 +30,7 @@ const figures = [
 				{figures.map((f) => (
 					<div>
 						<dt>{f.label}</dt>
-						<dd>{f.value}</dd>
+						<dd data-live={f.live}>{f.value}</dd>
 					</div>
 				))}
 			</dl>

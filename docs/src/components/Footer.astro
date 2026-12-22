@@ -2,7 +2,8 @@
 // Replaces Starlight's Footer: its own parts first (pagination, where a page has it), then a
 // one-line bar on every page, the bottom counterpart of the header: the name, the licence links and a
 // not-affiliated note, and who made it. The "Make sure…" download popup is rendered here too, so
-// every page with a download link has it once.
+// every page with a download link has it once, and so is the script that makes the numbers live
+// (metrics/live.ts).
 import Default from '@astrojs/starlight/components/Footer.astro';
 import DownloadDialog from './DownloadDialog.astro';
 import logo from '../assets/grimlite-rev.png';
@@ -36,6 +37,10 @@ const { siteTitleHref } = Astro.locals.starlightRoute;
 	</div>
 </div>
 <DownloadDialog />
+
+<script>
+	import './metrics/live';
+</script>
 
 <style>
 	/* Edge to edge like the header (no .gr-bleed content padding), and the last thing on the
